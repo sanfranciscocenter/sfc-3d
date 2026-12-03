@@ -214,7 +214,9 @@ const CHAVE = par.get('p') || '', P = PRODUTOS[CHAVE];
 if (P && par.get('nome')) P.nome = par.get('nome'); if (P && par.get('sobre')) P.sobre = par.get('sobre');   // vitrine fora da loja: nome e marca vêm do endereço
 const DEBUG = par.get('debug') === '1';
 const EH_CMB = !!P && (P.marca === 'cmb' || P.marca === 'mcb' || P.marca === 'lit' || P.marca === 'sol'), CMB = P && P.marca === 'mcb' ? MCB : P && P.marca === 'lit' ? LIT : P && P.marca === 'sol' ? SOL : CMB0, EH_VND = !!P && (P.marca === 'vnd' || EH_CMB);   // marcas com 'telas' próprias no catálogo (Combinare: recouro)   // Vindima: telas próprias (foto opaca), madeiras por produto, tamanhos com nome
-const PALHAS = EH_VND ? (EH_CMB ? CMB : VND).telas : PALHAS_ALMA;
+const PALHAS0 = EH_VND ? (EH_CMB ? CMB : VND).telas : PALHAS_ALMA;
+// catálogo com mais de uma lista de tela (Solenne: corda, tela sling, fibra): o 3º item de cada tela é o grupo e o produto diz qual usa (grupoTela)
+const PALHAS = PALHAS0.some(t => t[2] === 'sling' || t[2] === 'fibra') ? PALHAS0.filter(t => (t[2] || 'corda') === ((P && P.grupoTela) || 'corda')) : PALHAS0;
 
 /* ---------- 1. Modelo ---------- */
 function analisa(geo) {
@@ -849,8 +851,8 @@ function ajustaGrupos() {   // só aparecem os grupos de opção que este produt
   boxM.closest('.grupo').hidden = !tem('madeira') || (EH_KF && MADS.length < 2); /* marca sem escolha de madeira: grupo some */ boxE.closest('.grupo').hidden = !tem('palha') || (EH_VND && PALHAS.length < 2);   /* tela única (Marcobin Natura): nada a escolher */ boxT.closest('.grupo').hidden = !tem('tecido');
   $('g-metal').hidden = !(METAIS.length && tem('metal')); $('g-tamanho').hidden = !TAMANHOS.length;
   if (EH_KF) boxT.closest('.grupo').querySelector('h2').firstChild.textContent = P.tituloTecido || 'Tecido ';
-  if (EH_VND) boxE.closest('.grupo').querySelector('h2').firstChild.textContent = KF.tituloTela || 'Tela ';
-  const itens = [TAMANHOS.length && 'o tamanho', tem('madeira') && !(EH_KF && MADS.length < 2) && (P.artigoMadeira || 'a madeira'), tem('palha') && !(EH_VND && PALHAS.length < 2) && (EH_VND ? KF.artigoTela || 'a tela' : 'a palha'), tem('tecido') && (P.tituloTecido ? (/^Tela/.test(P.tituloTecido) ? 'a tela' : /^Feltro/.test(P.tituloTecido) ? 'o feltro' : /^Revest/.test(P.tituloTecido) ? 'o revestimento' : 'o couro') : EH_KF ? 'o tecido' : 'o acabamento'), METAIS.length && tem('metal') && (P.artigoMetal || 'o metal')].filter(Boolean);
+  if (EH_VND) boxE.closest('.grupo').querySelector('h2').firstChild.textContent = P.tituloTela || KF.tituloTela || 'Tela ';
+  const itens = [TAMANHOS.length && 'o tamanho', tem('madeira') && !(EH_KF && MADS.length < 2) && (P.artigoMadeira || 'a madeira'), tem('palha') && !(EH_VND && PALHAS.length < 2) && (EH_VND ? P.artigoTela || KF.artigoTela || 'a tela' : 'a palha'), tem('tecido') && (P.tituloTecido ? (/^Tela/.test(P.tituloTecido) ? 'a tela' : /^Feltro/.test(P.tituloTecido) ? 'o feltro' : /^Revest/.test(P.tituloTecido) ? 'o revestimento' : 'o couro') : EH_KF ? 'o tecido' : 'o acabamento'), METAIS.length && tem('metal') && (P.artigoMetal || 'o metal')].filter(Boolean);
   if (P.tituloMadeira) boxM.closest('.grupo').querySelector('h2').firstChild.textContent = P.tituloMadeira + ' ';
   if (P.tituloMetal) $('g-metal').querySelector('h2').firstChild.textContent = P.tituloMetal + ' ';
   const lista = itens.length > 1 ? itens.slice(0, -1).join(', ') + ' e ' + itens.at(-1) : itens[0] || 'as opções';

@@ -254,6 +254,13 @@
       .map(([u, k]) => ['/' + u, { pagina: 'produto.html', params: 'p=sol-' + (k || u), sel: { acabamento: 'Escolha o tecido (SOL):', tela: 'Escolha a cor da corda (SOL):', metal: 'Escolha a cor do alumínio (SOL):' } }])),
     // só alumínio volta para a página (a Espreguiçadeira Villa não tem corda no bloco; a almofada do 3D é só ilustrativa)
     ...Object.fromEntries(['espreguicadeira-villa', 'mesa-de-canto-sirenia'].map(u => ['/' + u, { pagina: 'produto.html', params: 'p=sol-' + u, sel: { metal: 'Escolha a cor do alumínio (SOL):' } }])),
+    // Lote de 03/12/2026: cada lista leva só os seletores que o anúncio tem
+    ...Object.fromEntries(['cadeira-sequoia', 'cadeira-sequoia-com-bracos', 'banqueta-sequoia', 'chaise-sequoia'].map(u => ['/' + u, { pagina: 'produto.html', params: 'p=sol-' + u, sel: { acabamento: 'Escolha o tecido (SOL):', tela: 'Escolha a cor da corda (SOL):', metal: 'Escolha a cor do alumínio (SOL):' } }])),
+    ...Object.fromEntries(['cadeira-clara', 'banqueta-clara', 'cadeira-hera', 'banqueta-hera', 'espreguicadeira-hera'].map(u => ['/' + u, { pagina: 'produto.html', params: 'p=sol-' + u, sel: { tela: 'Escolha a cor da corda (SOL):', metal: 'Escolha a cor do alumínio (SOL):' } }])),
+    ...Object.fromEntries(['cadeira-acucena', 'banqueta-acucena', 'espreguicadeira-acucena', 'poltrona-reclinavel-acucena', 'pufe-acucena'].map(u => ['/' + u, { pagina: 'produto.html', params: 'p=sol-' + u, sel: { tela: 'Escolha a cor da tela (SOL):', metal: 'Escolha a cor do alumínio (SOL):' } }])),
+    ...Object.fromEntries(['cadeira-boulevard', 'banqueta-fixa-boulevard'].map(u => ['/' + u, { pagina: 'produto.html', params: 'p=sol-' + u, sel: { tela: 'Escolha a cor da fibra (SOL):', metal: 'Escolha a cor do alumínio (SOL):' } }])),
+    '/banqueta-giratoria-boulevard': { pagina: 'produto.html', params: 'p=sol-banqueta-giratoria-boulevard', sel: { acabamento: 'Escolha o tecido (SOL):', tela: 'Escolha a cor da fibra (SOL):', metal: 'Escolha a cor do alumínio (SOL):' } },
+    ...Object.fromEntries(['mesa-alta-acucena', 'mesa-alta-clara'].map(u => ['/' + u, { pagina: 'produto.html', params: 'p=sol-' + u, sel: { metal: 'Escolha a cor do alumínio (SOL):' } }])),
     '/chaise-curva-moss': { pagina: 'produto.html', params: 'p=kf-moss-chaise-curva', derivacao: 208, tamanho: 181, sel: { acabamento: 'Escolha o tecido (KF):', metal: 'Escolha o metal (KF)' } },   // chaise tirada do bloco do Sofá Moss
     // Lunna: modelo GERADO (a fábrica não tem bloco), um GLB por medida — cada medida acrescenta um gomo de 33 cm. Só tecido (sem linha Couro).
     '/sofa-lunna': { pagina: 'produto.html', params: 'p=kf-lunna', derivacao: 208, tamanho: 181, sel: { acabamento: 'Escolha o tecido (KF):' } },
