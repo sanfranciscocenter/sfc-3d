@@ -145,6 +145,16 @@ export const PRODUTOS = {
     ['cadeira-sirenia-com-bracos', 'Cadeira Sirênia com Braços'], ['poltrona-sirenia', 'Poltrona Sirênia'], ['sofa-sirenia', 'Sofá Sirênia'], ['mesa-de-canto-sirenia', 'Mesa de Canto Sirênia'],
     ['balanco-halo', 'Balanço Halo'], ['cadeira-halo', 'Cadeira Halo'], ['espreguicadeira-halo', 'Espreguiçadeira Halo'], ['poltrona-halo', 'Poltrona Halo']]
     .map(([arq, nome]) => ['sol-' + arq, SOL_P(nome, arq)])),
+  // Lote de 03/12/2026 — Clara, Hera e Sequoia em corda náutica
+  ...Object.fromEntries([['cadeira-clara', 'Cadeira Clara'], ['banqueta-clara', 'Banqueta Clara'], ['mesa-alta-clara', 'Mesa Alta Clara'], ['cadeira-hera', 'Cadeira Hera'], ['banqueta-hera', 'Banqueta Hera'], ['espreguicadeira-hera', 'Espreguiçadeira Hera'],
+    ['cadeira-sequoia', 'Cadeira Sequoia'], ['cadeira-sequoia-com-bracos', 'Cadeira Sequoia com Braços'], ['banqueta-sequoia', 'Banqueta Sequoia'], ['chaise-sequoia', 'Chaise Sequoia']]
+    .map(([arq, nome]) => ['sol-' + arq, SOL_P(nome, arq)])),
+  // Açucena: tela sling (lista "Escolha a cor da tela (SOL):"); a Poltrona Reclinável e o Pufe saem do mesmo bloco da fábrica
+  ...Object.fromEntries([['cadeira-acucena', 'Cadeira Açucena'], ['banqueta-acucena', 'Banqueta Açucena'], ['espreguicadeira-acucena', 'Espreguiçadeira Açucena'], ['mesa-alta-acucena', 'Mesa Alta Açucena'], ['poltrona-reclinavel-acucena', 'Poltrona Reclinável Açucena'], ['pufe-acucena', 'Pufe Açucena']]
+    .map(([arq, nome]) => ['sol-' + arq, SOL_P(nome, arq, { grupoTela: 'sling', tituloTela: 'Tela ', artigoTela: 'a tela' })])),
+  // Boulevard: fibra sintética (lista "Escolha a cor da fibra (SOL):")
+  ...Object.fromEntries([['cadeira-boulevard', 'Cadeira Boulevard'], ['banqueta-fixa-boulevard', 'Banqueta Fixa Boulevard'], ['banqueta-giratoria-boulevard', 'Banqueta Giratória Boulevard']]
+    .map(([arq, nome]) => ['sol-' + arq, SOL_P(nome, arq, { grupoTela: 'fibra', tituloTela: 'Fibra sintética ', artigoTela: 'a fibra' })])),
   // Litoral (T-132): catálogo em lit/catalogo.js. Blocos do perfil da fábrica na 3D Warehouse, reduzidos e com os materiais renomeados
   // para TECIDO / MADEIRA / PALHA (tela de ratan) / PRETO / ACO; LIT_P liga cada nome ao papel. Tamanho único; linha de preço = tecido.
   'lit-cadeira-enseada-estofada': LIT_P('Cadeira Enseada Estofada', 'cadeira-enseada-estofada'),   // 47 × 83 × 58, confere com a foto do anúncio
