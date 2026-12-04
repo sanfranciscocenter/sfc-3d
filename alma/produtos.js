@@ -516,7 +516,7 @@ export const PRODUTOS = {
   'vnd-mesa-de-jogos-nerello': VND_F2('Mesa de Jogos Nerello', 'mesa-de-jogos-nerello', { mais: [[/color a06/i, 'tecido'], [/color m09/i, 'oculto'], [/a-11262/i, 'aco']], madeiras: VND_JEQ, linhas: [['Feltro', ['Verde', 'Azul', 'Preto', 'Vermelho']]], prefixoTecido: 'feltro-', tituloTecido: 'Feltro ', semLinha: true }),
   'vnd-estante-freisa': VND_F2('Estante Freisa', 'estante-freisa', { giraY: 90, cartoesFixos: ['Prateleira em laca'], mais: [[/color c01/i, 'laca']], madeiras: VND_JEQ }),
   'vnd-mesa-de-cabeceira-riesling': VND_F2('Mesa de Cabeceira Riesling', 'mesa-de-cabeceira-riesling', { madeiras: VND_JEQ, linhaTela: true }),
-  'vnd-mesa-de-centro-chenin': VND_F2('Mesa de Centro Chenin', 'mesa-de-centro-chenin', { recorta: { x: [-6.5, -4.5] }, mais: [[/^\*1/, 'palha']], madeiras: VND_JEQ, linhaTela: true }),
+  'vnd-mesa-de-centro-chenin': VND_F2('Mesa de Centro Chenin', 'mesa-de-centro-chenin', { recorta: { x: [-6.5, -4.5] }, mais: [[/^\*1/, 'palha']], fecha: /^\*1/, madeiras: VND_JEQ, linhaTela: true }),   // o bloco traz a prateleira em tiras; a peça real tem painel fechado de palha (Matheus, 04/12)
   'vnd-mesa-auxiliar-carmenere': VND_F2('Mesa Auxiliar Carménère', 'mesa-auxiliar-carmenere', { mais: [[/glass/i, 'madeira']], madeiras: VND_JEQ, linhaTela: true }),
   'vnd-estante-chardonnay': VND_F2('Estante Chardonnay', 'estante-chardonnay', { madeiras: VND_MAD }),
   'vnd-cabideiro-ciliegiolo': VND_F2('Cabideiro Ciliegiolo', 'cabideiro-ciliegiolo', { madeiras: VND_MAD }),
