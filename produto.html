@@ -512,6 +512,17 @@ async function prepararModelo(largura) {
     pecas.length = 0; pecas.push(...ficam);
     const c4 = new THREE.Box3(); pecas.forEach(p => c4.union(p.geo.boundingBox)); const e = [-(c4.min.x + c4.max.x) / 2, -c4.min.y, -(c4.min.z + c4.max.z) / 2]; pecas.forEach(p => { p.geo.translate(e[0], e[1], e[2]); p.geo.computeBoundingBox(); });
   }
+  // fecha: bloco que desenha a tela em tiras soltas quando a peça real tem um painel inteiro de palha — as malhas do material
+  // viram uma placa única, do tamanho do conjunto das tiras
+  if (P.fecha) {
+    const tiras = pecas.filter(p => P.fecha.test(p.nomeMat));
+    if (tiras.length) {
+      const b = new THREE.Box3(); tiras.forEach(p => b.union(p.geo.boundingBox));
+      const esp = Math.min(0.008, b.max.y - b.min.y), g = new THREE.BoxGeometry(b.max.x - b.min.x, esp, b.max.z - b.min.z).toNonIndexed();
+      g.translate((b.min.x + b.max.x) / 2, (b.min.y + b.max.y) / 2, (b.min.z + b.max.z) / 2); g.computeBoundingBox();
+      const resto = pecas.filter(p => !tiras.includes(p)); pecas.length = 0; pecas.push(...resto, { ...tiras[0], geo: g });
+    }
+  }
   if (P.recompoe) for (const op of [].concat(P.recompoe)) {
     const ficam = []; for (const p of pecas) { const g = recompoe(p.geo, op); if (g) { p.geo = g; ficam.push(p); } }
     pecas.length = 0; pecas.push(...ficam);
