@@ -160,6 +160,10 @@ export const PRODUTOS = {
     ['mesa-de-centro-cambuci-grande', 'Mesa de Centro Cambuci Grande'], ['mesa-de-centro-cambuci-pequena', 'Mesa de Centro Cambuci Pequena'], ['mesa-de-apoio-cambuci-grande', 'Mesa de Apoio Cambuci Grande'], ['mesa-de-apoio-cambuci-pequena', 'Mesa de Apoio Cambuci Pequena'],
     ['poltrona-insula-com-bracos', 'Poltrona Ínsula com Braços'], ['poltrona-insula-sem-bracos', 'Poltrona Ínsula sem Braços'], ['poltrona-de-canto-insula', 'Poltrona de Canto Ínsula'], ['pufe-insula', 'Pufe Ínsula'], ['daybed-alexandria', 'Daybed Alexandria']]
     .map(([arq, nome]) => ['sol-' + arq, SOL_P(nome, arq)])),
+  // Lote 5 (07/12/2026) — Taiti, Terral, Terroir, Vallée, Bromélia, Aracê (poltrona e pufe saem do mesmo bloco) e Balanço Fronde
+  ...Object.fromEntries([['cadeira-taiti', 'Cadeira Taiti'], ['cadeira-terral', 'Cadeira Terral'], ['banqueta-terroir', 'Banqueta Terroir'], ['cadeira-terroir', 'Cadeira Terroir'], ['namoradeira-terroir', 'Namoradeira Terroir'], ['poltrona-terroir', 'Poltrona Terroir'],
+    ['mesa-de-apoio-vallee', 'Mesa de Apoio Vallée'], ['poltrona-bromelia', 'Poltrona Bromélia'], ['poltrona-arace', 'Poltrona Aracê'], ['pufe-arace', 'Pufe Aracê'], ['balanco-fronde', 'Balanço Fronde']]
+    .map(([arq, nome]) => ['sol-' + arq, SOL_P(nome, arq)])),
   // Pasárgada: fibra sintética
   ...Object.fromEntries([['poltrona-pasargada', 'Poltrona Pasárgada'], ['sofa-pasargada', 'Sofá Pasárgada'], ['mesa-de-centro-pasargada', 'Mesa de Centro Pasárgada'], ['mesa-de-canto-pasargada', 'Mesa de Canto Pasárgada']]
     .map(([arq, nome]) => ['sol-' + arq, SOL_P(nome, arq, { grupoTela: 'fibra', tituloTela: 'Fibra sintética ', artigoTela: 'a fibra' })])),
