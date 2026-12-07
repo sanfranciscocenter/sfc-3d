@@ -500,6 +500,15 @@ async function prepararModelo(largura) {
     if (fora || (P.partes['#' + n] || P.partes[mats[0]?.name || ''] || ((P.regras || []).find(([re]) => re.test(mats[0]?.name || '')) || [])[1]) === 'oculto') { n++; return; }   // peça oculta não entra nem na centralização
     pecas.push({ i: n++, geo: g, nomeMat: mats[0]?.name || '', original: mats[0] });
   });
+  // retas: peças retas que o bloco não traz (mesa lateral, pés), nas coordenadas do arquivo, em metros.
+  // { papel, caixa: [[x0, y0, z0], [x1, y1, z1]] } ou { papel, pe: [x, z, altura, ladoEmCima, ladoEmBaixo] } (pé quadrado afilado)
+  if (P.retas) for (const e of P.retas) {
+    let g;
+    if (e.pe) { const [x, z, h, lt, lb] = e.pe; g = new THREE.CylinderGeometry(lt / Math.SQRT2, lb / Math.SQRT2, h, 4).toNonIndexed(); g.rotateY(Math.PI / 4); g.translate(x, h / 2, z); }
+    else { const [a, b] = e.caixa; g = new THREE.BoxGeometry(b[0] - a[0], b[1] - a[1], b[2] - a[2]).toNonIndexed(); g.translate((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); }
+    if (P.retasY) g.translate(0, P.retasY, 0);
+    g.computeVertexNormals(); pecas.push({ i: n++, geo: g, nomeMat: '', papel: e.papel });
+  }
   // centraliza no chão
   const cx = new THREE.Box3(); pecas.forEach(p => { p.geo.computeBoundingBox(); cx.union(p.geo.boundingBox); });
   const dx = -(cx.min.x + cx.max.x) / 2, dy = -cx.min.y, dz = -(cx.min.z + cx.max.z) / 2;
