@@ -630,6 +630,19 @@ export const PRODUTOS = {
     // (60 × 20 × 90, tabela KF) a partir do painel de freijó do bloco; requadro de alumínio sob o assento e a mesa.
     // Largura do anúncio = sofá + mesa de 60 cm. Só a faixa do encosto estica; alongamento de 60 cm, braço e mesa mantêm a medida.
     partes: { TECIDO: 'tecido', MADEIRA: 'madeira', ACO: 'metal' },
+    // Mesa, requadros e pés são peças retas geradas aqui (retas), conforme as fotos do anúncio: tampo de madeira de 6 cm com
+    // quinas vivas sobre requadro fino, quatro pés afilados próprios, separada do sofá por 1 cm; requadro do sofá só no
+    // contorno (como no Portos e no Jades — Matheus, 07/12/2026), com pés nas quatro pontas.
+    retasY: -0.16,   // o arquivo só tem o estofado, com a base em y = 0; as alturas abaixo são contadas do chão
+    retas: [
+      { papel: 'metal', caixa: [[-1.09, 0.14, 0.43], [1.09, 0.16, 0.46]] }, { papel: 'metal', caixa: [[-1.09, 0.14, -0.46], [1.09, 0.16, -0.43]] },
+      { papel: 'metal', caixa: [[-1.09, 0.14, -0.43], [-1.06, 0.16, 0.43]] }, { papel: 'metal', caixa: [[1.06, 0.14, -0.43], [1.09, 0.16, 0.43]] },
+      ...[[-1.075, 0.445], [-1.075, -0.445], [1.075, 0.445], [1.075, -0.445]].map(([x, z]) => ({ papel: 'metal', pe: [x, z, 0.14, 0.03, 0.018] })),
+      { papel: 'madeira', caixa: [[1.1075, 0.14, -0.455], [1.7075, 0.20, 0.455]] },
+      { papel: 'metal', caixa: [[1.1125, 0.125, 0.42], [1.7025, 0.14, 0.45]] }, { papel: 'metal', caixa: [[1.1125, 0.125, -0.45], [1.7025, 0.14, -0.42]] },
+      { papel: 'metal', caixa: [[1.1125, 0.125, -0.42], [1.1425, 0.14, 0.42]] }, { papel: 'metal', caixa: [[1.6725, 0.125, -0.42], [1.7025, 0.14, 0.42]] },
+      ...[[1.1275, 0.435], [1.1275, -0.435], [1.6875, 0.435], [1.6875, -0.435]].map(([x, z]) => ({ papel: 'metal', pe: [x, z, 0.125, 0.03, 0.018] }))
+    ],
     inverteX: true,   // montado com o braço à esquerda; a foto do anúncio tem o braço à direita e a mesa à esquerda
     tamanhos: [260, 280, 300, 320, 340, 360], tamanhoBloco: 280,
     estica: { base: 2.795, zona: [-0.19, 1.17], rigido: 0.6 } },
