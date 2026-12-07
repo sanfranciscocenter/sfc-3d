@@ -624,6 +624,15 @@ export const PRODUTOS = {
       '#30': 'metal', '#31': 'metal', '#32': 'metal', '#33': 'metal' },
     tamanhos: [210, 230, 250, 270, 290], tamanhoBloco: 250,
     estica: { base: 2.50, braco: 0.25, rigido: 0.6, porMalha: true } },
+  'kf-alva-sofa': { nome: 'Sofá Alva', sobre: 'KF Mobiliário', marca: 'kf', glb: 'kf/modelos/alva-sofa.glb',
+    // Montado em 07/12/2026 (pedido de Matheus) com as peças do módulo reto do bloco "KF - Sofá Alva com Mesa" (2f718ee8…):
+    // assento, base, encosto com rolo e duas almofadas. O braço foi feito a partir da caixa do encosto e a mesa lateral
+    // (60 × 20 × 90, tabela KF) a partir do painel de freijó do bloco; requadro de alumínio sob o assento e a mesa.
+    // Largura do anúncio = sofá + mesa de 60 cm. Só a faixa do encosto estica; alongamento de 60 cm, braço e mesa mantêm a medida.
+    partes: { TECIDO: 'tecido', MADEIRA: 'madeira', ACO: 'metal' },
+    inverteX: true,   // montado com o braço à esquerda; a foto do anúncio tem o braço à direita e a mesa à esquerda
+    tamanhos: [260, 280, 300, 320, 340, 360], tamanhoBloco: 280,
+    estica: { base: 2.795, zona: [-0.19, 1.17], rigido: 0.6 } },
   'kf-verona-sofa': { nome: 'Sofá Verona', sobre: 'KF Mobiliário', marca: 'kf', glb: 'kf/modelos/verona-sofa.glb',
     // Bloco "KF - Sofa ALVA com Mesa 2" (81772623…; nome errado na Warehouse, é o Verona — Matheus, 13/11/2026), 276 cm.
     // Vem com o braço e a mesa em lados trocados em relação à foto do anúncio: invertido aqui. Só a parte estofada
