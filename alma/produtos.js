@@ -155,6 +155,14 @@ export const PRODUTOS = {
   // Boulevard: fibra sintética (lista "Escolha a cor da fibra (SOL):")
   ...Object.fromEntries([['cadeira-boulevard', 'Cadeira Boulevard'], ['banqueta-fixa-boulevard', 'Banqueta Fixa Boulevard'], ['banqueta-giratoria-boulevard', 'Banqueta Giratória Boulevard']]
     .map(([arq, nome]) => ['sol-' + arq, SOL_P(nome, arq, { grupoTela: 'fibra', tituloTela: 'Fibra sintética ', artigoTela: 'a fibra' })])),
+  // Lote de 07/12/2026 — Silhueta (toda estofada), Cambuci (só alumínio; cada bloco da fábrica traz as duas mesas, separadas aqui), Ínsula (corda) e Daybed Alexandria (corda do encosto fixa, o anúncio não tem a lista)
+  ...Object.fromEntries([['chaise-silhueta', 'Chaise Silhueta'], ['poltrona-silhueta', 'Poltrona Silhueta'],
+    ['mesa-de-centro-cambuci-grande', 'Mesa de Centro Cambuci Grande'], ['mesa-de-centro-cambuci-pequena', 'Mesa de Centro Cambuci Pequena'], ['mesa-de-apoio-cambuci-grande', 'Mesa de Apoio Cambuci Grande'], ['mesa-de-apoio-cambuci-pequena', 'Mesa de Apoio Cambuci Pequena'],
+    ['poltrona-insula-com-bracos', 'Poltrona Ínsula com Braços'], ['poltrona-insula-sem-bracos', 'Poltrona Ínsula sem Braços'], ['poltrona-de-canto-insula', 'Poltrona de Canto Ínsula'], ['pufe-insula', 'Pufe Ínsula'], ['daybed-alexandria', 'Daybed Alexandria']]
+    .map(([arq, nome]) => ['sol-' + arq, SOL_P(nome, arq)])),
+  // Pasárgada: fibra sintética
+  ...Object.fromEntries([['poltrona-pasargada', 'Poltrona Pasárgada'], ['sofa-pasargada', 'Sofá Pasárgada'], ['mesa-de-centro-pasargada', 'Mesa de Centro Pasárgada'], ['mesa-de-canto-pasargada', 'Mesa de Canto Pasárgada']]
+    .map(([arq, nome]) => ['sol-' + arq, SOL_P(nome, arq, { grupoTela: 'fibra', tituloTela: 'Fibra sintética ', artigoTela: 'a fibra' })])),
   // Litoral (T-132): catálogo em lit/catalogo.js. Blocos do perfil da fábrica na 3D Warehouse, reduzidos e com os materiais renomeados
   // para TECIDO / MADEIRA / PALHA (tela de ratan) / PRETO / ACO; LIT_P liga cada nome ao papel. Tamanho único; linha de preço = tecido.
   'lit-cadeira-enseada-estofada': LIT_P('Cadeira Enseada Estofada', 'cadeira-enseada-estofada'),   // 47 × 83 × 58, confere com a foto do anúncio
