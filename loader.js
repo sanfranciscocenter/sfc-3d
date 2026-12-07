@@ -277,6 +277,7 @@
     '/sofa-jades-kf-jades': { pagina: 'produto.html', params: 'p=kf-jades-sofa', derivacao: 208, tamanho: 181, sel: { acabamento: 'Escolha o tecido (KF):', metal: 'Escolha o metal (KF)' } },
     '/sofa-retratil-aura': { pagina: 'produto.html', params: 'p=kf-aura-sofa', derivacao: 208, tamanho: 181, sel: { acabamento: 'Escolha o tecido (KF):' } },
     '/sofa-retratil-vitta': { pagina: 'produto.html', params: 'p=kf-vitta-sofa', derivacao: 208, tamanho: 181, sel: { acabamento: 'Escolha o tecido (KF):', metal: 'Escolha o metal (KF)' } },
+    '/sofa-alva-kf-alva': { pagina: 'produto.html', params: 'p=kf-alva-sofa', derivacao: 208, tamanho: 181, sel: { acabamento: 'Escolha o tecido (KF):', metal: 'Escolha o metal (KF)' } },   // montado a partir do bloco "Alva com Mesa" (07/12/2026)
     '/sofa-verona': { pagina: 'produto.html', params: 'p=kf-verona-sofa', derivacao: 208, tamanho: 181, sel: { acabamento: 'Escolha o tecido (KF):', metal: 'Escolha o metal (KF)' } },
     '/sofa-flow-kf-flow': { pagina: 'produto.html', params: 'p=kf-flow-sofa', derivacao: 208, tamanho: 181, sel: { acabamento: 'Escolha o tecido (KF):', madeira: 'Escolha a madeira (KF):' } },
     // Buriti: poltronas, pufes e chaise — só tecido/couro (uma personalização), linhas de preço na derivação 208
