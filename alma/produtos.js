@@ -164,6 +164,12 @@ export const PRODUTOS = {
   ...Object.fromEntries([['cadeira-taiti', 'Cadeira Taiti'], ['cadeira-terral', 'Cadeira Terral'], ['banqueta-terroir', 'Banqueta Terroir'], ['cadeira-terroir', 'Cadeira Terroir'], ['namoradeira-terroir', 'Namoradeira Terroir'], ['poltrona-terroir', 'Poltrona Terroir'],
     ['mesa-de-apoio-vallee', 'Mesa de Apoio Vallée'], ['poltrona-bromelia', 'Poltrona Bromélia'], ['poltrona-arace', 'Poltrona Aracê'], ['pufe-arace', 'Pufe Aracê'], ['balanco-fronde', 'Balanço Fronde']]
     .map(([arq, nome]) => ['sol-' + arq, SOL_P(nome, arq)])),
+  // Lote 6 (07/12/2026) — Íris, Botânica e Alva (corda em fios de verdade)
+  ...Object.fromEntries([['carrinho-de-cha-iris', 'Carrinho de Chá Íris'], ['poltrona-botanica', 'Poltrona Botânica'], ['mesa-de-centro-botanica', 'Mesa de Centro Botânica'], ['mesa-de-canto-botanica', 'Mesa de Canto Botânica'], ['pufe-alva', 'Pufe Alva'], ['poltrona-alta-alva', 'Poltrona Alta Alva']]
+    .map(([arq, nome]) => ['sol-' + arq, SOL_P(nome, arq)])),
+  // Galeão: a trama do corpo não tem lista no anúncio (só tecido e alumínio) e fica em cor fixa (corPreto). Os blocos "Mod 02" e "Mod 03" da fábrica são, pelas medidas, o Módulo de Canto e o Módulo 2 do site
+  ...Object.fromEntries([['modulo-1-galeao', 'Módulo 1 Galeão'], ['modulo-2-galeao', 'Módulo 2 Galeão'], ['modulo-de-canto-galeao', 'Módulo de Canto Galeão'], ['sofa-galeao', 'Sofá Galeão'], ['daybed-galeao', 'Daybed Galeão']]
+    .map(([arq, nome]) => ['sol-' + arq, SOL_P(nome, arq, { corPreto: '#B59A78' })])),
   // Pasárgada: fibra sintética
   ...Object.fromEntries([['poltrona-pasargada', 'Poltrona Pasárgada'], ['sofa-pasargada', 'Sofá Pasárgada'], ['mesa-de-centro-pasargada', 'Mesa de Centro Pasárgada'], ['mesa-de-canto-pasargada', 'Mesa de Canto Pasárgada']]
     .map(([arq, nome]) => ['sol-' + arq, SOL_P(nome, arq, { grupoTela: 'fibra', tituloTela: 'Fibra sintética ', artigoTela: 'a fibra' })])),
