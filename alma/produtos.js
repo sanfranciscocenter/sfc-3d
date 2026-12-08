@@ -173,6 +173,9 @@ export const PRODUTOS = {
   // Pasárgada: fibra sintética
   ...Object.fromEntries([['poltrona-pasargada', 'Poltrona Pasárgada'], ['sofa-pasargada', 'Sofá Pasárgada'], ['mesa-de-centro-pasargada', 'Mesa de Centro Pasárgada'], ['mesa-de-canto-pasargada', 'Mesa de Canto Pasárgada']]
     .map(([arq, nome]) => ['sol-' + arq, SOL_P(nome, arq, { grupoTela: 'fibra', tituloTela: 'Fibra sintética ', artigoTela: 'a fibra' })])),
+  // Recortes de composição: os dois sofás Alexandria saem do bloco "Sofá Menor Manara" (dois módulos curvos; o de canto é o módulo com braço de trama,
+  // o sem braço é o módulo com a mesa ripada na ponta; trama em cor fixa, como no Daybed). A Namoradeira Ínsula é montada com as duas poltronas laterais da "Linha Modular Isla"
+  ...Object.fromEntries([['sofa-de-canto-alexandria', 'Sofá de Canto Alexandria'], ['sofa-alexandria-sem-braco', 'Sofá Alexandria sem Braço'], ['namoradeira-insula', 'Namoradeira Ínsula']].map(([arq, nome]) => ['sol-' + arq, SOL_P(nome, arq)])),
   // Trama como linha de preço (derivação "Trama:" do anúncio): corda náutica ou fibra sintética. O 3D traz as duas listas e, dentro da loja,
   // mostra só as das linhas que o anúncio tem à venda (produto.html, GRUPOS_TELA)
   ...Object.fromEntries([['cadeira-marina', 'Cadeira Marina'], ['cadeira-marina-com-bracos', 'Cadeira Marina com Braços'], ['cadeira-serena', 'Cadeira Serena'], ['banqueta-serena', 'Banqueta Serena'], ['chaise-nuance', 'Chaise Nuance'], ['chaise-remanso', 'Chaise Remanso']]
