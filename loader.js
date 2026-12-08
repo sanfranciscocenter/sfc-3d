@@ -267,6 +267,8 @@
     ...Object.fromEntries(['cadeira-taiti', 'banqueta-terroir', 'cadeira-terroir', 'carrinho-de-cha-iris', 'poltrona-botanica'].map(u => ['/' + u, { pagina: 'produto.html', params: 'p=sol-' + u, sel: { tela: 'Escolha a cor da corda (SOL):', metal: 'Escolha a cor do alumínio (SOL):' } }])),
     ...Object.fromEntries(['poltrona-arace', 'pufe-arace'].map(u => ['/' + u, { pagina: 'produto.html', params: 'p=sol-' + u, sel: { acabamento: 'Escolha o tecido (SOL):', metal: 'Escolha a cor do alumínio (SOL):' } }])),
     '/mesa-de-apoio-vallee': { pagina: 'produto.html', params: 'p=sol-mesa-de-apoio-vallee', sel: { metal: 'Escolha a cor do alumínio (SOL):' } },
+    // trama é a linha de preço (derivação 209, "Trama:"): corda náutica ou fibra sintética, cada uma com a sua lista de cor
+    ...Object.fromEntries(['cadeira-marina', 'cadeira-marina-com-bracos', 'cadeira-serena', 'banqueta-serena', 'chaise-nuance', 'chaise-remanso'].map(u => ['/' + u + '-fibra-sintetica', { pagina: 'produto.html', params: 'p=sol-' + u, derivacao: 209, tramas: { 'Corda náutica': 'tela', 'Fibra sintética': 'telaFibra' }, sel: { tela: 'Escolha a cor da corda (SOL):', telaFibra: 'Escolha a cor da fibra (SOL):', metal: 'Escolha a cor do alumínio (SOL):' } }])),
     ...Object.fromEntries(['poltrona-pasargada', 'sofa-pasargada'].map(u => ['/' + u, { pagina: 'produto.html', params: 'p=sol-' + u, sel: { acabamento: 'Escolha o tecido (SOL):', tela: 'Escolha a cor da fibra (SOL):', metal: 'Escolha a cor do alumínio (SOL):' } }])),
     ...Object.fromEntries(['mesa-de-centro-pasargada', 'mesa-de-canto-pasargada'].map(u => ['/' + u, { pagina: 'produto.html', params: 'p=sol-' + u, sel: { tela: 'Escolha a cor da fibra (SOL):', metal: 'Escolha a cor do alumínio (SOL):' } }])),
     ...Object.fromEntries(['pufe-insula', 'daybed-alexandria', 'modulo-1-galeao', 'modulo-2-galeao', 'modulo-de-canto-galeao', 'sofa-galeao', 'daybed-galeao'].map(u => ['/' + u, { pagina: 'produto.html', params: 'p=sol-' + u, sel: { acabamento: 'Escolha o tecido (SOL):', metal: 'Escolha a cor do alumínio (SOL):' } }])),
@@ -488,9 +490,11 @@
   }
   // a personalização que guarda o acabamento depende da linha: couro e tela têm lista própria em alguns anúncios
   const selAcab = linha => linha === 'Couro legítimo' && cfg.sel.couro ? cfg.sel.couro : /^Tela/.test(linha || '') && cfg.sel.telaLinha ? cfg.sel.telaLinha : cfg.sel.acabamento;
+  // trama como linha (Solenne: corda ou fibra): cada linha tem a sua personalização de cor (cfg.tramas = { linha: chave em sel })
+  const selTela = linha => (cfg.tramas && cfg.sel[cfg.tramas[linha]]) || cfg.sel.tela;
   const estadoDaPagina = () => ({
     sfc3d: 'estado', precos: precosPorLinha(), cartoes: cfg.cartoes ? cartoesAtuais() : [], todos: Object.fromEntries([...document.querySelectorAll('select.select-personaliza')].map(s => [s.name, s.value])),
-    madeira: (cfg.sel.madeira && sel(cfg.sel.madeira)?.value) || '', tela: (cfg.sel.tela && sel(cfg.sel.tela)?.value) || '', acabamento: (cfg.sel.acabamento && sel(selAcab(linhaAtual()))?.value) || '',
+    madeira: (cfg.sel.madeira && sel(cfg.sel.madeira)?.value) || '', tela: (cfg.sel.tela && sel(selTela(linhaAtual()))?.value) || '', acabamento: (cfg.sel.acabamento && sel(selAcab(linhaAtual()))?.value) || '',
     metal: (cfg.sel.metal && sel(cfg.sel.metal)?.value) || '', laca: (cfg.sel.laca && sel(cfg.sel.laca)?.value) || '', linha: cfg.derivacao ? linhaAtual() : '', tamanho: tamanhoAtual()
   });
 
@@ -571,7 +575,7 @@
     // a troca de linha desmarcou algum cartão que o cliente já tinha escolhido? marca de novo (se o grupo dele ficou sem nenhum)
     for (const nome of tamAntes) { const c = [...document.querySelectorAll('.sfc-tamc')].find(x => nomeCartao(x) === nome); if (c && !c.classList.contains('is-on') && !c.parentElement.querySelector('.sfc-tamc.is-on')) await trocaCartoes([nome]); }
     // só as personalizações que este anúncio tem (o estofado não tem tela)
-    const pares = ['acabamento', 'tela', 'madeira', 'metal', 'laca'].filter(k => cfg.sel[k] && d[k]).map(k => [k === 'acabamento' ? selAcab(d.linha) : k === 'madeira' && d.selMadeira ? d.selMadeira : cfg.sel[k], d[k]]);
+    const pares = ['acabamento', 'tela', 'madeira', 'metal', 'laca'].filter(k => cfg.sel[k] && d[k]).map(k => [k === 'acabamento' ? selAcab(d.linha) : k === 'tela' ? selTela(d.linha) : k === 'madeira' && d.selMadeira ? d.selMadeira : cfg.sel[k], d[k]]);
     let ok = 0;
     for (let tentativa = 0; tentativa < 3 && ok < pares.length; tentativa++) {
       ok = pares.filter(([n, v]) => grava(n, v)).length;
@@ -580,7 +584,7 @@
     await zz(700);   // confere de novo: o tema refaz o bloco depois de trocar a linha
     const firmes = pares.filter(([n, v]) => sel(n)?.value === v || grava(n, v)).length;
     const tudo = okTam && okLinha && firmes === pares.length;
-    const resumo = [cfg.tamanho && d.tamanho ? d.tamanho + ' cm' : '', cfg.cartoes && d.cartoes ? d.cartoes.join(', ') : '', cfg.sel.madeira ? d.madeira : '', cfg.sel.tela && d.tela ? (/VND/.test(cfg.sel.tela) ? 'tela ' : /SUP/.test(cfg.sel.tela) ? 'recouro ' : 'palha ') + d.tela : '', d.acabamento, cfg.sel.metal && d.metal ? 'metal ' + d.metal : '', cfg.sel.laca && d.laca ? 'pintura ' + d.laca : ''].filter(Boolean).join(', ');
+    const resumo = [cfg.tamanho && d.tamanho ? d.tamanho + ' cm' : '', cfg.cartoes && d.cartoes ? d.cartoes.join(', ') : '', cfg.sel.madeira ? d.madeira : '', cfg.sel.tela && d.tela ? (/SOL/.test(cfg.sel.tela) ? (/corda/.test(selTela(d.linha)) ? 'corda ' : /fibra/.test(selTela(d.linha)) ? 'fibra ' : 'tela ') : /VND/.test(cfg.sel.tela) ? 'tela ' : /SUP/.test(cfg.sel.tela) ? 'recouro ' : 'palha ') + d.tela : '', d.acabamento, cfg.sel.metal && d.metal ? 'metal ' + d.metal : '', cfg.sel.laca && d.laca ? 'pintura ' + d.laca : ''].filter(Boolean).join(', ');
     avisa(tudo ? 'Configuração aplicada: ' + resumo : 'Não consegui marcar todas as opções. Confira a seleção abaixo.');
     const alvo = document.querySelector('.sfc-linhas') || sel(cfg.sel.acabamento || cfg.sel.madeira);
     if (alvo && alvo.scrollIntoView) alvo.scrollIntoView({ behavior: 'smooth', block: 'center' });
