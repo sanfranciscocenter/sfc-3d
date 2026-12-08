@@ -5,7 +5,7 @@
 // Alumínio: opções de "Escolha a cor do alumínio (SOL):"; cor tirada da amostra do mostruário (pintura fosca).
 const lista = (s) => s.split('|');
 export const SOL = {
-  pasta: 'sol',
+  pasta: 'sol', semLinha: true,   // preço único: a barra do pop-up mostra o nome do produto, não "Linha Tecidos"
   selTecido: 'Escolha o tecido (SOL):',
   cod: v => ((/^([A-Z]{2}-\d+)/.exec(v) || [])[1] || '').toLowerCase(),
   tile: 0.09, tileCouro: 0.09, telaTile: 0.04,   // lado real da textura, em metros (estimado pela amostra)
