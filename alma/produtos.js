@@ -173,6 +173,10 @@ export const PRODUTOS = {
   // Pasárgada: fibra sintética
   ...Object.fromEntries([['poltrona-pasargada', 'Poltrona Pasárgada'], ['sofa-pasargada', 'Sofá Pasárgada'], ['mesa-de-centro-pasargada', 'Mesa de Centro Pasárgada'], ['mesa-de-canto-pasargada', 'Mesa de Canto Pasárgada']]
     .map(([arq, nome]) => ['sol-' + arq, SOL_P(nome, arq, { grupoTela: 'fibra', tituloTela: 'Fibra sintética ', artigoTela: 'a fibra' })])),
+  // Trama como linha de preço (derivação "Trama:" do anúncio): corda náutica ou fibra sintética. O 3D traz as duas listas e, dentro da loja,
+  // mostra só as das linhas que o anúncio tem à venda (produto.html, GRUPOS_TELA)
+  ...Object.fromEntries([['cadeira-marina', 'Cadeira Marina'], ['cadeira-marina-com-bracos', 'Cadeira Marina com Braços'], ['cadeira-serena', 'Cadeira Serena'], ['banqueta-serena', 'Banqueta Serena'], ['chaise-nuance', 'Chaise Nuance'], ['chaise-remanso', 'Chaise Remanso']]
+    .map(([arq, nome]) => ['sol-' + arq, SOL_P(nome, arq, { grupoTela: ['corda', 'fibra'], tramas: { corda: 'Corda náutica', fibra: 'Fibra sintética' }, tituloTela: 'Trama ', artigoTela: 'a trama' })])),
   // Litoral (T-132): catálogo em lit/catalogo.js. Blocos do perfil da fábrica na 3D Warehouse, reduzidos e com os materiais renomeados
   // para TECIDO / MADEIRA / PALHA (tela de ratan) / PRETO / ACO; LIT_P liga cada nome ao papel. Tamanho único; linha de preço = tecido.
   'lit-cadeira-enseada-estofada': LIT_P('Cadeira Enseada Estofada', 'cadeira-enseada-estofada'),   // 47 × 83 × 58, confere com a foto do anúncio
