@@ -216,7 +216,10 @@ const DEBUG = par.get('debug') === '1';
 const EH_CMB = !!P && (P.marca === 'cmb' || P.marca === 'mcb' || P.marca === 'lit' || P.marca === 'sol'), CMB = P && P.marca === 'mcb' ? MCB : P && P.marca === 'lit' ? LIT : P && P.marca === 'sol' ? SOL : CMB0, EH_VND = !!P && (P.marca === 'vnd' || EH_CMB);   // marcas com 'telas' próprias no catálogo (Combinare: recouro)   // Vindima: telas próprias (foto opaca), madeiras por produto, tamanhos com nome
 const PALHAS0 = EH_VND ? (EH_CMB ? CMB : VND).telas : PALHAS_ALMA;
 // catálogo com mais de uma lista de tela (Solenne: corda, tela sling, fibra): o 3º item de cada tela é o grupo e o produto diz qual usa (grupoTela)
-const PALHAS = PALHAS0.some(t => t[2] === 'sling' || t[2] === 'fibra') ? PALHAS0.filter(t => (t[2] || 'corda') === ((P && P.grupoTela) || 'corda')) : PALHAS0;
+// grupoTela em lista (['corda', 'fibra']): anúncio em que a trama é a linha de preço (P.tramas = { grupo: nome da linha no site }). Entram as duas listas;
+// dentro da loja só aparecem as das linhas que o anúncio tem à venda, e a escolha troca a linha na página
+const GRUPOS_TELA = P && Array.isArray(P.grupoTela) ? P.grupoTela : null;
+const PALHAS = PALHAS0.some(t => t[2] === 'sling' || t[2] === 'fibra') ? PALHAS0.filter(t => GRUPOS_TELA ? GRUPOS_TELA.includes(t[2] || 'corda') : (t[2] || 'corda') === ((P && P.grupoTela) || 'corda')) : PALHAS0;
 
 /* ---------- 1. Modelo ---------- */
 function analisa(geo) {
@@ -779,6 +782,7 @@ const MADS = EH_KF ? (P.grupoMad ? KF.madeiras.filter(m => m[4] === P.grupoMad) 
 const infoMad = m => { const e = m && m[3]; if (!e) return null; if (e.esp === 'laca' && P.lacaNoJequitiba) return { linha: KF.especies.jequitiba.linha, sel: P.selJequitiba, valor: 'Laca ' + e.valor }; const E = KF.especies[e.esp]; return { linha: E.linha, sel: (e.esp === 'jequitiba' && P.selJequitiba) || E.sel, valor: e.valor }; };   // KF: [nome, cor]; Alma: [nome, arquivo, rugosidade]
 const TAMANHOS = (P && P.tamanhos) || [], TAM_NOMES = (P && P.tamanhoNomes) || null, TAM_ROT = (P && P.tamanhoRotulos) || TAM_NOMES;   // rótulo curto na tela quando o nome do cartão do site é longo (mesas Litoral)   // camas: Solteiro, Casal, Queen, King
 const telaTipo = () => /^Sint/.test(PALHAS[estado.e][0]) ? 'sintética' : 'natural';
+const grupoDaTela = i => PALHAS[i][2] || 'corda', linhaTrama = () => GRUPOS_TELA && P.tramas ? P.tramas[grupoDaTela(estado.e)] || '' : '';
 if (EH_KF) {
   estado.t = CAT.valido(par.get('t')) ? par.get('t') : LINHAS[0][1][0];
   estado.x = num('x', METAIS.length - 1, 0); estado.m = num('m', MADS.length - 1, 0);
@@ -794,8 +798,8 @@ async function aplica() {
   if (METAIS.length) $('nm-metal').textContent = METAIS[estado.x][0];
   if (TAMANHOS.length) $('nm-tamanho').textContent = TAM_ROT ? TAM_ROT[estado.z] : TAMANHOS[estado.z] + ' cm de largura';
   if (EMBED) {
-    const l = tem('tecido') && !KF.semLinha ? CAT.linha(estado.t) : '';   // Ancezki: preço único, sem linha de tecido
-    $('b-linha').textContent = P.linhaDaMadeira ? infoMad(MADS[estado.m]).linha : MODELO() ? MODELO()[2] : l ? 'Linha ' + l : P.nome; $('b-preco').textContent = (precos && (precos[MODELO() ? MODELO()[2] : l] || (MODELO() ? '' : Object.values(precos)[0]))) || '';
+    const l = GRUPOS_TELA ? linhaTrama() : tem('tecido') && !KF.semLinha ? CAT.linha(estado.t) : '';   // Ancezki: preço único, sem linha de tecido
+    $('b-linha').textContent = P.linhaDaMadeira ? infoMad(MADS[estado.m]).linha : MODELO() ? MODELO()[2] : l ? (GRUPOS_TELA ? l : 'Linha ' + l) : P.nome; $('b-preco').textContent = (precos && (precos[MODELO() ? MODELO()[2] : l] || (MODELO() ? '' : Object.values(precos)[0]))) || '';
   }
   if (!pronto || !mv.model || DEBUG) return;
   const urlM = P.texMadeira ? P.texMadeira : EH_KF ? PASTA + '/madeiras/' + MADS[estado.m][2] : CDN + 'madeiras-v2/' + arqM, [forca, rough, volume] = TIPO[CAT.tipo(estado.t)];
@@ -851,7 +855,8 @@ function montaInterface() {
   if (EH_KF) MADS.forEach(([nome, cor], i) => pilula(boxM, nome, cor, i === estado.m, () => { estado.m = i; aplica(); }, i));
   else MADEIRAS.forEach(([nome, arq], i) => boxM.appendChild(amostra(nome, CDN + 'madeiras-v2/' + arq, i === estado.m, () => estado.m = i, boxM, i)));
   PALHAS.forEach(([nome, arq, mini], i) => {
-    const b = document.createElement('button'); b.className = 'pilula'; b.type = 'button'; b.dataset.k = i; b.setAttribute('aria-pressed', i === estado.e ? 'true' : 'false');
+    if (GRUPOS_TELA && P.tramas && (!i || grupoDaTela(i) !== grupoDaTela(i - 1))) { const r = document.createElement('div'); r.className = 'linha'; r.style.cssText = 'flex-basis:100%;margin:4px 0 0'; r.dataset.g = grupoDaTela(i); r.textContent = P.tramas[grupoDaTela(i)]; boxE.appendChild(r); }
+    const b = document.createElement('button'); b.className = 'pilula'; b.type = 'button'; b.dataset.k = i; if (GRUPOS_TELA) b.dataset.g = grupoDaTela(i); b.setAttribute('aria-pressed', i === estado.e ? 'true' : 'false');
     const bola = document.createElement('i'); bola.style.backgroundImage = EH_VND ? `url("${PASTA}/telas/${arq}")` : `url("${LOJA}${mini}?ims=fit-in/96x96")`; if (EH_VND) bola.style.backgroundSize = '200%';
     b.append(bola, nome.replace(/ PN\d+$/, ''));
     b.addEventListener('click', () => { marca(boxE, b); estado.e = i; aplica(); });
@@ -893,6 +898,12 @@ if (EMBED) {
     if (d.precos && typeof d.precos === 'object') precos = d.precos;
     const noSite = [].concat(d.cartoes || []), m = MADS.findIndex(x => { const i = infoMad(x); return i ? !!d.todos && d.todos[i.sel] === i.valor && (P.linhaDaMadeira ? d.linha === i.linha : noSite.includes(i.linha)) : x[0] === d.madeira; }); if (m >= 0) estado.m = m;
     const e = PALHAS.findIndex(x => x[0] === d.tela); if (e >= 0) estado.e = e;
+    if (GRUPOS_TELA && P.tramas) {   // trama como linha: ficam só as listas das linhas à venda neste anúncio; sem cor escolhida, começa na linha marcada na página
+      const aVenda = GRUPOS_TELA.filter(g => (precos && precos[P.tramas[g]]) || P.tramas[g] === d.linha), vale = aVenda.length ? aVenda : GRUPOS_TELA;
+      boxE.querySelectorAll('[data-g]').forEach(el => el.style.display = vale.includes(el.dataset.g) ? '' : 'none');
+      const daLinha = vale.find(g => P.tramas[g] === d.linha) || vale[0];
+      if (e < 0 ? grupoDaTela(estado.e) !== daLinha : !vale.includes(grupoDaTela(estado.e))) estado.e = PALHAS.findIndex((x, i) => grupoDaTela(i) === daLinha);
+    }
     const c = CAT.deSite(d.acabamento); if (CAT.valido(c)) estado.t = c;
     const x = P.modelos ? METAIS.findIndex(q => q[2] === d.linha && (!q[3] || q[4] === d[q[3]])) : METAIS.findIndex(q => q[0] === d.metal); if (x >= 0) estado.x = x;
     else if (P.modelos) { const x2 = METAIS.findIndex(q => q[2] === d.linha); if (x2 >= 0) estado.x = x2; }   // Modelo escolhido na página, cor ainda não
@@ -901,7 +912,7 @@ if (EMBED) {
   });
   $('usar').addEventListener('click', () => parent.postMessage({
     sfc3d: 'usar', madeira: !tem('madeira') ? '' : infoMad(MADS[estado.m]) ? infoMad(MADS[estado.m]).valor : MADS[estado.m][0], selMadeira: infoMad(MADS[estado.m]) ? infoMad(MADS[estado.m]).sel : '', tela: tem('palha') ? PALHAS[estado.e][0] : '',
-    acabamento: tem('tecido') ? CAT.valorSite(estado.t) : '', linha: P.linhaDaMadeira ? infoMad(MADS[estado.m]).linha : MODELO() ? MODELO()[2] : tem('tecido') && !P.semLinha ? CAT.linha(estado.t) : P.linhaTela && tem('palha') ? 'Tela ' + telaTipo() : '',
+    acabamento: tem('tecido') ? CAT.valorSite(estado.t) : '', linha: GRUPOS_TELA && tem('palha') ? linhaTrama() : P.linhaDaMadeira ? infoMad(MADS[estado.m]).linha : MODELO() ? MODELO()[2] : tem('tecido') && !P.semLinha ? CAT.linha(estado.t) : P.linhaTela && tem('palha') ? 'Tela ' + telaTipo() : '',
     laca: MODELO() && MODELO()[3] === 'laca' ? MODELO()[4] : '',
     cartoes: [infoMad(MADS[estado.m]) && tem('madeira') && !P.linhaDaMadeira && infoMad(MADS[estado.m]).linha, ...(P.cartoesFixos || []), TAM_NOMES && TAM_NOMES[estado.z], P.cartaoTela && tem('palha') && 'Encosto tela ' + telaTipo()].filter(Boolean),
     metal: MODELO() ? (MODELO()[3] === 'metal' ? MODELO()[4] : '') : METAIS.length && tem('metal') ? METAIS[estado.x][0] : '', tamanho: TAM_NOMES ? '' : TAMANHOS.length ? TAMANHOS[estado.z] : ''
