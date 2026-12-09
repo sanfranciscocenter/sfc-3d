@@ -7,7 +7,8 @@ const sem = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCas
 const SOLETA = ['Caramelo', 'Café', 'Preto'];
 const ehCouro = k => SOLETA.includes(k) || /^(La Paz|Dollaro)/.test(k), ehTela = k => /^(Sintética|Natural) /.test(k);
 export const VND = {
-  pasta: 'vnd', sem,
+  pasta: 'vnd',
+  painelMad: 3,   // tampo e painel: repetição do veio a ~13 x 48 cm (com 6 o desenho da amostra vira nó grande) sem,
   selTecido: 'Escolha o tecido (VND):', selCouro: 'Escolha o couro (VND):',
   cod: v => SOLETA.includes(v) ? 'soleta-' + sem(v) : ehCouro(v) ? 'couro-' + sem(v) : ehTela(v) ? 'tela-' + sem(v) : sem(v),
   tipo: k => ehCouro(k) ? 'couroFosco' : ehTela(k) ? 'medio' : /^(Luna|Liz|Mavie)/.test(k) ? 'boucle' : 'linhoKF',
