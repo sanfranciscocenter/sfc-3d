@@ -250,7 +250,7 @@ function analisa(geo) {
 
 // Geometria com mapeamento de textura (UV) em caixa, na escala real do material.
 let PAINEL_K = 0;
-function monta(geo, an, modo) {
+function monta(geo, an, modo, so) {   // so = 'painel' | 'fino': só as peças largas ou só as finas da madeira (marca com textura própria de tampo)
   const pos = geo.attributes.position, nor = geo.attributes.normal, { idx, nt, raiz, caixas } = an;
   const P3 = [], N = [], UV = [];
   const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), fn = new THREE.Vector3();
@@ -277,7 +277,7 @@ function monta(geo, an, modo) {
       if (L !== nAxis) { vA = L; uA = 3 - L - nAxis; } else { [uA, vA] = [0, 1, 2].filter(a => a !== nAxis); }
       su = MADEIRA_U; sv = MADEIRA_V;
       // tampo, prateleira e painel (peça com 45 cm ou mais num sentido e 22 cm ou mais no outro): o veio miúdo de pé de cadeira vira listra; a repetição cresce para ~27 x 96 cm. Peça fina fica como era
-      if (PAINEL) { if (cx.painel === undefined) { const dd = [...cx.tam].sort((x, y) => y - x); cx.painel = dd[0] >= 0.45 && dd[1] >= 0.22; } if (cx.painel) { su *= PAINEL; sv *= PAINEL; } }
+      if (PAINEL || so) { if (cx.painel === undefined) { const dd = [...cx.tam].sort((x, y) => y - x); cx.painel = dd[0] >= 0.45 && dd[1] >= 0.22; } if (so && (so === 'painel') !== cx.painel) continue; if (so === 'painel') su = sv = 1; else if (cx.painel) { su *= PAINEL; sv *= PAINEL; } }   // painel com textura própria: UV em metros
     } else {
       [uA, vA] = nAxis === 0 ? [2, 1] : nAxis === 1 ? [0, 2] : [0, 1];
       su = sv = lado;
@@ -650,6 +650,7 @@ async function prepararModelo(largura) {
     const mats = {
       madeira: new THREE.MeshStandardMaterial({ name: 'madeira', color: 0xffffff, roughness: 0.5, metalness: 0, side: EH_VND || P.duasFaces ? THREE.DoubleSide : THREE.FrontSide }),   // Vindima: blocos com faces viradas ao contrário
       tecido: new THREE.MeshPhysicalMaterial({ name: 'tecido', color: 0xffffff, roughness: 1, metalness: 0, sheen: 1, sheenRoughness: 0.8, sheenColor: new THREE.Color(0.05, 0.05, 0.05), side: THREE.DoubleSide }),   // dois lados: alguns blocos trazem o tampo como uma folha aberta
+      madeiraPainel: new THREE.MeshStandardMaterial({ name: 'madeiraPainel', color: 0xffffff, roughness: 0.5, metalness: 0, side: EH_VND || P.duasFaces ? THREE.DoubleSide : THREE.FrontSide }),   // tampo e painel de marca com textura longa (KF.madPainel)
       palha: new THREE.MeshStandardMaterial({ name: 'palha', color: 0xffffff, roughness: 0.7, metalness: 0, side: THREE.DoubleSide, alphaTest: 0.5 }),
       metal: new THREE.MeshStandardMaterial({ name: 'metal', color: new THREE.Color(P.corMetal || '#B9B6AE'), roughness: 0.32, metalness: 1, side: EH_VND ? THREE.DoubleSide : THREE.FrontSide }),
       preto: new THREE.MeshStandardMaterial({ name: 'preto', color: new THREE.Color(P.corPreto || '#1c1b1a'), roughness: P.corPreto ? 0.85 : 0.6, metalness: 0 }),   // P.corPreto: peça de cor fixa que não é preta (trama que o anúncio não deixa escolher)
@@ -682,6 +683,11 @@ async function prepararModelo(largura) {
     for (const [papel, geos] of Object.entries(porPapel)) {
       papeis.add(papel);
       const modo = papel === 'madeira' || papel === 'palha' ? papel : 'tecido';
+      if (papel === 'madeira' && KF.madPainel && !(KF.madPainel.fora && KF.madPainel.fora.test(CHAVE))) {   // peça fina no material de sempre; tampo e painel num material à parte, com a textura longa
+        const ans = geos.map(g => [g, analisa(g)]);
+        for (const [so, nm] of [['fino', 'madeira'], ['painel', 'madeiraPainel']]) { const gs = ans.map(([g, a]) => monta(g, a, 'madeira', so)).filter(g => g.attributes.position.count); if (gs.length) { const m = new THREE.Mesh(junta(gs), mats[nm]); m.name = nm; cena.add(m); } }
+        continue;
+      }
       const m = new THREE.Mesh(junta(geos.map(g => monta(g, analisa(g), modo))), mats[papel]); m.name = papel; cena.add(m);
     }
   }
@@ -822,6 +828,14 @@ async function aplica() {
   if (m && mc && EH_KF) m.pbrMetallicRoughness.setRoughnessFactor(0.72);
   // mármore no lugar da madeira (Mesa Franci): a malha usa a escala do veio (4,5 x 16 cm); a pedra é ampliada para ~64 cm e fica polida, sem o relevo do veio
   if (m && mc && EH_KF) { const e3 = MADS[estado.m][3], pedra = !!(e3 && (e3.esp === 'marmore' || e3.pedra)); for (const info of [m.pbrMetallicRoughness.baseColorTexture, m.normalTexture]) { const s = info && info.texture && info.texture.sampler; if (s && s.setScale) s.setScale(e3 && e3.eu ? { u: e3.eu, v: e3.ev } : pedra ? { u: 0.07 * (PAINEL_K || 1), v: 0.25 * (PAINEL_K || 1) } : { u: 1, v: 1 }); if (s && KF.madEspelho && s.setWrapS) { s.setWrapS(33648); s.setWrapT(33648); } } if (e3 && e3.lisa) { m.pbrMetallicRoughness.baseColorTexture.setTexture(null); m.pbrMetallicRoughness.setBaseColorFactor(MADS[estado.m][1]); } if (pedra) { m.normalTexture.setTexture(null); m.pbrMetallicRoughness.setRoughnessFactor(e3.rug != null ? e3.rug : 0.2); } m.pbrMetallicRoughness.setMetallicFactor((e3 && e3.met) || 0); }
+  const mp = KF.madPainel && mat('madeiraPainel');
+  if (mp) {   // tampo e painel: textura longa da mesma madeira (laca segue lisa)
+    const arqP = MADS[estado.m][2], lisaP = /^laca-/.test(arqP), up = PASTA + '/madeiras/' + (lisaP ? '' : KF.madPainel.pasta + '/') + arqP;
+    const [pcor, prel] = await Promise.all([textura('mpc:' + up, up, 'image/jpeg'), lisaP ? null : textura('mpn:' + up, relevoDe(up, KF.madPainel.relevo || 0.8, 640, 960), 'image/jpeg')]);
+    if (minha !== vez) return;
+    mp.pbrMetallicRoughness.setBaseColorFactor('#ffffff'); mp.pbrMetallicRoughness.baseColorTexture.setTexture(pcor); mp.normalTexture.setTexture(prel); mp.pbrMetallicRoughness.setRoughnessFactor(0.72); mp.pbrMetallicRoughness.setMetallicFactor(0);
+    for (const info of [mp.pbrMetallicRoughness.baseColorTexture, mp.normalTexture]) { const s = info && info.texture && info.texture.sampler; if (s && s.setScale) s.setScale({ u: 1 / KF.madPainel.larg, v: 1 / KF.madPainel.comp }); }
+  }
   if (t && tc) { t.pbrMetallicRoughness.setBaseColorFactor('#ffffff'); t.pbrMetallicRoughness.baseColorTexture.setTexture(tc); t.normalTexture.setTexture(tn); t.pbrMetallicRoughness.setRoughnessFactor(rough); }
   // escala própria do couro: tem de ser aplicada DEPOIS de pôr a textura no material (antes disso o visualizador descarta)
   if (t && tc) { const e = CAT.escala(estado.t); for (const info of [t.pbrMetallicRoughness.baseColorTexture, t.normalTexture]) { const s = info && info.texture && info.texture.sampler; if (s && s.setScale) s.setScale({ u: e, v: e }); } }
