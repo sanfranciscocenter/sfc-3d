@@ -249,10 +249,12 @@ function analisa(geo) {
 }
 
 // Geometria com mapeamento de textura (UV) em caixa, na escala real do material.
+let PAINEL_K = 0;
 function monta(geo, an, modo) {
   const pos = geo.attributes.position, nor = geo.attributes.normal, { idx, nt, raiz, caixas } = an;
   const P3 = [], N = [], UV = [];
   const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), fn = new THREE.Vector3();
+  const PAINEL = modo === 'madeira' && P && P.marca !== 'bru' ? (P.painelMad != null ? P.painelMad : KF.painelMad != null ? KF.painelMad : 6) : 0; if (PAINEL) PAINEL_K = PAINEL;   // Brunido tem escala própria por opção de tampo (eu/ev)
   const lado = modo === 'palha' ? (P.palhaTile || (EH_VND && (EH_CMB ? CMB : VND).telaTile) || PALHA_TILE) : CAT.tile;
   // Correção de bloco: peça fechada com as faces viradas para dentro (aparece "furada", dá para ver através dela).
   // O volume assinado de cada peça solta diz se está do avesso; nesse caso a ordem dos vértices é invertida.
@@ -271,9 +273,11 @@ function monta(geo, an, modo) {
     const an3 = [Math.abs(fn.x), Math.abs(fn.y), Math.abs(fn.z)], nAxis = an3.indexOf(Math.max(...an3));
     let uA, vA, su, sv;
     if (modo === 'madeira') {
-      const L = caixas.get(r).longo;   // o veio acompanha o comprimento de cada peça
+      const cx = caixas.get(r), L = cx.longo;   // o veio acompanha o comprimento de cada peça
       if (L !== nAxis) { vA = L; uA = 3 - L - nAxis; } else { [uA, vA] = [0, 1, 2].filter(a => a !== nAxis); }
       su = MADEIRA_U; sv = MADEIRA_V;
+      // tampo, prateleira e painel (peça com 45 cm ou mais num sentido e 22 cm ou mais no outro): o veio miúdo de pé de cadeira vira listra; a repetição cresce para ~27 x 96 cm. Peça fina fica como era
+      if (PAINEL) { if (cx.painel === undefined) { const dd = [...cx.tam].sort((x, y) => y - x); cx.painel = dd[0] >= 0.45 && dd[1] >= 0.22; } if (cx.painel) { su *= PAINEL; sv *= PAINEL; } }
     } else {
       [uA, vA] = nAxis === 0 ? [2, 1] : nAxis === 1 ? [0, 2] : [0, 1];
       su = sv = lado;
@@ -817,7 +821,7 @@ async function aplica() {
   if (m && mc) { m.pbrMetallicRoughness.setBaseColorFactor('#ffffff'); m.pbrMetallicRoughness.baseColorTexture.setTexture(mc); m.normalTexture.setTexture(mn); m.pbrMetallicRoughness.setRoughnessFactor(roughM); }
   if (m && mc && EH_KF) m.pbrMetallicRoughness.setRoughnessFactor(0.72);
   // mármore no lugar da madeira (Mesa Franci): a malha usa a escala do veio (4,5 x 16 cm); a pedra é ampliada para ~64 cm e fica polida, sem o relevo do veio
-  if (m && mc && EH_KF) { const e3 = MADS[estado.m][3], pedra = !!(e3 && (e3.esp === 'marmore' || e3.pedra)); for (const info of [m.pbrMetallicRoughness.baseColorTexture, m.normalTexture]) { const s = info && info.texture && info.texture.sampler; if (s && s.setScale) s.setScale(e3 && e3.eu ? { u: e3.eu, v: e3.ev } : pedra ? { u: 0.07, v: 0.25 } : { u: 1, v: 1 }); } if (e3 && e3.lisa) { m.pbrMetallicRoughness.baseColorTexture.setTexture(null); m.pbrMetallicRoughness.setBaseColorFactor(MADS[estado.m][1]); } if (pedra) { m.normalTexture.setTexture(null); m.pbrMetallicRoughness.setRoughnessFactor(e3.rug != null ? e3.rug : 0.2); } m.pbrMetallicRoughness.setMetallicFactor((e3 && e3.met) || 0); }
+  if (m && mc && EH_KF) { const e3 = MADS[estado.m][3], pedra = !!(e3 && (e3.esp === 'marmore' || e3.pedra)); for (const info of [m.pbrMetallicRoughness.baseColorTexture, m.normalTexture]) { const s = info && info.texture && info.texture.sampler; if (s && s.setScale) s.setScale(e3 && e3.eu ? { u: e3.eu, v: e3.ev } : pedra ? { u: 0.07 * (PAINEL_K || 1), v: 0.25 * (PAINEL_K || 1) } : { u: 1, v: 1 }); if (s && KF.madEspelho && s.setWrapS) { s.setWrapS(33648); s.setWrapT(33648); } } if (e3 && e3.lisa) { m.pbrMetallicRoughness.baseColorTexture.setTexture(null); m.pbrMetallicRoughness.setBaseColorFactor(MADS[estado.m][1]); } if (pedra) { m.normalTexture.setTexture(null); m.pbrMetallicRoughness.setRoughnessFactor(e3.rug != null ? e3.rug : 0.2); } m.pbrMetallicRoughness.setMetallicFactor((e3 && e3.met) || 0); }
   if (t && tc) { t.pbrMetallicRoughness.setBaseColorFactor('#ffffff'); t.pbrMetallicRoughness.baseColorTexture.setTexture(tc); t.normalTexture.setTexture(tn); t.pbrMetallicRoughness.setRoughnessFactor(rough); }
   // escala própria do couro: tem de ser aplicada DEPOIS de pôr a textura no material (antes disso o visualizador descarta)
   if (t && tc) { const e = CAT.escala(estado.t); for (const info of [t.pbrMetallicRoughness.baseColorTexture, t.normalTexture]) { const s = info && info.texture && info.texture.sampler; if (s && s.setScale) s.setScale({ u: e, v: e }); } }
