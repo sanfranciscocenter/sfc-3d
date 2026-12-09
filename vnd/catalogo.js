@@ -8,6 +8,7 @@ const SOLETA = ['Caramelo', 'Café', 'Preto'];
 const ehCouro = k => SOLETA.includes(k) || /^(La Paz|Dollaro)/.test(k), ehTela = k => /^(Sintética|Natural) /.test(k);
 export const VND = {
   pasta: 'vnd',
+  madPainel: { pasta: 'painel', larg: 1.2, comp: 1.8, relevo: 0.8, fora: /cadeira|poltrona|luminaria|cabideiro/ },   // tampo e painel: textura longa em vnd/madeiras/painel (6 folhas de 20 cm; 1,20 x 1,80 m por repetição), feita das fotos do catálogo de acabamentos
   painelMad: 3,   // tampo e painel: repetição do veio a ~13 x 48 cm (com 6 o desenho da amostra vira nó grande) sem,
   selTecido: 'Escolha o tecido (VND):', selCouro: 'Escolha o couro (VND):',
   cod: v => SOLETA.includes(v) ? 'soleta-' + sem(v) : ehCouro(v) ? 'couro-' + sem(v) : ehTela(v) ? 'tela-' + sem(v) : sem(v),
