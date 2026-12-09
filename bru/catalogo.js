@@ -9,7 +9,7 @@ export const BRU = {
   cod: v => /^Couro natural/.test(v) ? 'couro-' + v.split(' ').pop().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') : ((/T\d+\s*$/.exec(v) || [''])[0]).trim().toLowerCase(),
   tipo: k => /Boucl/.test(k) ? 'boucle' : /^Cour/.test(k) ? 'couroFosco' : /Veludo/.test(k) ? 'camurca' : /Linho/.test(k) ? 'linhoKF' : 'medio',
   escala: () => 1,
-  tile: 0.20, tileCouro: 0.20,   // lado real da textura, em metros (estimado; a amostra não tem escala). Cada textura é a amostra espelhada 2 x 2, para a emenda não aparecer
+  tile: 0.14, tileCouro: 0.14,   // lado real da textura, em metros (estimado; a amostra não tem escala). Cada textura é a amostra espelhada 2 x 2, para a emenda não aparecer
   linhas: [
     ['Essencial', ['Anis T0104', 'Cinnamon T0105', 'Couríssimo Branco T100', 'Couríssimo Grey T1011', 'Couríssimo Preto T99', 'Facto Gelo T101', 'Linho Nude T117', 'Linho Pérola T1061', 'Linho Vintage T115', 'Matte T0106']],
     ['Standard', ['Adamanium T20136', 'Alasca T20129', 'Aveia T20145', 'Basalto Areia T20090', 'Basalto Cinza T20089', 'Crômio T20131', 'Linho Amêndoa T21063', 'Linho Asfalto T20097', 'Linho Crochê T20100', 'Linho Pajizo T20103', 'Nanquim T20124', 'Névoa T20126', 'Palha T20087', 'Veludo Bege T1072', 'Veludo Preto T1004', 'Veludo Verde T1055']],
