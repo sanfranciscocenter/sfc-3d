@@ -167,6 +167,7 @@ import { MCB } from './mcb/catalogo.js';
 import { LIT } from './lit/catalogo.js';
 import { SOL } from './sol/catalogo.js';
 import { ANC } from './anc/catalogo.js';
+import { BRU } from './bru/catalogo.js';
 
 const CDN = 'https://cdn.jsdelivr.net/gh/sanfranciscocenter/sfc-3d@main/pivot/';
 const LOJA = 'https://sanfranciscocenter.cdn.magazord.com.br/img/';
@@ -591,6 +592,8 @@ async function prepararModelo(largura) {
     pecas.forEach(p => { p.geo.translate(ddx, 0, 0); p.geo.computeBoundingBox(); });
   }
   // mesa redonda: o tamanho é o diâmetro — escala igual em x e z (a altura não muda)
+  // Ateliê Brunido: a profundidade muda com o tamanho (P.fundos, na ordem de P.tamanhos; P.fundoBloco = a do bloco)
+  if (P.fundos && P.fundoBloco && largura) { const kz = (P.fundos[estado.z] || P.fundoBloco) / P.fundoBloco; if (Math.abs(kz - 1) > 1e-3) pecas.forEach(p => { p.geo.scale(1, 1, kz); p.geo.computeBoundingBox(); }); }
   if (P.redonda && largura && P.tamanhoBloco) { const kr = largura / (P.tamanhoBloco / 100); pecas.forEach(p => { p.geo.scale(kr, 1, kr); p.geo.computeBoundingBox(); }); }
 
   // peças geradas aqui (não existem no bloco): pés em esfera, almofadas soltas. Posições na medida do tamanhoBloco;
@@ -755,8 +758,8 @@ const urlTecido = c => CDN + `tecidos-v2/tc${c}.jpg`;
 const tem = papel => papeis.has(papel);
 
 // Catálogo de tecidos conforme a marca do produto (Alma: códigos TC; KF: texto da opção do site)
-const EH_KF = !!P && ['kf', 'ser', 'bur', 'ipe', 'vnd', 'cmb', 'mcb', 'lit', 'anc', 'sol'].includes(P.marca);   // marcas com catálogo próprio no formato da KF
-const KF = P && P.marca === 'anc' ? ANC : P && P.marca === 'ser' ? SER : P && P.marca === 'bur' ? BUR : P && P.marca === 'ipe' ? IPE : EH_CMB ? CMB : EH_VND ? VND : KF0, PASTA = KF.pasta || 'kf';
+const EH_KF = !!P && ['kf', 'ser', 'bur', 'ipe', 'vnd', 'cmb', 'mcb', 'lit', 'anc', 'sol', 'bru'].includes(P.marca);   // marcas com catálogo próprio no formato da KF
+const KF = P && P.marca === 'bru' ? BRU : P && P.marca === 'anc' ? ANC : P && P.marca === 'ser' ? SER : P && P.marca === 'bur' ? BUR : P && P.marca === 'ipe' ? IPE : EH_CMB ? CMB : EH_VND ? VND : KF0, PASTA = KF.pasta || 'kf';
 const codKF = v => P.prefixoTecido ? P.prefixoTecido + KF.sem(v) : KF.cod ? KF.cod(v) : (/(C?\d{2,4})\s*$/.exec(v) || [])[1];
 const LINHAS0 = P && P.linhas === 'tecidos+telas' ? [...KF.linhas, ...KF.linhasTela] : (P && P.linhas) || KF.linhas;
 // semTecido: tecidos que a fábrica não faz neste produto (ex.: Sofá Oásis sem veludo, suede e nobuck)
@@ -775,8 +778,8 @@ const CAT = EH_KF ? {
 };
 // P.modelos: o anúncio tem a derivação "Modelo" que decide o acabamento do pé (inox, metalizado na cor do metal, pintado na laca).
 // A lista do 3D junta tudo: [rótulo, cor, texto do Modelo no site, personalização que guarda a cor ('metal' | 'laca' | ''), valor]
-const METAIS = P && P.modelos ? P.modelos.flatMap(mo => mo.usa === 'metal' ? KF.metais.map(([n, c]) => [n, c, mo.linha, 'metal', n]) : mo.usa === 'laca' ? (KF.lacas || []).map(([n, c]) => ['Pintado ' + n, c, mo.linha, 'laca', n]) : [[mo.nome, mo.cor, mo.linha, '', '']]) : EH_KF ? KF.metais : [];
-const MODELO = () => P && P.modelos ? METAIS[estado.x] : null;
+const METAIS = P && P.modelos ? P.modelos.flatMap(mo => mo.usa === 'metal' ? KF.metais.map(([n, c]) => [(mo.pre || '') + n, c, mo.linha, 'metal', n]) : mo.usa === 'laca' ? (KF.lacas || []).map(([n, c]) => [(mo.pre != null ? mo.pre : 'Pintado ') + n, c, mo.linha, 'laca', n]) : [[mo.nome, mo.cor, mo.linha, '', '']]) : EH_KF ? KF.metais : [];
+const MODELO = () => P && P.modelos ? METAIS[estado.x] : null, MODL = () => P && P.modeloCartao ? null : MODELO();   // modeloCartao (Ateliê Brunido): a estrutura é um cartão; a linha de preço continua sendo a do tecido
 const MADS = EH_KF ? (P.grupoMad ? KF.madeiras.filter(m => m[4] === P.grupoMad) : P.laminas ? KF.madeiras.filter(m => m[3] && P.laminas.includes(m[3].esp)) : P.madeiras ? KF.madeiras.filter(m => !m[3] && P.madeiras.includes(m[0])) : KF.madeiras.filter(m => !m[3] && m[4] !== 'cin')) : MADEIRAS;
 // Vindima, móveis em lâmina: cada opção é madeira + cor; no site a madeira é um cartão (linha) e a cor, a personalização dessa madeira
 const infoMad = m => { const e = m && m[3]; if (!e) return null; if (e.esp === 'laca' && P.lacaNoJequitiba) return { linha: KF.especies.jequitiba.linha, sel: P.selJequitiba, valor: 'Laca ' + e.valor }; const E = KF.especies[e.esp]; return { linha: E.linha, sel: (e.esp === 'jequitiba' && P.selJequitiba) || E.sel, valor: e.valor }; };   // KF: [nome, cor]; Alma: [nome, arquivo, rugosidade]
@@ -799,7 +802,7 @@ async function aplica() {
   if (TAMANHOS.length) $('nm-tamanho').textContent = TAM_ROT ? TAM_ROT[estado.z] : TAMANHOS[estado.z] + ' cm de largura';
   if (EMBED) {
     const l = GRUPOS_TELA ? linhaTrama() : tem('tecido') && !KF.semLinha ? CAT.linha(estado.t) : '';   // Ancezki: preço único, sem linha de tecido
-    $('b-linha').textContent = P.linhaDaMadeira ? infoMad(MADS[estado.m]).linha : MODELO() ? MODELO()[2] : l ? (GRUPOS_TELA ? l : 'Linha ' + l) : P.nome; $('b-preco').textContent = (precos && (precos[MODELO() ? MODELO()[2] : l] || (MODELO() ? '' : Object.values(precos)[0]))) || '';
+    $('b-linha').textContent = P.linhaDaMadeira ? infoMad(MADS[estado.m]).linha : MODL() ? MODL()[2] : l ? (GRUPOS_TELA ? l : 'Linha ' + l) : P.nome; $('b-preco').textContent = (precos && (precos[MODL() ? MODL()[2] : l] || (MODL() ? '' : Object.values(precos)[0]))) || '';
   }
   if (!pronto || !mv.model || DEBUG) return;
   const urlM = P.texMadeira ? P.texMadeira : EH_KF ? PASTA + '/madeiras/' + MADS[estado.m][2] : CDN + 'madeiras-v2/' + arqM, [forca, rough, volume] = TIPO[CAT.tipo(estado.t)];
@@ -814,7 +817,7 @@ async function aplica() {
   if (m && mc) { m.pbrMetallicRoughness.setBaseColorFactor('#ffffff'); m.pbrMetallicRoughness.baseColorTexture.setTexture(mc); m.normalTexture.setTexture(mn); m.pbrMetallicRoughness.setRoughnessFactor(roughM); }
   if (m && mc && EH_KF) m.pbrMetallicRoughness.setRoughnessFactor(0.72);
   // mármore no lugar da madeira (Mesa Franci): a malha usa a escala do veio (4,5 x 16 cm); a pedra é ampliada para ~64 cm e fica polida, sem o relevo do veio
-  if (m && mc && EH_KF) { const pedra = !!(MADS[estado.m][3] && MADS[estado.m][3].esp === 'marmore'); for (const info of [m.pbrMetallicRoughness.baseColorTexture, m.normalTexture]) { const s = info && info.texture && info.texture.sampler; if (s && s.setScale) s.setScale(pedra ? { u: 0.07, v: 0.25 } : { u: 1, v: 1 }); } if (pedra) { m.normalTexture.setTexture(null); m.pbrMetallicRoughness.setRoughnessFactor(0.2); } }
+  if (m && mc && EH_KF) { const e3 = MADS[estado.m][3], pedra = !!(e3 && (e3.esp === 'marmore' || e3.pedra)); for (const info of [m.pbrMetallicRoughness.baseColorTexture, m.normalTexture]) { const s = info && info.texture && info.texture.sampler; if (s && s.setScale) s.setScale(pedra ? { u: 0.07, v: 0.25 } : { u: 1, v: 1 }); } if (pedra) { m.normalTexture.setTexture(null); m.pbrMetallicRoughness.setRoughnessFactor(e3.rug != null ? e3.rug : 0.2); } m.pbrMetallicRoughness.setMetallicFactor((e3 && e3.met) || 0); }
   if (t && tc) { t.pbrMetallicRoughness.setBaseColorFactor('#ffffff'); t.pbrMetallicRoughness.baseColorTexture.setTexture(tc); t.normalTexture.setTexture(tn); t.pbrMetallicRoughness.setRoughnessFactor(rough); }
   // escala própria do couro: tem de ser aplicada DEPOIS de pôr a textura no material (antes disso o visualizador descarta)
   if (t && tc) { const e = CAT.escala(estado.t); for (const info of [t.pbrMetallicRoughness.baseColorTexture, t.normalTexture]) { const s = info && info.texture && info.texture.sampler; if (s && s.setScale) s.setScale({ u: e, v: e }); } }
@@ -905,16 +908,16 @@ if (EMBED) {
       if (e < 0 ? grupoDaTela(estado.e) !== daLinha : !vale.includes(grupoDaTela(estado.e))) estado.e = PALHAS.findIndex((x, i) => grupoDaTela(i) === daLinha);
     }
     const c = CAT.deSite(d.acabamento); if (CAT.valido(c)) estado.t = c;
-    const x = P.modelos ? METAIS.findIndex(q => q[2] === d.linha && (!q[3] || q[4] === d[q[3]])) : METAIS.findIndex(q => q[0] === d.metal); if (x >= 0) estado.x = x;
-    else if (P.modelos) { const x2 = METAIS.findIndex(q => q[2] === d.linha); if (x2 >= 0) estado.x = x2; }   // Modelo escolhido na página, cor ainda não
+    const naPag = q => P.modeloCartao ? noSite.includes(q[2]) : q[2] === d.linha, x = P.modelos ? METAIS.findIndex(q => naPag(q) && (!q[3] || q[4] === d[q[3]])) : METAIS.findIndex(q => q[0] === d.metal); if (x >= 0) estado.x = x;
+    else if (P.modelos) { const x2 = METAIS.findIndex(naPag); if (x2 >= 0) estado.x = x2; }   // Modelo escolhido na página, cor ainda não
     let z = TAMANHOS.indexOf(parseInt(d.tamanho, 10)); if (z < 0 && TAM_NOMES) z = TAM_NOMES.findIndex(n => [].concat(d.cartoes || [], d.tamanho).includes(n)); if (z >= 0 && z !== estado.z) { estado.z = z; trocaModelo(); }
     marcaTudo(); aplica();
   });
   $('usar').addEventListener('click', () => parent.postMessage({
     sfc3d: 'usar', madeira: !tem('madeira') ? '' : infoMad(MADS[estado.m]) ? infoMad(MADS[estado.m]).valor : MADS[estado.m][0], selMadeira: infoMad(MADS[estado.m]) ? infoMad(MADS[estado.m]).sel : '', tela: tem('palha') ? PALHAS[estado.e][0] : '',
-    acabamento: tem('tecido') ? CAT.valorSite(estado.t) : '', linha: GRUPOS_TELA && tem('palha') ? linhaTrama() : P.linhaDaMadeira ? infoMad(MADS[estado.m]).linha : MODELO() ? MODELO()[2] : tem('tecido') && !P.semLinha ? CAT.linha(estado.t) : P.linhaTela && tem('palha') ? 'Tela ' + telaTipo() : '',
+    acabamento: tem('tecido') ? CAT.valorSite(estado.t) : '', linha: GRUPOS_TELA && tem('palha') ? linhaTrama() : P.linhaDaMadeira ? infoMad(MADS[estado.m]).linha : MODL() ? MODL()[2] : tem('tecido') && !P.semLinha ? CAT.linha(estado.t) : P.linhaTela && tem('palha') ? 'Tela ' + telaTipo() : '',
     laca: MODELO() && MODELO()[3] === 'laca' ? MODELO()[4] : '',
-    cartoes: [infoMad(MADS[estado.m]) && tem('madeira') && !P.linhaDaMadeira && infoMad(MADS[estado.m]).linha, ...(P.cartoesFixos || []), TAM_NOMES && TAM_NOMES[estado.z], P.cartaoTela && tem('palha') && 'Encosto tela ' + telaTipo()].filter(Boolean),
+    cartoes: [infoMad(MADS[estado.m]) && tem('madeira') && !P.linhaDaMadeira && infoMad(MADS[estado.m]).linha, ...(P.cartoesFixos || []), P.modeloCartao && MODELO() && MODELO()[2], TAM_NOMES && TAM_NOMES[estado.z], P.cartaoTela && tem('palha') && 'Encosto tela ' + telaTipo()].filter(Boolean),
     metal: MODELO() ? (MODELO()[3] === 'metal' ? MODELO()[4] : '') : METAIS.length && tem('metal') ? METAIS[estado.x][0] : '', tamanho: TAM_NOMES ? '' : TAMANHOS.length ? TAMANHOS[estado.z] : ''
   }, '*'));
 }
