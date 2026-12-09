@@ -5,6 +5,7 @@
 const faixa = (p, s) => s.split(',').map(n => p + '-' + n);
 export const ANC = {
   pasta: 'anc',
+  madEspelho: true,   // as fotos de madeira não casam nas bordas: a repetição é espelhada (sem emenda)
   selTecido: 'Escolha o tecido (ANC):',
   cod: v => v,
   tile: 0.10, tileCouro: 0.10,   // lado real da textura, em metros (estimado; a amostra não tem escala)
