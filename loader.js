@@ -579,7 +579,8 @@
     for (let volta = 0; volta < 2; volta++) {
       okLinha = await trocaLinha(d.linha);
       // mesas Litoral (tamanho em cm + cartão de acabamento): o cartão é uma "linha" e desmarca o tamanho, então vai antes
-      okTam = cfg.tamanho && cfg.cartoes ? (await trocaCartoes(d.cartoes)) && (await trocaTamanho(d.tamanho)) : (await trocaTamanho(d.tamanho)) && (await trocaCartoes(d.cartoes));
+      // Ateliê Brunido é o contrário: o cartão de estrutura só marca depois do tamanho escolhido
+      okTam = cfg.tamanho && cfg.cartoes && !cfg.bru ? (await trocaCartoes(d.cartoes)) && (await trocaTamanho(d.tamanho)) : (await trocaTamanho(d.tamanho)) && (await trocaCartoes(d.cartoes));
       if (okLinha && okTam && (!d.linha || linhaAtual() === d.linha)) break;
     }
     // a troca de linha desmarcou algum cartão que o cliente já tinha escolhido? marca de novo (se o grupo dele ficou sem nenhum)
