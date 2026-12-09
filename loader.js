@@ -405,6 +405,11 @@
     '/cadeira-cambara': { pagina: 'produto.html', params: 'p=ser-cadeira-cambara', derivacao: 208, sel: { acabamento: 'Escolha o tecido (SER):', madeira: 'Escolha a madeira (SER):' } },
     '/banqueta-guapore': { pagina: 'produto.html', params: 'p=ser-banqueta-guapore', derivacao: 208, sel: { acabamento: 'Escolha o tecido (SER):', madeira: 'Escolha a madeira (SER):' } },
     '/cadeira-taquara': { pagina: 'produto.html', params: 'p=ser-cadeira-taquara', derivacao: 208, sel: { acabamento: 'Escolha o tecido (SER):', madeira: 'Escolha a madeira (SER):' } },
+    /*BRU-INI Ateliê Brunido*/
+    '/cadeira-solitario': { pagina: 'produto.html', params: 'p=bru-cadeira-solitario', derivacao: 208, cartoes: true, bru: true, sel: { acabamento: 'Escolha o tecido (BRU):', metal: 'Escolha a cor do aço pintado (BRU):', laca: 'Escolha o banho do inox (BRU):' } },
+    '/aparador-relicario': { pagina: 'produto.html', params: 'p=bru-aparador-relicario', tamanho: 225, cartoes: true, bru: true, tampo: true, sel: { madeira: 'tampo', metal: 'Escolha a cor do aço pintado (BRU):', laca: 'Escolha o banho do inox (BRU):' } },
+    '/mesa-de-jantar-grumet': { pagina: 'produto.html', params: 'p=bru-mesa-de-jantar-grumet', tamanho: 225, cartoes: true, bru: true, tampo: true, sel: { madeira: 'tampo', metal: 'Escolha a cor do aço pintado (BRU):', laca: 'Escolha o banho do inox (BRU):' } },
+    /*BRU-FIM*/
     '/cadeira-cartier': {
       pagina: 'produto.html', params: 'p=cartier-cadeira',
       sel: { madeira: 'Escolha a madeira (AL):', tela: 'Escolha a tela (AL):' }
@@ -469,7 +474,7 @@
     return out;
   }
   // tamanho escolhido na página (cartão marcado), em cm de largura
-  const tamanhoAtual = () => { const c = document.querySelector('.sfc-tamc.is-on'); return c ? parseInt(c.dataset.tam, 10) || '' : ''; };
+  const tamanhoAtual = () => { const c = (cfg.bru && [...document.querySelectorAll('.sfc-tamc.is-on')].find(x => parseInt(x.dataset.tam, 10))) || document.querySelector('.sfc-tamc.is-on'); return c ? parseInt(c.dataset.tam, 10) || '' : ''; };
   async function trocaTamanho(cm) {
     if (!cfg.tamanho || !cm) return true; if (tamanhoAtual() === +cm) return true;
     const c = [...document.querySelectorAll('.sfc-tamc')].find(b => parseInt(b.dataset.tam, 10) === +cm); if (!c) return false;
@@ -568,6 +573,9 @@
     // e cartões; confere e repete uma vez
     const tamAntes = [...document.querySelectorAll('.sfc-tamc.is-on')].map(nomeCartao);   // escolhas em cartão que o 3D não muda (tamanho, vidro…)
     let okLinha = false, okTam = false;
+    // Ateliê Brunido: o tipo de tampo é um cartão sem nome (data-k) e a cor fica na personalização desse tampo
+    let tampo = '';
+    if (cfg.tampo) { tampo = ((d.cartoes || []).find(c => /^tampo:/.test(c)) || '').slice(6); d = Object.assign({}, d, { cartoes: (d.cartoes || []).filter(c => !/^tampo:/.test(c)), selMadeira: '' }); }
     for (let volta = 0; volta < 2; volta++) {
       okLinha = await trocaLinha(d.linha);
       // mesas Litoral (tamanho em cm + cartão de acabamento): o cartão é uma "linha" e desmarca o tamanho, então vai antes
@@ -576,6 +584,11 @@
     }
     // a troca de linha desmarcou algum cartão que o cliente já tinha escolhido? marca de novo (se o grupo dele ficou sem nenhum)
     for (const nome of tamAntes) { const c = [...document.querySelectorAll('.sfc-tamc')].find(x => nomeCartao(x) === nome); if (c && !c.classList.contains('is-on') && !c.parentElement.querySelector('.sfc-tamc.is-on')) await trocaCartoes([nome]); }
+    if (tampo) {
+      const ct = [...document.querySelectorAll('.sfc-tamc[data-k]')].find(b => b.dataset.k.split('@')[0] === tampo); if (ct && !ct.classList.contains('is-on')) { ct.click(); await zz(800); }
+      const st = [...document.querySelectorAll('select.select-personaliza')].filter(x => /tampo/i.test(x.name)).map(x => [x, [...x.options].find(o => o.value === d.madeira || o.value.indexOf(d.madeira + ' (') === 0)]).find(p => p[1]);
+      if (st) { d.selMadeira = st[0].name; d.madeira = st[1].value; }
+    }
     // só as personalizações que este anúncio tem (o estofado não tem tela)
     const pares = ['acabamento', 'tela', 'madeira', 'metal', 'laca'].filter(k => cfg.sel[k] && d[k]).map(k => [k === 'acabamento' ? selAcab(d.linha) : k === 'tela' ? selTela(d.linha) : k === 'madeira' && d.selMadeira ? d.selMadeira : cfg.sel[k], d[k]]);
     let ok = 0;
