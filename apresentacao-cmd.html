@@ -52,7 +52,7 @@ for (const [grupo, lista] of Object.entries(PECAS)) {
   const g = document.createElement('div'); g.className = 'grade'; main.appendChild(g);
   for (const [arq, nome] of lista) {
     const a = document.createElement('a'); a.className = 'peca';
-    a.href = 'produto.html?p=ser-' + arq + '&nome=' + encodeURIComponent(nome) + '&sobre=' + encodeURIComponent('CMD');
+    a.href = 'produto.html?p=ser-' + arq + '&nome=' + encodeURIComponent(nome) + '&sobre=' + encodeURIComponent('CMD') + '&m=2';   // abre na madeira Jequitibá (a amostra Castanho do site está rosada)
     a.innerHTML = '<img loading="lazy" alt="" src="ser/vitrine/' + arq + '.jpg"><div><b></b><span>Abrir em 3D</span></div>';
     a.querySelector('b').textContent = nome; a.querySelector('img').alt = nome;
     g.appendChild(a);
