@@ -808,7 +808,7 @@ async function aplica() {
   const urlM = P.texMadeira ? P.texMadeira : EH_KF ? PASTA + '/madeiras/' + MADS[estado.m][2] : CDN + 'madeiras-v2/' + arqM, [forca, rough, volume] = TIPO[CAT.tipo(estado.t)];
   const nada = Promise.resolve(null), comTextura = tem('tecido') && urlT;
   const [mc, mn, tc, tn, pc] = await Promise.all([
-    tem('madeira') ? textura('mc:' + urlM, urlM, 'image/jpeg') : nada, tem('madeira') ? textura('mn:' + urlM, relevoDe(urlM, 1.7, 512, 1024), 'image/jpeg') : nada,
+    tem('madeira') ? textura('mc:' + urlM, urlM, 'image/jpeg') : nada, tem('madeira') ? textura('mn:' + urlM, relevoDe(urlM, EH_KF && MADS[estado.m][3] && MADS[estado.m][3].relevo != null ? MADS[estado.m][3].relevo : 1.7, 512, 1024), 'image/jpeg') : nada,
     comTextura ? textura('tc:' + estado.t, urlT, 'image/jpeg', CAT.escala(estado.t)) : nada, comTextura ? textura('tn:' + estado.t, relevoDe(urlT, forca, 1024, 1024, volume), 'image/jpeg', CAT.escala(estado.t)) : nada,
     tem('palha') ? (EH_VND && !/\.png$/.test(arqE) ? textura('p:' + arqE, PASTA + '/telas/' + arqE, 'image/jpeg') : EH_VND && !/^pn0/.test(arqE) ? textura('p:' + arqE, PASTA + '/telas/' + arqE + '?v=2', 'image/png') : textura('p:' + arqE, palhaLimpa(CDN + 'palhas-v2/' + arqE), 'image/png')) : nada
   ]);
@@ -817,7 +817,7 @@ async function aplica() {
   if (m && mc) { m.pbrMetallicRoughness.setBaseColorFactor('#ffffff'); m.pbrMetallicRoughness.baseColorTexture.setTexture(mc); m.normalTexture.setTexture(mn); m.pbrMetallicRoughness.setRoughnessFactor(roughM); }
   if (m && mc && EH_KF) m.pbrMetallicRoughness.setRoughnessFactor(0.72);
   // mármore no lugar da madeira (Mesa Franci): a malha usa a escala do veio (4,5 x 16 cm); a pedra é ampliada para ~64 cm e fica polida, sem o relevo do veio
-  if (m && mc && EH_KF) { const e3 = MADS[estado.m][3], pedra = !!(e3 && (e3.esp === 'marmore' || e3.pedra)); for (const info of [m.pbrMetallicRoughness.baseColorTexture, m.normalTexture]) { const s = info && info.texture && info.texture.sampler; if (s && s.setScale) s.setScale(pedra ? { u: 0.07, v: 0.25 } : { u: 1, v: 1 }); } if (pedra) { m.normalTexture.setTexture(null); m.pbrMetallicRoughness.setRoughnessFactor(e3.rug != null ? e3.rug : 0.2); } m.pbrMetallicRoughness.setMetallicFactor((e3 && e3.met) || 0); }
+  if (m && mc && EH_KF) { const e3 = MADS[estado.m][3], pedra = !!(e3 && (e3.esp === 'marmore' || e3.pedra)); for (const info of [m.pbrMetallicRoughness.baseColorTexture, m.normalTexture]) { const s = info && info.texture && info.texture.sampler; if (s && s.setScale) s.setScale(e3 && e3.eu ? { u: e3.eu, v: e3.ev } : pedra ? { u: 0.07, v: 0.25 } : { u: 1, v: 1 }); } if (e3 && e3.lisa) { m.pbrMetallicRoughness.baseColorTexture.setTexture(null); m.pbrMetallicRoughness.setBaseColorFactor(MADS[estado.m][1]); } if (pedra) { m.normalTexture.setTexture(null); m.pbrMetallicRoughness.setRoughnessFactor(e3.rug != null ? e3.rug : 0.2); } m.pbrMetallicRoughness.setMetallicFactor((e3 && e3.met) || 0); }
   if (t && tc) { t.pbrMetallicRoughness.setBaseColorFactor('#ffffff'); t.pbrMetallicRoughness.baseColorTexture.setTexture(tc); t.normalTexture.setTexture(tn); t.pbrMetallicRoughness.setRoughnessFactor(rough); }
   // escala própria do couro: tem de ser aplicada DEPOIS de pôr a textura no material (antes disso o visualizador descarta)
   if (t && tc) { const e = CAT.escala(estado.t); for (const info of [t.pbrMetallicRoughness.baseColorTexture, t.normalTexture]) { const s = info && info.texture && info.texture.sampler; if (s && s.setScale) s.setScale({ u: e, v: e }); } }
@@ -838,9 +838,10 @@ function amostra(rotulo, img, ativo, aoEscolher, caixa, chave) {
   b.addEventListener('click', () => { marca(caixa, b); aoEscolher(); aplica(); });
   return b;
 }
-function pilula(caixa, rotulo, cor, ativo, aoEscolher, chave) {
+const AMO = P && P.marca === 'bru' && KF.amostras || null, amo = n => AMO && AMO[n] ? LOJA + AMO[n] + '?ims=fit-in/96x96' : null;   // Brunido: miniatura = a mesma amostra do anúncio
+function pilula(caixa, rotulo, cor, ativo, aoEscolher, chave, img) {
   const b = document.createElement('button'); b.className = 'pilula'; b.type = 'button'; b.dataset.k = chave; b.setAttribute('aria-pressed', ativo ? 'true' : 'false');
-  if (cor) { const bola = document.createElement('i'); bola.style.backgroundColor = cor; b.append(bola); } else b.style.paddingLeft = '14px';
+  if (cor) { const bola = document.createElement('i'); bola.style.backgroundColor = cor; if (img) { bola.style.backgroundImage = `url("${img}")`; bola.style.backgroundColor = '#fff'; } b.append(bola); } else b.style.paddingLeft = '14px';
   b.append(rotulo);
   b.addEventListener('click', () => { marca(caixa, b); aoEscolher(); });
   caixa.appendChild(b);
@@ -855,7 +856,7 @@ async function trocaModelo() {
 }
 const boxM = $('madeiras'), boxE = $('encostos'), boxT = $('tecidos'), boxV = $('vistas'), boxX = $('metais'), boxZ = $('tamanhos');
 function montaInterface() {
-  if (EH_KF) MADS.forEach(([nome, cor], i) => pilula(boxM, nome, cor, i === estado.m, () => { estado.m = i; aplica(); }, i));
+  if (EH_KF) MADS.forEach(([nome, cor], i) => pilula(boxM, nome, cor, i === estado.m, () => { estado.m = i; aplica(); }, i, amo(nome)));
   else MADEIRAS.forEach(([nome, arq], i) => boxM.appendChild(amostra(nome, CDN + 'madeiras-v2/' + arq, i === estado.m, () => estado.m = i, boxM, i)));
   PALHAS.forEach(([nome, arq, mini], i) => {
     if (GRUPOS_TELA && P.tramas && (!i || grupoDaTela(i) !== grupoDaTela(i - 1))) { const r = document.createElement('div'); r.className = 'linha'; r.style.cssText = 'flex-basis:100%;margin:4px 0 0'; r.dataset.g = grupoDaTela(i); r.textContent = P.tramas[grupoDaTela(i)]; boxE.appendChild(r); }
@@ -870,7 +871,7 @@ function montaInterface() {
     const linha = document.createElement('div'); linha.className = 'amostras'; boxT.appendChild(linha);
     codigos.forEach(c => linha.appendChild(amostra(CAT.nome(c), CAT.mini(c) || CAT.cor(c), c === estado.t, () => estado.t = c, boxT, c)));
   });
-  METAIS.forEach(([nome, cor], i) => pilula(boxX, nome, cor, i === estado.x, () => { estado.x = i; aplica(); }, i));
+  METAIS.forEach((mt, i) => pilula(boxX, mt[0], mt[1], i === estado.x, () => { estado.x = i; aplica(); }, i, amo(mt[4] || mt[0])));
   TAMANHOS.forEach((cm, i) => pilula(boxZ, TAM_ROT ? TAM_ROT[i] : cm + ' cm', null, i === estado.z, () => { estado.z = i; aplica(); trocaModelo(); }, i));
 }
 function ajustaGrupos() {   // só aparecem os grupos de opção que este produto tem
