@@ -662,6 +662,8 @@
       const ct = [...document.querySelectorAll('.sfc-tamc[data-k]')].find(b => b.dataset.k.split('@')[0] === tampo); if (ct && !ct.classList.contains('is-on')) { ct.click(); await zz(800); }
       const st = [...document.querySelectorAll('select.select-personaliza')].filter(x => /tampo/i.test(x.name)).map(x => [x, [...x.options].find(o => o.value === d.madeira || o.value.indexOf(d.madeira + ' (') === 0)]).find(p => p[1]);
       if (st) { d.selMadeira = st[0].name; d.madeira = st[1].value; }
+      // anúncio sem cartão de tamanho: o cartão de tampo é a primeira escolha, e a estrutura só marca depois dele
+      if (cfg.bru && !okTam) okTam = await trocaCartoes(d.cartoes);
     }
     // só as personalizações que este anúncio tem (o estofado não tem tela)
     const pares = ['acabamento', 'tela', 'madeira', 'metal', 'laca'].filter(k => cfg.sel[k] && d[k]).map(k => [k === 'acabamento' ? selAcab(d.linha) : k === 'tela' ? selTela(d.linha) : k === 'madeira' && d.selMadeira ? d.selMadeira : cfg.sel[k], d[k]]);
