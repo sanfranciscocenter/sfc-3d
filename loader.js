@@ -486,7 +486,9 @@
     '/cadeira-cartier': {
       pagina: 'produto.html', params: 'p=cartier-cadeira',
       sel: { madeira: 'Escolha a madeira (AL):', tela: 'Escolha a tela (AL):' }
-    }
+    },
+    // Zomm: as escolhas ficam no bloco sfc-zomx do anúncio (tampo, cor, madeira, tamanho, canto); zomx liga a leitura e a marcação por ele
+    '/mesa-de-jantar-alpendre': { pagina: 'produto.html', params: 'p=zom-mesa-de-jantar-alpendre', tamanho: 220, cartoes: true, derivacao: 208, zomx: { canto: 'Escolha o canto do tampo (ZOM):' }, sel: {} },
   };
   const cfg = PRODUTOS[location.pathname.replace(/\/+$/, '')];
   if (!cfg) return;
@@ -572,7 +574,16 @@
   const selAcab = linha => linha === 'Couro legítimo' && cfg.sel.couro ? cfg.sel.couro : /^Tela/.test(linha || '') && cfg.sel.telaLinha ? cfg.sel.telaLinha : cfg.sel.acabamento;
   // trama como linha (Solenne: corda ou fibra): cada linha tem a sua personalização de cor (cfg.tramas = { linha: chave em sel })
   const selTela = linha => (cfg.tramas && cfg.sel[cfg.tramas[linha]]) || cfg.sel.tela;
+  // Zomm: estado do bloco de escolhas e os tamanhos à venda de cada item de preço (dos filhos do anúncio)
+  const zomxEstado = () => {
+    try {
+      const S = window.sfcZomx.estado, f = {};
+      (dataProduct.produto.derivacoes_produto || []).forEach(p => { let it = '', z = 0; (p.derivacoes || []).forEach(d => { if (+d.deri_id === cfg.derivacao) it = String(d.derivacao).replace(/\s+/g, ' ').trim(); else if (/tamanho/i.test(String(d.deri_nome || ''))) z = parseInt(d.derivacao, 10); }); if (it && z) (f[it] = f[it] || []).push(z); });
+      return { t: S.t, c: S.c, m: S.m, z: parseInt(S.z, 10) || '', canto: S.x[cfg.zomx.canto] || '', filhos: f };
+    } catch (e) { return null; }
+  };
   const estadoDaPagina = () => ({
+    zomx: cfg.zomx ? zomxEstado() : undefined,
     sfc3d: 'estado', precos: precosPorLinha(), cartoes: cfg.cartoes ? cartoesAtuais() : [], todos: Object.fromEntries([...document.querySelectorAll('select.select-personaliza')].map(s => [s.name, s.value])),
     madeira: (cfg.sel.madeira && sel(cfg.sel.madeira)?.value) || '', tela: (cfg.sel.tela && sel(selTela(linhaAtual()))?.value) || '', acabamento: (cfg.sel.acabamento && sel(selAcab(linhaAtual()))?.value) || '',
     metal: (cfg.sel.metal && sel(cfg.sel.metal)?.value) || '', laca: (cfg.sel.laca && sel(cfg.sel.laca)?.value) || '', linha: cfg.derivacao ? linhaAtual() : '', tamanho: tamanhoAtual()
@@ -609,7 +620,7 @@
     const frame = modal.querySelector('iframe');
     if (ev.source !== frame.contentWindow) return;
     if (ev.data.sfc3d === 'pronto') frame.contentWindow.postMessage(estadoDaPagina(), ORIGEM);
-    if (ev.data.sfc3d === 'usar') { const d = ev.data; fecha(); aplica(d); }
+    if (ev.data.sfc3d === 'usar') { const d = ev.data; fecha(); if (cfg.zomx && d.zomx) aplicaZomx(d.zomx); else aplica(d); }
   });
 
   /* ---------- grava a escolha na página ---------- */
@@ -640,6 +651,25 @@
     }
     for (let i = 0; i < 25; i++) { await zz(200); if (linhaAtual() === linha) { await zz(500); return true; } }
     return false;
+  }
+  // Zomm: marca a escolha do 3D tocando nos botões do próprio bloco do anúncio (ele vincula a derivação e grava as personalizações)
+  async function aplicaZomx(z) {
+    const Z = window.sfcZomx, S = () => Z.estado, por = (raiz, k) => [...document.querySelectorAll(raiz + ' [data-k]')].find(b => b.dataset.k === k);
+    const toca = async (el, ok) => { if (ok()) return true; if (!el) return false; el.click(); for (let i = 0; i < 20 && !ok(); i++) await zz(150); return ok(); };
+    let ok = !!(Z && Z.estado && Z.ativo && Z.ativo());
+    if (ok) {
+      ok = await toca(por('.sfc-zomx [data-et="t"] > .sfc-tam-grid', z.t), () => S().t === z.t); await zz(400);
+      if (z.c) ok = (await toca(por('.sfc-zomx .sfc-zomx-cor .sfc-zomx-sws', z.c), () => S().c === z.c)) && ok;
+      ok = (await toca(por('.sfc-zomx [data-et="m"] .sfc-zomx-sws', z.m), () => S().m === z.m)) && ok; await zz(300);
+      ok = (await toca([...document.querySelectorAll('.sfc-zomx-tam .sfc-tamc')].find(b => parseInt(b.dataset.tam, 10) === +z.z), () => parseInt(S().z, 10) === +z.z)) && ok;
+      const canto = () => S().x[cfg.zomx.canto] || '', quer = z.canto || '';
+      if (canto() !== quer) ok = (await toca(por('.sfc-zomx-ex', quer || canto()), () => canto() === quer)) && ok;   // tocar no canto marcado desmarca
+      for (let i = 0; i < 40 && !(Z.igual && Z.igual()); i++) await zz(250);   // o bloco leva a página até a derivação da escolha
+      ok = ok && !!(Z.igual && Z.igual()) && S().t === z.t && S().c === (z.c || '') && S().m === z.m && parseInt(S().z, 10) === +z.z;
+    }
+    avisa(ok ? 'Configuração aplicada: ' + (z.resumo || '') : 'Não consegui marcar todas as opções. Confira a seleção abaixo.');
+    const alvo = document.querySelector('.sfc-zomx'); if (alvo && alvo.scrollIntoView) alvo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    evento('sfc3d_usar', { produto: location.pathname, madeira: z.m, tela: '', acabamento: z.t + (z.c ? ' ' + z.c : ''), linha: '', aplicado: ok });
   }
   async function aplica(d) {
     // trocar a linha desmarca o tamanho (visto nas camas Vindima e nos sofás Buriti): primeiro a linha, depois tamanho
