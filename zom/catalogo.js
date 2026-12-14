@@ -1,6 +1,6 @@
 // Catálogo da Zomm para o configurador (mesmo formato de bru/catalogo.js). Mesas: tampo (material + cor), madeira da base, tamanho e canto do tampo.
 // Nomes e opções = os do bloco de escolhas do anúncio, lidos da página em 14/12/2026. Texturas em zom/madeiras, feitas das amostras do anúncio.
-// Ebanizado: lâmina de cinamomo em preto (decisão de Matheus, 14/12/2026). Sem amostra (cor estimada): só o Extraclaro branco.
+// Ebanizado: lâmina de cinamomo em preto. Extraclaro branco: mesma amostra (cor lisa) e mesmos parâmetros do vidro branco extra clear já usado no site: #F6F9FE, rugosidade 0,08. Decisões de Matheus, 14/12/2026.
 // madeira = base: [rótulo, cor média, textura, { esp: grupo de preço (cj, nc, eb), valor: opção do site }]. Repetição de 1,00 m x 2,50 m (eu/ev).
 const M = (nome, cor, arq, esp, valor) => [nome, cor, arq, { esp, valor, eu: 0.045, ev: 0.064, relevo: 0.7 }];
 const PEDRA = { rug: 0.12, lado: 1.2 }, TS = { rug: 0.38, lado: 1.2 }, VIDRO = { rug: 0.06 };
@@ -22,7 +22,7 @@ export const ZOM = {
   tampos: [
     { k: 'madeira', nome: 'Madeira', em: 'com tampo de madeira' },
     { k: 'vidro', nome: 'Vidro pintado', em: 'com vidro pintado', rot: 'Cor do vidro', cores: [['Preto', '#242424', null, VIDRO], ['Off-white', '#E4E0D7', null, VIDRO], ['Fendi', '#C6BDB6', null, VIDRO], ['Branco', '#F1F1F1', null, VIDRO]] },
-    { k: 'marm', nome: 'Marmorizado', em: 'com vidro marmorizado', rot: 'Desenho do vidro', cores: [['Ágata', '#F3F1EE', 'marmorizado-agata.jpg', PEDRA], ['Carrara Gold', '#FDFCFA', 'marmorizado-carrara-gold.jpg', PEDRA], ['Donatello', '#A0A0A0', 'marmorizado-donatello.jpg', PEDRA], ['Travertino', '#B0BABC', 'marmorizado-travertino.jpg', PEDRA], ['Extraclaro branco', '#F6F8F7', null, VIDRO]] },
+    { k: 'marm', nome: 'Marmorizado', em: 'com vidro marmorizado', rot: 'Desenho do vidro', cores: [['Ágata', '#F3F1EE', 'marmorizado-agata.jpg', PEDRA], ['Carrara Gold', '#FDFCFA', 'marmorizado-carrara-gold.jpg', PEDRA], ['Donatello', '#A0A0A0', 'marmorizado-donatello.jpg', PEDRA], ['Travertino', '#B0BABC', 'marmorizado-travertino.jpg', PEDRA], ['Extraclaro branco', '#F6F9FE', null, { rug: 0.08 }]] },
     { k: 'ts', nome: 'TS', em: 'em TS', rot: 'Padrão do TS', cores: [['Concreto', '#C7C2BC', 'ts-concreto.jpg', TS], ['Carrara', '#E8E8E4', 'ts-carrara.jpg', TS], ['Nero', '#2C2C28', 'ts-nero.jpg', TS], ['Millenia', '#C4BAAD', 'ts-millenia.jpg', TS]] }
   ],
   // tampo × grupo da madeira = item de preço do anúncio (a página manda os tamanhos à venda de cada um; fora da loja vale semTamanho)
