@@ -949,7 +949,7 @@ function zMonta() {
   const tipos = $('z-tipos'), cantos = $('z-cantos');
   ZX.tampos.forEach(t => { const i0 = ZT.findIndex(x => x.k === t.k), mini = t.cores ? amo(t.k + '|' + t.cores[Math.min(1, t.cores.length - 1)][0]) : amo('Jequitibá Natural');
     pilula(tipos, t.nome, ZT[i0].cor || '#AB774C', false, () => { if (zTampo().k !== t.k) estado.tp = i0; aplica(); }, t.k, mini); });
-  ZX.cantos.forEach((c, i) => pilula(cantos, c[2], null, false, () => { estado.ct = estado.ct === i + 1 ? 0 : i + 1; aplica(); }, i + 1));   // tocar de novo desmarca, como no anúncio
+  ZX.cantos.forEach((c, i) => pilula(cantos, c[2], amo('canto|' + c[0]) ? '#fff' : null, false, () => { estado.ct = estado.ct === i + 1 ? 0 : i + 1; aplica(); }, i + 1, amo('canto|' + c[0])));   // tocar de novo desmarca, como no anúncio
   $('g-tampo').hidden = false; $('g-canto').hidden = false;
 }
 let zCoresDe = '';
