@@ -638,7 +638,7 @@ async function prepararModelo(largura) {
   if (P.redonda && largura && P.tamanhoBloco) { const kr = largura / (P.tamanhoBloco / 100); pecas.forEach(p => { p.geo.scale(kr, 1, kr); p.geo.computeBoundingBox(); }); }
   if (ZG) {   // tampo gerado sobre as bases do bloco
     const cb = new THREE.Box3(); pecas.forEach(p => cb.union(p.geo.boundingBox));
-    tampoGerado(largura, ZG.fundo || cb.max.z - cb.min.z, ZG.r, cb.max.y, P.tampoGerado, ZG.placa).forEach((g, k) => pecas.push({ i: n++, geo: g, nomeMat: 'gerado', original: null, papel: k ? 'tampo' : 'madeira' }));
+    tampoGerado(largura, ZG.fundo || cb.max.z - cb.min.z, ZG.r, cb.max.y, P.tampoGerado, ZG.placa).forEach((g, k) => pecas.push({ i: n++, geo: g, nomeMat: 'gerado', original: null, papel: k ? 'tampo' : 'madeiraTopo' }));
   }
 
   // peças geradas aqui (não existem no bloco): pés em esfera, almofadas soltas. Posições na medida do tamanhoBloco;
@@ -690,6 +690,7 @@ async function prepararModelo(largura) {
   } else {
     const mats = {
       madeira: new THREE.MeshStandardMaterial({ name: 'madeira', color: 0xffffff, roughness: 0.5, metalness: 0, side: EH_VND || P.duasFaces ? THREE.DoubleSide : THREE.FrontSide }),   // Vindima: blocos com faces viradas ao contrário
+      madeiraTopo: new THREE.MeshStandardMaterial({ name: 'madeiraTopo', color: 0xffffff, roughness: 0.5, metalness: 0 }),   // corpo do tampo gerado (Zomm): a mesma madeira, com o ganho de luz da face de cima (ZX.ganhoTopo)
       tecido: new THREE.MeshPhysicalMaterial({ name: 'tecido', color: 0xffffff, roughness: 1, metalness: 0, sheen: 1, sheenRoughness: 0.8, sheenColor: new THREE.Color(0.05, 0.05, 0.05), side: THREE.DoubleSide }),   // dois lados: alguns blocos trazem o tampo como uma folha aberta
       madeiraPainel: new THREE.MeshStandardMaterial({ name: 'madeiraPainel', color: 0xffffff, roughness: 0.5, metalness: 0, side: EH_VND || P.duasFaces ? THREE.DoubleSide : THREE.FrontSide }),   // tampo e painel de marca com textura longa (KF.madPainel)
       palha: new THREE.MeshStandardMaterial({ name: 'palha', color: 0xffffff, roughness: 0.7, metalness: 0, side: THREE.DoubleSide, alphaTest: 0.5 }),
@@ -724,7 +725,7 @@ async function prepararModelo(largura) {
     }
     for (const [papel, geos] of Object.entries(porPapel)) {
       papeis.add(papel);
-      const modo = papel === 'madeira' || papel === 'palha' ? papel : 'tecido';
+      const modo = papel === 'madeiraTopo' ? 'madeira' : papel === 'madeira' || papel === 'palha' ? papel : 'tecido';
       if (papel === 'madeira' && KF.madPainel && !(KF.madPainel.fora && KF.madPainel.fora.test(CHAVE))) {   // peça fina no material de sempre; tampo e painel num material à parte, com a textura longa
         const ans = geos.map(g => [g, analisa(g)]);
         for (const [so, nm] of [['fino', 'madeira'], ['painel', 'madeiraPainel']]) { const gs = ans.map(([g, a]) => monta(g, a, 'madeira', so)).filter(g => g.attributes.position.count); if (gs.length) { const m = new THREE.Mesh(junta(gs), mats[nm]); m.name = nm; cena.add(m); } }
@@ -851,6 +852,8 @@ const ZT = ZX ? ZX.tampos.flatMap(t => t.cores ? t.cores.map(c => ({ k: t.k, t, 
 if (ZX) { estado.tp = num('tp', ZT.length - 1, Math.max(0, ZT.findIndex(t => t.k === ZX.abre))); estado.ct = num('ct', ZX.cantos.length, 0); }
 let zFilhos = null;   // dentro da loja: item de preço -> tamanhos à venda, lido da página
 const zTampo = () => ZT[estado.tp], zGrupo = () => MADS[estado.m][3].esp;
+// A luz do estúdio chega fraca e fria na face de cima: sem ganho, o tampo sai escuro e cinza e foge da amostra. ZX.ganhoTopo = [r, g, b] que multiplica a cor da face de cima (o.ganho troca o valor num material)
+const zGanho = (cor, o) => { const k = (o && o.ganho) || (ZX && ZX.ganhoTopo) || [1, 1, 1], lin = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }, c = cor ? [1, 3, 5].map(i => lin(parseInt(cor.slice(i, i + 2), 16))) : [1, 1, 1]; return [c[0] * k[0], c[1] * k[1], c[2] * k[2], 1]; };
 const zExiste = (k, g, cm) => { const it = (ZX.itens[k] || {})[g]; if (!it) return false; if (zFilhos) return !!zFilhos[it] && (cm == null || zFilhos[it].includes(cm)); return cm == null || !((ZX.semTamanho || {})[k] || []).includes(cm); };
 const zPlaca = () => !!ZX && zTampo().k !== 'madeira', zRaio = () => ZX && estado.ct ? ZX.cantos[estado.ct - 1][1] : 0;
 const chaveModelo = () => String(larguraAtual()) + (ZX ? '|' + zRaio() + '|' + zPlaca() : '');
@@ -891,11 +894,16 @@ async function aplica() {
   if (m && mc && EH_KF) m.pbrMetallicRoughness.setRoughnessFactor(0.72);
   // mármore no lugar da madeira (Mesa Franci): a malha usa a escala do veio (4,5 x 16 cm); a pedra é ampliada para ~64 cm e fica polida, sem o relevo do veio
   if (m && mc && EH_KF) { const e3 = MADS[estado.m][3], pedra = !!(e3 && (e3.esp === 'marmore' || e3.pedra)); for (const info of [m.pbrMetallicRoughness.baseColorTexture, m.normalTexture]) { const s = info && info.texture && info.texture.sampler; if (s && s.setScale) s.setScale(e3 && e3.eu ? { u: e3.eu, v: e3.ev } : pedra ? { u: 0.07 * (PAINEL_K || 1), v: 0.25 * (PAINEL_K || 1) } : { u: 1, v: 1 }); if (s && KF.madEspelho && s.setWrapS) { s.setWrapS(33648); s.setWrapT(33648); } } if (e3 && e3.lisa) { m.pbrMetallicRoughness.baseColorTexture.setTexture(null); m.pbrMetallicRoughness.setBaseColorFactor(MADS[estado.m][1]); } if (pedra) { m.normalTexture.setTexture(null); m.pbrMetallicRoughness.setRoughnessFactor(e3.rug != null ? e3.rug : 0.2); } m.pbrMetallicRoughness.setMetallicFactor((e3 && e3.met) || 0); }
+  const mTopo = ZX && mat('madeiraTopo');
+  if (mTopo && mc) {   // corpo do tampo: a mesma textura e a mesma escala da base, mais o ganho da face de cima
+    const e3 = MADS[estado.m][3], pb = mTopo.pbrMetallicRoughness; pb.setBaseColorFactor(zGanho(null, e3)); pb.baseColorTexture.setTexture(mc); mTopo.normalTexture.setTexture(mn); pb.setRoughnessFactor(0.72);
+    for (const info of [pb.baseColorTexture, mTopo.normalTexture]) { const s = info && info.texture && info.texture.sampler; if (s && s.setScale) { s.setScale({ u: e3.eu, v: e3.ev }); if (KF.madEspelho && s.setWrapS) { s.setWrapS(33648); s.setWrapT(33648); } } }
+  }
   const tm = ZX && mat('tampo');
   if (tm) {   // placa do tampo: cor lisa (vidro pintado) ou textura em metros (marmorizado, TS)
     const T = zTampo(), pb = tm.pbrMetallicRoughness, u = T.arq && PASTA + '/madeiras/' + T.arq, tx = u ? await textura('zt:' + u, u, 'image/jpeg') : null;
     if (minha !== vez) return;
-    pb.baseColorTexture.setTexture(tx); pb.setBaseColorFactor(tx ? '#ffffff' : T.cor); pb.setRoughnessFactor(T.o.rug != null ? T.o.rug : 0.1); pb.setMetallicFactor(0);
+    pb.baseColorTexture.setTexture(tx); pb.setBaseColorFactor(zGanho(tx ? null : T.cor, T.o)); pb.setRoughnessFactor(T.o.rug != null ? T.o.rug : 0.1); pb.setMetallicFactor(0);
     const s = tx && pb.baseColorTexture.texture && pb.baseColorTexture.texture.sampler; if (s && s.setScale) { s.setScale({ u: 1 / (T.o.lado || 1.2), v: 1 / (T.o.lado || 1.2) }); if (s.setOffset) s.setOffset({ u: 0.5, v: 0.5 }); s.setWrapS(33648); s.setWrapT(33648); }   // uma amostra inteira no meio do tampo; nas emendas ela repete espelhada
   }
   const mp = KF.madPainel && mat('madeiraPainel');
