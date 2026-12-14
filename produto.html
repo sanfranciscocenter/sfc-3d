@@ -46,6 +46,7 @@
   .pilula { display:inline-flex; align-items:center; gap:8px; border:1px solid var(--borda); background:#fff; border-radius:999px; padding:6px 14px 6px 6px; font-size:13px; color:var(--tinta); cursor:pointer; }
   .pilula i { width:28px; height:28px; border-radius:50%; background-size:cover; background-position:center; background-color:var(--neutro); box-shadow:inset 0 0 0 1px var(--borda); }
   .pilula[aria-pressed="true"] { border-color:var(--tinta); box-shadow:0 0 0 1px var(--tinta); }
+  .pilula[disabled] { opacity:.38; cursor:not-allowed; }
   .escolhido { display:flex; align-items:center; gap:12px; margin:0 0 4px; padding:0; border:0; background:none; cursor:zoom-in; text-align:left; color:inherit; }
   .escolhido i { width:64px; height:64px; border-radius:14px; background-size:220%; background-position:center; box-shadow:inset 0 0 0 1px var(--borda); flex:none; }
   .escolhido span { font-size:12px; color:var(--apoio); }
@@ -111,6 +112,13 @@
     <p class="texto"></p>
     <div id="debug" hidden style="font:12px/1.6 monospace;margin:0 0 12px"></div>
 
+    <section class="grupo" id="g-tampo" hidden>
+      <h2>Tampo <b id="nm-tampo"></b></h2>
+      <div class="pilulas" id="z-tipos"></div>
+      <div class="linha" id="z-rot"></div>
+      <div class="pilulas" id="z-cores"></div>
+      <p class="aviso" id="z-aviso" role="status" style="margin:10px 0 0"></p>
+    </section>
     <section class="grupo">
       <h2>Madeira <b id="nm-madeira"></b></h2>
       <div class="amostras" id="madeiras"></div>
@@ -131,6 +139,10 @@
     <section class="grupo" id="g-tamanho" hidden>
       <h2>Tamanho <b id="nm-tamanho"></b></h2>
       <div class="pilulas" id="tamanhos"></div>
+    </section>
+    <section class="grupo" id="g-canto" hidden>
+      <h2>Canto do tampo <b id="nm-canto"></b></h2>
+      <div class="pilulas" id="z-cantos"></div>
     </section>
     <div class="acoes">
       <button class="acao" id="compartilhar" type="button">Compartilhar esta configuração</button>
@@ -168,6 +180,7 @@ import { LIT } from './lit/catalogo.js';
 import { SOL } from './sol/catalogo.js';
 import { ANC } from './anc/catalogo.js';
 import { BRU } from './bru/catalogo.js';
+import { ZOM } from './zom/catalogo.js';
 
 const CDN = 'https://cdn.jsdelivr.net/gh/sanfranciscocenter/sfc-3d@main/pivot/';
 const LOJA = 'https://sanfranciscocenter.cdn.magazord.com.br/img/';
@@ -251,7 +264,7 @@ function analisa(geo) {
 // Geometria com mapeamento de textura (UV) em caixa, na escala real do material.
 let PAINEL_K = 0;
 function monta(geo, an, modo, so) {   // so = 'painel' | 'fino': só as peças largas ou só as finas da madeira (marca com textura própria de tampo)
-  const pos = geo.attributes.position, nor = geo.attributes.normal, { idx, nt, raiz, caixas } = an;
+  const pos = geo.attributes.position, nor = P && P.facetado && !geo.userData.normais ? null : geo.attributes.normal, { idx, nt, raiz, caixas } = an;   // facetado: peça de quinas vivas (ripado) — a normal é a da face
   const P3 = [], N = [], UV = [];
   const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), fn = new THREE.Vector3();
   const PAINEL = modo === 'madeira' && P && P.marca !== 'bru' ? (P.painelMad != null ? P.painelMad : KF.painelMad != null ? KF.painelMad : 6) : 0; if (PAINEL) PAINEL_K = PAINEL;   // Brunido tem escala própria por opção de tampo (eu/ev)
@@ -487,8 +500,32 @@ function emFloat(geo) {
   return g;
 }
 
+// Tampo de mesa gerado aqui (Zomm): retângulo de cantos com raio r, borda fina (lábio), bisel curto e chanfro longo por baixo.
+// L x D = medida do tampo; y0 = altura do apoio; c = P.tampoGerado. placa = vidro ou pedra por cima da madeira (peça à parte).
+function tampoGerado(L, D, r, y0, c, placa) {
+  const K = 10, anel = (a, b, raio, y) => { const rr = Math.max(0, Math.min(raio, a, b)), pts = [];
+    for (let q = 0; q < 4; q++) { const sx = q === 0 || q === 3 ? 1 : -1, sz = q < 2 ? 1 : -1; for (let k = 0; k <= K; k++) { const t = (q * 90 + k * 90 / K) * Math.PI / 180; pts.push([sx * (a - rr) + rr * Math.cos(t), y, sz * (b - rr) + rr * Math.sin(t), Math.cos(t), Math.sin(t)]); } }
+    return pts; };
+  const faz = () => ({ P3: [], N3: [] }), tri = (o, A, B, C, nA, nB, nC) => {
+    const ux = B[0] - A[0], uy = B[1] - A[1], uz = B[2] - A[2], vx = C[0] - A[0], vy = C[1] - A[1], vz = C[2] - A[2]; if (Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx) < 1e-10) return;
+    o.P3.push(A[0], A[1], A[2], B[0], B[1], B[2], C[0], C[1], C[2]); o.N3.push(...nA, ...nB, ...nC); };
+  // faixa entre dois anéis (A em cima, B embaixo): a normal é a do contorno, inclinada conforme a faixa desce e entra
+  const faixa = (o, A, B) => { const h = Math.abs(A[0][1] - B[0][1]), w = Math.abs(Math.abs(A[0][0]) - Math.abs(B[0][0])), l = Math.hypot(h, w) || 1, nn = p => [p[3] * h / l, -w / l, p[4] * h / l];
+    for (let i = 0; i < A.length; i++) { const j = (i + 1) % A.length; tri(o, A[i], A[j], B[i], nn(A[i]), nn(A[j]), nn(B[i])); tri(o, A[j], B[j], B[i], nn(A[j]), nn(B[j]), nn(B[i])); } };
+  const tampa = (o, A, cima) => { const C = [0, A[0][1], 0], n = [0, cima ? 1 : -1, 0]; for (let i = 0; i < A.length; i++) { const j = (i + 1) % A.length; if (cima) tri(o, C, A[j], A[i], n, n, n); else tri(o, C, A[i], A[j], n, n, n); } };
+  const geo = o => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(o.P3, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(o.N3, 3)); g.userData.normais = true; g.userData.fixo = true; g.computeBoundingBox(); return g; };
+  const a = L / 2, b = D / 2, ep = placa && c.placa ? c.placa[1] : 0, topo = y0 + c.esp - ep, corpo = faz();
+  const r1 = anel(a, b, r, topo), r2 = anel(a, b, r, topo - c.labio), r3 = anel(a - c.bisel[0], b - c.bisel[0], r - c.bisel[0], topo - c.labio - c.bisel[1]), r4 = anel(a - c.bisel[0] - c.recuo, b - c.bisel[0] - c.recuo, 0, y0 - 0.002);
+  tampa(corpo, r1, true); faixa(corpo, r1, r2); faixa(corpo, r2, r3); faixa(corpo, r3, r4); tampa(corpo, r4, false);
+  if (!ep) return [geo(corpo)];
+  const pl = faz(), d = c.placa[0], p1 = anel(a - d, b - d, Math.max(r - d, 0.002), topo + ep), p2 = anel(a - d, b - d, Math.max(r - d, 0.002), topo);
+  tampa(pl, p1, true); faixa(pl, p1, p2);
+  return [geo(corpo), geo(pl)];
+}
+
 let gltfCache = {};   // por tamanho quando o produto tem um bloco para cada medida (glbTam)
 async function prepararModelo(largura) {
+  const ZG = P.tampoGerado && largura ? { r: zRaio(), placa: zPlaca(), fundo: (P.fundos ? P.fundos[estado.z] : 0) / 100 } : null;   // lido já: o resto da função espera o bloco chegar
   const draco = new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/');
   // glb pode ser uma lista: bloco grande dividido em partes (o envio ao GitHub aceita até 10 MB por arquivo)
   const zg = P.glbTam ? estado.z : 0;
@@ -599,6 +636,10 @@ async function prepararModelo(largura) {
   // Ateliê Brunido: a profundidade muda com o tamanho (P.fundos, na ordem de P.tamanhos; P.fundoBloco = a do bloco)
   if (P.fundos && P.fundoBloco && largura) { const kz = (P.fundos[estado.z] || P.fundoBloco) / P.fundoBloco; if (Math.abs(kz - 1) > 1e-3) pecas.forEach(p => { p.geo.scale(1, 1, kz); p.geo.computeBoundingBox(); }); }
   if (P.redonda && largura && P.tamanhoBloco) { const kr = largura / (P.tamanhoBloco / 100); pecas.forEach(p => { p.geo.scale(kr, 1, kr); p.geo.computeBoundingBox(); }); }
+  if (ZG) {   // tampo gerado sobre as bases do bloco
+    const cb = new THREE.Box3(); pecas.forEach(p => cb.union(p.geo.boundingBox));
+    tampoGerado(largura, ZG.fundo || cb.max.z - cb.min.z, ZG.r, cb.max.y, P.tampoGerado, ZG.placa).forEach((g, k) => pecas.push({ i: n++, geo: g, nomeMat: 'gerado', original: null, papel: k ? 'tampo' : 'madeira' }));
+  }
 
   // peças geradas aqui (não existem no bloco): pés em esfera, almofadas soltas. Posições na medida do tamanhoBloco;
   // acompanham a largura escolhida (o miolo encolhe/estica, as pontas só se deslocam).
@@ -657,6 +698,7 @@ async function prepararModelo(largura) {
       // camas: colchão e roupa de cama do bloco, em tons neutros (não mudam com as escolhas)
       couro: new THREE.MeshStandardMaterial({ name: 'couro', color: 0x7A4A2E, roughness: 0.6, metalness: 0, side: THREE.DoubleSide }),   // detalhe em couro, fixo
       vidro: new THREE.MeshPhysicalMaterial({ name: 'vidro', color: 0xDDE8E6, roughness: 0.05, metalness: 0, transparent: true, opacity: 0.28, side: THREE.DoubleSide }),
+      tampo: new THREE.MeshStandardMaterial({ name: 'tampo', color: 0xE4E0D7, roughness: 0.1, metalness: 0 }),   // placa de vidro ou pedra do tampo gerado (Zomm); cor e textura vêm da escolha
       laca: new THREE.MeshStandardMaterial({ name: 'laca', color: 0xDAD9D5, roughness: 0.45, metalness: 0, side: THREE.DoubleSide }),   // laca fixa (corpo ou prateleira que o anúncio não deixa escolher)
       aco: new THREE.MeshStandardMaterial({ name: 'aco', color: 0x8B8D90, roughness: 0.4, metalness: 0.8, side: THREE.DoubleSide }),   // metal fixo (anúncio sem escolha de metal)
       cupula: new THREE.MeshStandardMaterial({ name: 'cupula', color: new THREE.Color(P.corCupula || '#EFE6D6'), roughness: 0.95, metalness: 0, side: THREE.DoubleSide }),   // cúpula de luminária, cor fixa
@@ -768,8 +810,8 @@ const urlTecido = c => CDN + `tecidos-v2/tc${c}.jpg`;
 const tem = papel => papeis.has(papel);
 
 // Catálogo de tecidos conforme a marca do produto (Alma: códigos TC; KF: texto da opção do site)
-const EH_KF = !!P && ['kf', 'ser', 'bur', 'ipe', 'vnd', 'cmb', 'mcb', 'lit', 'anc', 'sol', 'bru'].includes(P.marca);   // marcas com catálogo próprio no formato da KF
-const KF = P && P.marca === 'bru' ? BRU : P && P.marca === 'anc' ? ANC : P && P.marca === 'ser' ? SER : P && P.marca === 'bur' ? BUR : P && P.marca === 'ipe' ? IPE : EH_CMB ? CMB : EH_VND ? VND : KF0, PASTA = KF.pasta || 'kf';
+const EH_KF = !!P && ['kf', 'ser', 'bur', 'ipe', 'vnd', 'cmb', 'mcb', 'lit', 'anc', 'sol', 'bru', 'zom'].includes(P.marca);   // marcas com catálogo próprio no formato da KF
+const KF = P && P.marca === 'zom' ? ZOM : P && P.marca === 'bru' ? BRU : P && P.marca === 'anc' ? ANC : P && P.marca === 'ser' ? SER : P && P.marca === 'bur' ? BUR : P && P.marca === 'ipe' ? IPE : EH_CMB ? CMB : EH_VND ? VND : KF0, PASTA = KF.pasta || 'kf';
 const codKF = v => P.prefixoTecido ? P.prefixoTecido + KF.sem(v) : KF.cod ? KF.cod(v) : (/(C?\d{2,4})\s*$/.exec(v) || [])[1];
 const LINHAS0 = P && P.linhas === 'tecidos+telas' ? [...KF.linhas, ...KF.linhasTela] : (P && P.linhas) || KF.linhas;
 // semTecido: tecidos que a fábrica não faz neste produto (ex.: Sofá Oásis sem veludo, suede e nobuck)
@@ -797,13 +839,34 @@ const TAMANHOS = (P && P.tamanhos) || [], TAM_NOMES = (P && P.tamanhoNomes) || n
 const telaTipo = () => /^Sint/.test(PALHAS[estado.e][0]) ? 'sintética' : 'natural';
 const grupoDaTela = i => PALHAS[i][2] || 'corda', linhaTrama = () => GRUPOS_TELA && P.tramas ? P.tramas[grupoDaTela(estado.e)] || '' : '';
 if (EH_KF) {
-  estado.t = CAT.valido(par.get('t')) ? par.get('t') : LINHAS[0][1][0];
+  estado.t = CAT.valido(par.get('t')) ? par.get('t') : (LINHAS[0] || [0, ['']])[1][0];   // marca sem tecido (Zomm): lista vazia
   estado.x = num('x', METAIS.length - 1, 0); estado.m = num('m', MADS.length - 1, 0);
   estado.z = num('z', TAMANHOS.length - 1, Math.max(0, TAMANHOS.indexOf(P.tamanhoBloco)));
 }
 const larguraAtual = () => TAMANHOS.length ? TAMANHOS[estado.z] / 100 : 0;
+// Zomm (mesas): tampo (material + cor), madeira da base, tamanho e canto do tampo — as mesmas escolhas do bloco do anúncio.
+// ZT = lista corrida de tampos (um por cor; "Madeira" é um só: o tampo acompanha a madeira da base). estado.tp = índice em ZT; estado.ct = 0 (sem escolha) ou canto + 1
+const ZX = P && P.marca === 'zom' && P.tampoGerado ? KF : null;
+const ZT = ZX ? ZX.tampos.flatMap(t => t.cores ? t.cores.map(c => ({ k: t.k, t, nome: c[0], cor: c[1], arq: c[2], o: c[3] || {} })) : [{ k: t.k, t, nome: '', cor: null, arq: null, o: {} }]) : [];
+if (ZX) { estado.tp = num('tp', ZT.length - 1, Math.max(0, ZT.findIndex(t => t.k === ZX.abre))); estado.ct = num('ct', ZX.cantos.length, 0); }
+let zFilhos = null;   // dentro da loja: item de preço -> tamanhos à venda, lido da página
+const zTampo = () => ZT[estado.tp], zGrupo = () => MADS[estado.m][3].esp;
+const zExiste = (k, g, cm) => { const it = (ZX.itens[k] || {})[g]; if (!it) return false; if (zFilhos) return !!zFilhos[it] && (cm == null || zFilhos[it].includes(cm)); return cm == null || !((ZX.semTamanho || {})[k] || []).includes(cm); };
+const zPlaca = () => !!ZX && zTampo().k !== 'madeira', zRaio = () => ZX && estado.ct ? ZX.cantos[estado.ct - 1][1] : 0;
+const chaveModelo = () => String(larguraAtual()) + (ZX ? '|' + zRaio() + '|' + zPlaca() : '');
+// combinação que o anúncio não vende (ex.: marmorizado com base ebanizada, TS em 320): troca a madeira ou o tamanho pelo mais próximo e avisa
+function zAcerta() {
+  const T = zTampo(), k = T.k; let av = '';
+  if (!zExiste(k, zGrupo())) { const era = MADS[estado.m][0], i = MADS.findIndex(m => zExiste(k, m[3].esp)); if (i >= 0) { estado.m = i; av = era + ' não é feito ' + T.t.em + '. Mostrando ' + MADS[i][0] + '.'; } }
+  if (!zExiste(k, zGrupo(), TAMANHOS[estado.z])) {
+    const era = TAM_ROT[estado.z], ok = TAMANHOS.map((cm, i) => i).filter(i => zExiste(k, zGrupo(), TAMANHOS[i])).sort((a, b) => Math.abs(TAMANHOS[a] - TAMANHOS[estado.z]) - Math.abs(TAMANHOS[b] - TAMANHOS[estado.z]));
+    if (ok.length) { estado.z = ok[0]; av = era + ' não é feito ' + T.t.em + '. Mostrando ' + TAM_ROT[ok[0]] + '.'; }
+  }
+  if (av) { $('z-aviso').textContent = av; clearTimeout(zAcerta.t); zAcerta.t = setTimeout(() => $('z-aviso').textContent = '', 7000); }
+}
 
 async function aplica() {
+  if (ZX) { zAcerta(); zPinta(); if (chaveNoAr && chaveModelo() !== chaveNoAr) trocaModelo(); }   // tampo, canto ou tamanho mudou: o modelo é refeito
   const minha = ++vez, [nomeM, arqM, roughM] = MADEIRAS[estado.m] || MADEIRAS[0], [nomeE, arqE] = PALHAS[estado.e];
   $('nm-madeira').textContent = MADS[estado.m][0]; $('nm-encosto').textContent = EH_VND ? nomeE : 'Palha ' + nomeE.replace(/ PN\d+$/, ''); $('nm-tecido').textContent = CAT.nome(estado.t);
   const urlT = CAT.url(estado.t), corT = CAT.cor(estado.t), amo = $('escolhido').firstElementChild;
@@ -828,6 +891,13 @@ async function aplica() {
   if (m && mc && EH_KF) m.pbrMetallicRoughness.setRoughnessFactor(0.72);
   // mármore no lugar da madeira (Mesa Franci): a malha usa a escala do veio (4,5 x 16 cm); a pedra é ampliada para ~64 cm e fica polida, sem o relevo do veio
   if (m && mc && EH_KF) { const e3 = MADS[estado.m][3], pedra = !!(e3 && (e3.esp === 'marmore' || e3.pedra)); for (const info of [m.pbrMetallicRoughness.baseColorTexture, m.normalTexture]) { const s = info && info.texture && info.texture.sampler; if (s && s.setScale) s.setScale(e3 && e3.eu ? { u: e3.eu, v: e3.ev } : pedra ? { u: 0.07 * (PAINEL_K || 1), v: 0.25 * (PAINEL_K || 1) } : { u: 1, v: 1 }); if (s && KF.madEspelho && s.setWrapS) { s.setWrapS(33648); s.setWrapT(33648); } } if (e3 && e3.lisa) { m.pbrMetallicRoughness.baseColorTexture.setTexture(null); m.pbrMetallicRoughness.setBaseColorFactor(MADS[estado.m][1]); } if (pedra) { m.normalTexture.setTexture(null); m.pbrMetallicRoughness.setRoughnessFactor(e3.rug != null ? e3.rug : 0.2); } m.pbrMetallicRoughness.setMetallicFactor((e3 && e3.met) || 0); }
+  const tm = ZX && mat('tampo');
+  if (tm) {   // placa do tampo: cor lisa (vidro pintado) ou textura em metros (marmorizado, TS)
+    const T = zTampo(), pb = tm.pbrMetallicRoughness, u = T.arq && PASTA + '/madeiras/' + T.arq, tx = u ? await textura('zt:' + u, u, 'image/jpeg') : null;
+    if (minha !== vez) return;
+    pb.baseColorTexture.setTexture(tx); pb.setBaseColorFactor(tx ? '#ffffff' : T.cor); pb.setRoughnessFactor(T.o.rug != null ? T.o.rug : 0.1); pb.setMetallicFactor(0);
+    const s = tx && pb.baseColorTexture.texture && pb.baseColorTexture.texture.sampler; if (s && s.setScale) { s.setScale({ u: 1 / (T.o.lado || 1.2), v: 1 / (T.o.lado || 1.2) }); if (s.setOffset) s.setOffset({ u: 0.5, v: 0.5 }); s.setWrapS(33648); s.setWrapT(33648); }   // uma amostra inteira no meio do tampo; nas emendas ela repete espelhada
+  }
   const mp = KF.madPainel && mat('madeiraPainel');
   if (mp) {   // tampo e painel: textura longa da mesma madeira (laca segue lisa)
     const arqP = MADS[estado.m][2], lisaP = /^laca-/.test(arqP), up = PASTA + '/madeiras/' + (lisaP ? '' : KF.madPainel.pasta + '/') + arqP;
@@ -856,7 +926,7 @@ function amostra(rotulo, img, ativo, aoEscolher, caixa, chave) {
   b.addEventListener('click', () => { marca(caixa, b); aoEscolher(); aplica(); });
   return b;
 }
-const AMO = P && P.marca === 'bru' && KF.amostras || null, amo = n => AMO && AMO[n] ? LOJA + AMO[n] + '?ims=fit-in/96x96' : null;   // Brunido: miniatura = a mesma amostra do anúncio
+const AMO = P && (P.marca === 'bru' || P.marca === 'zom') && KF.amostras || null, amo = n => AMO && AMO[n] ? LOJA + AMO[n] + '?ims=fit-in/96x96' : null;   // Brunido: miniatura = a mesma amostra do anúncio
 function pilula(caixa, rotulo, cor, ativo, aoEscolher, chave, img) {
   const b = document.createElement('button'); b.className = 'pilula'; b.type = 'button'; b.dataset.k = chave; b.setAttribute('aria-pressed', ativo ? 'true' : 'false');
   if (cor) { const bola = document.createElement('i'); bola.style.backgroundColor = cor; if (img) { bola.style.backgroundImage = `url("${img}")`; bola.style.backgroundColor = '#fff'; } b.append(bola); } else b.style.paddingLeft = '14px';
@@ -865,15 +935,37 @@ function pilula(caixa, rotulo, cor, ativo, aoEscolher, chave, img) {
   caixa.appendChild(b);
 }
 // troca de tamanho: o modelo é refeito na nova largura (o evento "load" reaplica os materiais)
-const modelos = new Map();
+const modelos = new Map(); let chaveNoAr = '';
 async function trocaModelo() {
-  const L = larguraAtual(), k = String(L);
+  const L = larguraAtual(), k = chaveModelo();
   if (!modelos.has(k)) modelos.set(k, prepararModelo(L));
-  const url = await modelos.get(k); if (k !== String(larguraAtual())) return;
+  const url = await modelos.get(k); if (k !== chaveModelo()) return;
+  chaveNoAr = k;
   if (mv.src !== url) { pronto = false; mv.src = url; } else aplica();
 }
 const boxM = $('madeiras'), boxE = $('encostos'), boxT = $('tecidos'), boxV = $('vistas'), boxX = $('metais'), boxZ = $('tamanhos');
+// Zomm: grupos Tampo e Canto, e o estado dos botões (marcado, indisponível) a cada escolha
+function zMonta() {
+  const tipos = $('z-tipos'), cantos = $('z-cantos');
+  ZX.tampos.forEach(t => { const i0 = ZT.findIndex(x => x.k === t.k), mini = t.cores ? amo(t.k + '|' + t.cores[Math.min(1, t.cores.length - 1)][0]) : amo('Jequitibá Natural');
+    pilula(tipos, t.nome, ZT[i0].cor || '#AB774C', false, () => { if (zTampo().k !== t.k) estado.tp = i0; aplica(); }, t.k, mini); });
+  ZX.cantos.forEach((c, i) => pilula(cantos, c[2], null, false, () => { estado.ct = estado.ct === i + 1 ? 0 : i + 1; aplica(); }, i + 1));   // tocar de novo desmarca, como no anúncio
+  $('g-tampo').hidden = false; $('g-canto').hidden = false;
+}
+let zCoresDe = '';
+function zPinta() {
+  const T = zTampo(), cores = $('z-cores'), aperta = (caixa, k) => caixa.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === String(k) ? 'true' : 'false'));
+  if (zCoresDe !== T.k) { zCoresDe = T.k; cores.innerHTML = ''; ZT.forEach((x, i) => { if (x.k === T.k && x.nome) pilula(cores, x.nome, x.cor, false, () => { estado.tp = i; aplica(); }, i, amo(x.k + '|' + x.nome)); }); $('z-rot').textContent = T.t.rot || ''; $('z-rot').hidden = cores.hidden = !T.t.cores; }
+  aperta($('z-tipos'), T.k); aperta(cores, estado.tp); aperta($('z-cantos'), estado.ct); aperta(boxM, estado.m); aperta(boxZ, estado.z);
+  $('nm-tampo').textContent = T.t.nome + (T.nome ? ' · ' + T.nome : ''); $('nm-canto').textContent = estado.ct ? ZX.cantos[estado.ct - 1][2] : 'opcional';
+  boxM.closest('.grupo').querySelector('h2').firstChild.textContent = T.k === 'madeira' ? 'Madeira do tampo e da base ' : 'Madeira da base ';
+  boxM.querySelectorAll('[data-k]').forEach(b => b.disabled = !zExiste(T.k, MADS[+b.dataset.k][3].esp));
+  boxZ.querySelectorAll('[data-k]').forEach(b => { const ok = zExiste(T.k, zGrupo(), TAMANHOS[+b.dataset.k]); b.disabled = !ok; b.title = ok ? '' : 'Não disponível ' + T.t.em; });
+}
+const zUsar = () => { const T = zTampo(), e = MADS[estado.m][3]; return { sfc3d: 'usar', zomx: { t: T.k, c: T.nome, m: e.esp + '|' + e.valor, z: TAMANHOS[estado.z], canto: estado.ct ? ZX.cantos[estado.ct - 1][0] : '',
+  resumo: [T.t.nome + (T.nome ? ' ' + T.nome : ''), (T.k === 'madeira' ? '' : 'base ') + MADS[estado.m][0], TAM_ROT[estado.z], estado.ct ? ZX.cantos[estado.ct - 1][0].toLowerCase() : ''].filter(Boolean).join(', ') } }; };
 function montaInterface() {
+  if (ZX) zMonta();
   if (EH_KF) MADS.forEach(([nome, cor], i) => pilula(boxM, nome, cor, i === estado.m, () => { estado.m = i; aplica(); }, i, amo(nome)));
   else MADEIRAS.forEach(([nome, arq], i) => boxM.appendChild(amostra(nome, CDN + 'madeiras-v2/' + arq, i === estado.m, () => estado.m = i, boxM, i)));
   PALHAS.forEach(([nome, arq, mini], i) => {
@@ -894,7 +986,7 @@ function montaInterface() {
 }
 function ajustaGrupos() {   // só aparecem os grupos de opção que este produto tem
   // tamanho primeiro (pedido de Matheus, 13/11/2026): no fim da lista o cliente não via que dava para trocar
-  if (TAMANHOS.length) { const gt = $('g-tamanho'), pai = gt.parentElement, primeiro = pai.querySelector('.grupo'); if (primeiro !== gt) pai.insertBefore(gt, primeiro); }
+  if (TAMANHOS.length && !ZX) { const gt = $('g-tamanho'), pai = gt.parentElement, primeiro = pai.querySelector('.grupo'); if (primeiro !== gt) pai.insertBefore(gt, primeiro); }
   boxM.closest('.grupo').hidden = !tem('madeira') || (EH_KF && MADS.length < 2); /* marca sem escolha de madeira: grupo some */ boxE.closest('.grupo').hidden = !tem('palha') || (EH_VND && PALHAS.length < 2);   /* tela única (Marcobin Natura): nada a escolher */ boxT.closest('.grupo').hidden = !tem('tecido');
   $('g-metal').hidden = !(METAIS.length && tem('metal')); $('g-tamanho').hidden = !TAMANHOS.length;
   if (EH_KF) boxT.closest('.grupo').querySelector('h2').firstChild.textContent = P.tituloTecido || 'Tecido ';
@@ -904,7 +996,7 @@ function ajustaGrupos() {   // só aparecem os grupos de opção que este produt
   if (P.tituloMetal) $('g-metal').querySelector('h2').firstChild.textContent = P.tituloMetal + ' ';
   const lista = itens.length > 1 ? itens.slice(0, -1).join(', ') + ' e ' + itens.at(-1) : itens[0] || 'as opções';
   const peca = /^banqueta/i.test(P.nome) ? 'a banqueta' : /^poltrona/i.test(P.nome) ? 'a poltrona' : /^sof/i.test(P.nome) ? 'o sofá' : /^cama/i.test(P.nome) ? 'a cama' : /^(mesa|c.moda|estante|escrivaninha|cristaleira|lumin|carrinho|puff|bar )/i.test(P.nome) ? 'a peça' : /^(aparador|buffet|espelho|cabideiro)/i.test(P.nome) ? 'o móvel' : /^recamier/i.test(P.nome) ? 'o recamier' : /^chaise/i.test(P.nome) ? 'a chaise' : 'a cadeira';
-  document.querySelector('.texto').textContent = `Escolha ${lista} e veja a peça mudar na hora. No celular, toque em “Ver no meu ambiente” para colocar ${peca} na sua sala.`;
+  document.querySelector('.texto').textContent = ZX ? 'Escolha o tampo, a madeira, o tamanho e o canto e veja a mesa mudar na hora. No celular, toque em “Ver no meu ambiente” para colocar a mesa na sua sala.' : `Escolha ${lista} e veja a peça mudar na hora. No celular, toque em “Ver no meu ambiente” para colocar ${peca} na sua sala.`;
 }
 
 if (EMBED) {
@@ -918,6 +1010,14 @@ if (EMBED) {
     if (!SITES.includes(ev.origin) || !ev.data || ev.data.sfc3d !== 'estado') return;
     const d = ev.data;
     if (d.precos && typeof d.precos === 'object') precos = d.precos;
+    if (ZX) {   // Zomm: o estado vem do bloco de escolhas do anúncio (tampo, cor, madeira, tamanho, canto) e os tamanhos à venda de cada combinação
+      const s = d.zomx || {}; if (s.filhos && Object.keys(s.filhos).length) zFilhos = s.filhos;
+      const tp = ZT.findIndex(t => t.k === s.t && t.nome === (s.c || '')), tp2 = tp >= 0 ? tp : ZT.findIndex(t => t.k === s.t); if (tp2 >= 0) estado.tp = tp2;
+      const mm = MADS.findIndex(x => x[3].esp + '|' + x[3].valor === s.m); if (mm >= 0) estado.m = mm;
+      const zz = TAMANHOS.indexOf(parseInt(s.z, 10)); if (zz >= 0) estado.z = zz;
+      estado.ct = ZX.cantos.findIndex(c => c[0] === s.canto) + 1;
+      aplica(); return;
+    }
     const noSite = [].concat(d.cartoes || []), m = MADS.findIndex(x => { const i = infoMad(x); return i ? !!d.todos && d.todos[i.sel] === i.valor && (P.linhaDaMadeira ? d.linha === i.linha : noSite.includes(i.linha)) : x[0] === d.madeira; }); if (m >= 0) estado.m = m;
     const e = PALHAS.findIndex(x => x[0] === d.tela); if (e >= 0) estado.e = e;
     if (GRUPOS_TELA && P.tramas) {   // trama como linha: ficam só as listas das linhas à venda neste anúncio; sem cor escolhida, começa na linha marcada na página
@@ -932,7 +1032,7 @@ if (EMBED) {
     let z = TAMANHOS.indexOf(parseInt(d.tamanho, 10)); if (z < 0 && TAM_NOMES) z = TAM_NOMES.findIndex(n => [].concat(d.cartoes || [], d.tamanho).includes(n)); if (z >= 0 && z !== estado.z) { estado.z = z; trocaModelo(); }
     marcaTudo(); aplica();
   });
-  $('usar').addEventListener('click', () => parent.postMessage({
+  $('usar').addEventListener('click', () => ZX ? parent.postMessage(zUsar(), '*') : parent.postMessage({
     sfc3d: 'usar', madeira: !tem('madeira') ? '' : infoMad(MADS[estado.m]) ? infoMad(MADS[estado.m]).valor : MADS[estado.m][0], selMadeira: infoMad(MADS[estado.m]) ? infoMad(MADS[estado.m]).sel : '', tela: tem('palha') ? PALHAS[estado.e][0] : '',
     acabamento: tem('tecido') ? CAT.valorSite(estado.t) : '', linha: GRUPOS_TELA && tem('palha') ? linhaTrama() : P.linhaDaMadeira ? infoMad(MADS[estado.m]).linha : MODL() ? MODL()[2] : tem('tecido') && !P.semLinha ? CAT.linha(estado.t) : P.linhaTela && tem('palha') ? 'Tela ' + telaTipo() : '',
     laca: MODELO() && MODELO()[3] === 'laca' ? MODELO()[4] : '',
@@ -953,8 +1053,8 @@ lupa.addEventListener('click', e => { if (e.target === lupa) fechaLupa(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lupa.hidden) fechaLupa(); });
 
 $('compartilhar').addEventListener('click', async () => {
-  const url = `${location.origin}${location.pathname}?p=${encodeURIComponent(CHAVE)}&m=${estado.m}&e=${estado.e}&t=${encodeURIComponent(estado.t)}&x=${estado.x}&z=${estado.z}`;
-  const texto = [P.nome + ': ' + MADS[estado.m][0], tem('palha') && 'palha ' + PALHAS[estado.e][0], tem('tecido') && CAT.nome(estado.t), METAIS.length && 'metal ' + METAIS[estado.x][0], TAMANHOS.length && (TAM_NOMES ? TAM_NOMES[estado.z] : TAMANHOS[estado.z] + ' cm')].filter(Boolean).join(', ');
+  const url = `${location.origin}${location.pathname}?p=${encodeURIComponent(CHAVE)}&m=${estado.m}&e=${estado.e}&t=${encodeURIComponent(estado.t)}&x=${estado.x}&z=${estado.z}${ZX ? '&tp=' + estado.tp + '&ct=' + estado.ct : ''}`;
+  const texto = ZX ? P.nome + ': ' + zUsar().zomx.resumo : [P.nome + ': ' + MADS[estado.m][0], tem('palha') && 'palha ' + PALHAS[estado.e][0], tem('tecido') && CAT.nome(estado.t), METAIS.length && 'metal ' + METAIS[estado.x][0], TAMANHOS.length && (TAM_NOMES ? TAM_NOMES[estado.z] : TAMANHOS[estado.z] + ' cm')].filter(Boolean).join(', ');
   try {
     if (navigator.share) await navigator.share({ title: P.nome, text: texto, url });
     else { await navigator.clipboard.writeText(url); $('aviso').textContent = 'Link copiado'; setTimeout(() => $('aviso').textContent = '', 2500); }
@@ -1002,7 +1102,7 @@ function arAlternativo() {
   const ua = navigator.userAgent, ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
   if (!ios && !android) return;
   const fora = () => {
-    const q = new URLSearchParams(location.search); q.delete('embed'); q.set('m', estado.m); q.set('e', estado.e); q.set('t', estado.t); q.set('x', estado.x); q.set('z', estado.z);
+    const q = new URLSearchParams(location.search); q.delete('embed'); q.set('m', estado.m); q.set('e', estado.e); q.set('t', estado.t); q.set('x', estado.x); q.set('z', estado.z); if (ZX) { q.set('tp', estado.tp); q.set('ct', estado.ct); }
     const resto = location.host + location.pathname + '?' + q;
     const a = document.createElement('a'); a.target = '_top';
     a.href = ios ? 'x-safari-https://' + resto : 'intent://' + resto + '#Intent;scheme=https;action=android.intent.action.VIEW;end';
@@ -1036,11 +1136,11 @@ try {
   $('sobre').textContent = P.sobre || 'Alma Mobília'; $('titulo').firstChild.textContent = P.nome + ', ';
   await customElements.whenDefined('model-viewer');
   mv.environmentImage = CDN + 'luz/estudio.hdr';
-  const k0 = String(larguraAtual()); modelos.set(k0, prepararModelo(larguraAtual()));
+  const k0 = chaveModelo(); modelos.set(k0, prepararModelo(larguraAtual()));
   const url = await modelos.get(k0);
   montaInterface(); ajustaGrupos();
   if (EMBED) parent.postMessage({ sfc3d: 'pronto' }, '*');
-  if (String(larguraAtual()) === k0) mv.src = url; else trocaModelo();
+  if (chaveModelo() === k0) { chaveNoAr = k0; mv.src = url; } else trocaModelo();
 } catch (e) { statusEl.textContent = 'Não foi possível carregar o modelo'; console.error(e); }
 </script>
 </body>
