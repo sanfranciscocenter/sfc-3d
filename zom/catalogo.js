@@ -2,28 +2,31 @@
 // Nomes e opções = os do bloco de escolhas do anúncio, lidos da página em 14/12/2026. Texturas em zom/madeiras, feitas das amostras do anúncio.
 // Ebanizado: lâmina de cinamomo em preto. Extraclaro branco: mesma amostra (cor lisa) e mesmos parâmetros do vidro branco extra clear já usado no site: #F6F9FE, rugosidade 0,08. Decisões de Matheus, 14/12/2026.
 // madeira = base: [rótulo, cor média, textura, { esp: grupo de preço (cj, nc, eb), valor: opção do site }]. Repetição de 1,00 m x 2,50 m (eu/ev).
-const M = (nome, cor, arq, esp, valor) => [nome, cor, arq, { esp, valor, eu: 0.045, ev: 0.064, relevo: 0.7 }];
-const PEDRA = { rug: 0.12, lado: 1.2 }, TS = { rug: 0.38, lado: 1.2 }, VIDRO = { rug: 0.06 };
+// ganho = luz a mais na face de cima do tampo, por tom (claro, escuro, preto), para a cor no 3D bater com a amostra
+const CLARA = [2.0, 2.0, 2.1], ESCURA = [2.05, 2.1, 2.6], PRETA = [3.9, 3.8, 3.6];
+const M = (nome, cor, arq, esp, valor, ganho = CLARA) => [nome, cor, arq, { esp, valor, eu: 0.045, ev: 0.064, relevo: 0.7, ganho }];
+const PEDRA = { rug: 0.6, lado: 1.2 }, TS = { rug: 0.6, lado: 1.2 }, VIDRO = { rug: 0.06 };
 export const ZOM = {
   pasta: 'zom',
+  ganhoTopo: [1.95, 1.9, 1.75],   // ganho de luz da face de cima do tampo (medido: com ele a cor no 3D bate com a amostra)
   tile: 1, tileCouro: 1,   // tampo: mapeamento em metros; o tamanho de cada textura vai em "lado"
   painelMad: 0,            // a escala da madeira vem de eu/ev
   linhas: [], metais: [],
   mini: { arquivo: '', colunas: 1, linhas: 1, ordem: [] },
   madeiras: [
-    M('Cinamomo Natural', '#9D7A52', 'cinamomo-natural.jpg', 'cj', 'Cinamomo Natural'), M('Cinamomo Castanho', '#654126', 'cinamomo-castanho.jpg', 'cj', 'Cinamomo Castanho'), M('Cinamomo Café', '#3B2A13', 'cinamomo-cafe.jpg', 'cj', 'Cinamomo Café'),
-    M('Jequitibá Natural', '#AB774C', 'jequitiba-natural.jpg', 'cj', 'Jequitibá Natural'), M('Jequitibá Castanho', '#623C24', 'jequitiba-castanho.jpg', 'cj', 'Jequitibá Castanho'), M('Jequitibá Café', '#44321E', 'jequitiba-cafe.jpg', 'cj', 'Jequitibá Café'),
+    M('Cinamomo Natural', '#9D7A52', 'cinamomo-natural.jpg', 'cj', 'Cinamomo Natural'), M('Cinamomo Castanho', '#654126', 'cinamomo-castanho.jpg', 'cj', 'Cinamomo Castanho', ESCURA), M('Cinamomo Café', '#3B2A13', 'cinamomo-cafe.jpg', 'cj', 'Cinamomo Café', ESCURA),
+    M('Jequitibá Natural', '#AB774C', 'jequitiba-natural.jpg', 'cj', 'Jequitibá Natural'), M('Jequitibá Castanho', '#623C24', 'jequitiba-castanho.jpg', 'cj', 'Jequitibá Castanho', ESCURA), M('Jequitibá Café', '#44321E', 'jequitiba-cafe.jpg', 'cj', 'Jequitibá Café', ESCURA),
     M('Nogueira', '#986850', 'nogueira.jpg', 'nc', 'Nogueira'), M('Carvalho', '#D19C6E', 'carvalho.jpg', 'nc', 'Carvalho'),
-    M('Ebanizado', '#1C1B1B', 'ebanizado.jpg', 'eb', '')
+    M('Ebanizado', '#1C1B1B', 'ebanizado.jpg', 'eb', '', PRETA)
   ],
   especies: { cj: { linha: '', sel: 'Escolha o tom da madeira (ZOM):' }, nc: { linha: '', sel: 'Escolha nogueira ou carvalho (ZOM):' }, eb: { linha: '', sel: '' } },
   // tampo: k = cartão do anúncio; cores = [opção do site, cor média, textura ou null (cor lisa), { rug, lado em metros }]. A amostra cobre 1,20 m (a largura do tampo) e repete espelhada ao longo do comprimento
   abre: 'vidro',
   tampos: [
     { k: 'madeira', nome: 'Madeira', em: 'com tampo de madeira' },
-    { k: 'vidro', nome: 'Vidro pintado', em: 'com vidro pintado', rot: 'Cor do vidro', cores: [['Preto', '#242424', null, VIDRO], ['Off-white', '#E4E0D7', null, VIDRO], ['Fendi', '#C6BDB6', null, VIDRO], ['Branco', '#F1F1F1', null, VIDRO]] },
+    { k: 'vidro', nome: 'Vidro pintado', em: 'com vidro pintado', rot: 'Cor do vidro', cores: [['Preto', '#242424', null, { rug: 0.06, ganho: [4.8, 4.8, 4.6] }], ['Off-white', '#E4E0D7', null, VIDRO], ['Fendi', '#C6BDB6', null, VIDRO], ['Branco', '#F1F1F1', null, VIDRO]] },
     { k: 'marm', nome: 'Marmorizado', em: 'com vidro marmorizado', rot: 'Desenho do vidro', cores: [['Ágata', '#F3F1EE', 'marmorizado-agata.jpg', PEDRA], ['Carrara Gold', '#FDFCFA', 'marmorizado-carrara-gold.jpg', PEDRA], ['Donatello', '#A0A0A0', 'marmorizado-donatello.jpg', PEDRA], ['Travertino', '#B0BABC', 'marmorizado-travertino.jpg', PEDRA], ['Extraclaro branco', '#F6F9FE', null, { rug: 0.08 }]] },
-    { k: 'ts', nome: 'TS', em: 'em TS', rot: 'Padrão do TS', cores: [['Concreto', '#C7C2BC', 'ts-concreto.jpg', TS], ['Carrara', '#E8E8E4', 'ts-carrara.jpg', TS], ['Nero', '#2C2C28', 'ts-nero.jpg', TS], ['Millenia', '#C4BAAD', 'ts-millenia.jpg', TS]] }
+    { k: 'ts', nome: 'TS', em: 'em TS', rot: 'Padrão do TS', cores: [['Concreto', '#C7C2BC', 'ts-concreto.jpg', TS], ['Carrara', '#E8E8E4', 'ts-carrara.jpg', TS], ['Nero', '#2C2C28', 'ts-nero.jpg', { rug: 0.6, lado: 1.2, ganho: [3.2, 3.2, 3.0] }], ['Millenia', '#C4BAAD', 'ts-millenia.jpg', TS]] }
   ],
   // tampo × grupo da madeira = item de preço do anúncio (a página manda os tamanhos à venda de cada um; fora da loja vale semTamanho)
   itens: {
