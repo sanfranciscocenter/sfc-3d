@@ -42,6 +42,9 @@ const MCB_T = re => ({ mais: [[re, 'tecido']] });   // bloco sem nome de materia
 // cor do aço pintado ou banho do inox) · MADEIRA = tampo (cartão de material + personalização do tampo; laminas = materiais que o anúncio vende)
 const BRU_EST = { modeloCartao: true, modelos: [{ linha: 'Aço carbono pintado', usa: 'metal', pre: 'Aço pintado ' }, { linha: 'Inox polido', nome: 'Inox polido', cor: '#C9CCCE' }, { linha: 'Inox banhado', usa: 'laca', pre: 'Inox banhado ' }] };
 const BRU_P = (nome, arq, o = {}) => ({ nome, sobre: 'Ateliê Brunido', marca: 'bru', glb: 'bru/modelos/' + arq + '.glb', tituloMetal: 'Estrutura', artigoMetal: 'a estrutura', tituloMadeira: 'Tampo', artigoMadeira: 'o tampo', ...(o.semEst ? {} : BRU_EST), ...o, partes: { TECIDO: 'tecido', MADEIRA: 'madeira', ACO: 'metal', PRETO: 'preto', VIDRO: 'vidro', COURO: 'couro', CUPULA: 'cupula', ESPELHO: 'espelho', INOX: 'aco', '*': 'metal', ...(o.partes || {}) } });
+// Zomm (mesas): o bloco traz só as bases; o tampo é gerado na página (tampoGerado) no tamanho e no canto escolhidos, com a borda fina e o chanfro por baixo.
+// Medidas do tampo tiradas do bloco de 240 x 120; altura ajustada para os 76 cm do anúncio (escala em y). fundos = profundidade de cada tamanho.
+const ZOM_P = (nome, arq, o = {}) => ({ nome, sobre: 'Zomm', marca: 'zom', glb: 'zom/modelos/' + arq + '.glb', laminas: ['cj', 'nc', 'eb'], facetado: true, ...o, partes: { MADEIRA: 'madeira', '*': 'madeira', ...(o.partes || {}) } });
 export const PRODUTOS = {
   /*BRU-INI*/
   'bru-cadeira-alianca': BRU_P('Cadeira Aliança', 'cadeira-alianca', { semTecido: /^Couro natural/ }),
@@ -863,6 +866,7 @@ export const PRODUTOS = {
   'mcb-puff-oasis': MCB_P('Puff Oasis', 'puff-oasis'),
   'mcb-bistro-doha-tampo-em-lamina-de-madeira': MCB_P('Bistrô Doha', 'bistro-doha'),
   'mcb-bistro-doha-tampo-em-vidro': MCB_P('Bistrô Doha tampo em vidro', 'bistro-doha', { separa: { 'Madeira': b => b.min[1] > 0.98 ? 'laca' : 'madeira' } }),
-  'mcb-mesa-de-centro-jaspe': MCB_P('Mesa de Centro Jaspe', 'mesa-centro-jaspe')
+  'mcb-mesa-de-centro-jaspe': MCB_P('Mesa de Centro Jaspe', 'mesa-centro-jaspe'),
+  'zom-mesa-de-jantar-alpendre': ZOM_P('Mesa de Jantar Alpendre', 'mesa-de-jantar-alpendre', { escala: [1, 0.9657, 1], tamanhos: [220, 240, 260, 274, 300, 320, 350, 400], tamanhoBloco: 240, fundos: [110, 120, 120, 120, 120, 120, 120, 120], tamanhoRotulos: ['220 × 110 cm', '240 × 120 cm', '260 × 120 cm', '274 × 120 cm', '300 × 120 cm', '320 × 120 cm', '350 × 120 cm', '400 × 120 cm'], estica: { base: 2.40, braco: 0.02, rigido: 0.3 }, tampoGerado: { esp: 0.084, labio: 0.008, bisel: [0.0075, 0.013], recuo: 0.254, placa: [0.008, 0.004] } })
   // fora: Bistrô Flux (3 anúncios) e Mesa Lateral Agave — anúncios sem personalização; blocos reduzidos em outputs/configurador3d-mcb/recebido
 };
