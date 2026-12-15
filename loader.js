@@ -489,6 +489,10 @@
     },
     // Zomm: as escolhas ficam no bloco sfc-zomx do anúncio (tampo, cor, madeira, tamanho, canto); zomx liga a leitura e a marcação por ele
     '/mesa-de-jantar-alpendre': { pagina: 'produto.html', params: 'p=zom-mesa-de-jantar-alpendre', tamanho: 220, cartoes: true, derivacao: 208, zomx: { canto: 'Escolha o canto do tampo (ZOM):' }, sel: {} },
+    // zomx: nome da personalização de cada passo que o anúncio tem depois do tamanho (formato, borda, canto); vazio = só tampo, madeira e tamanho
+    '/mesa-de-jantar-beiral': { pagina: 'produto.html', params: 'p=zom-mesa-de-jantar-beiral', tamanho: 240, cartoes: true, derivacao: 208, zomx: { formato: 'Escolha o formato do tampo (ZOM):', borda: 'Escolha a borda do tampo (ZOM):', canto: 'Escolha o canto do tampo (ZOM):' }, sel: {} },
+    '/mesa-de-jantar-varanda': { pagina: 'produto.html', params: 'p=zom-mesa-de-jantar-varanda', tamanho: 240, cartoes: true, derivacao: 208, zomx: { formato: 'Escolha o formato do tampo (ZOM):' }, sel: {} },
+    '/mesa-de-jantar-quintal': { pagina: 'produto.html', params: 'p=zom-mesa-de-jantar-quintal', tamanho: 260, cartoes: true, derivacao: 208, zomx: {}, sel: {} },
   };
   const cfg = PRODUTOS[location.pathname.replace(/\/+$/, '')];
   if (!cfg) return;
@@ -579,7 +583,8 @@
     try {
       const S = window.sfcZomx.estado, f = {};
       (dataProduct.produto.derivacoes_produto || []).forEach(p => { let it = '', z = 0; (p.derivacoes || []).forEach(d => { if (+d.deri_id === cfg.derivacao) it = String(d.derivacao).replace(/\s+/g, ' ').trim(); else if (/tamanho/i.test(String(d.deri_nome || ''))) z = parseInt(d.derivacao, 10); }); if (it && z) (f[it] = f[it] || []).push(z); });
-      return { t: S.t, c: S.c, m: S.m, z: parseInt(S.z, 10) || '', canto: S.x[cfg.zomx.canto] || '', filhos: f };
+      const X = p => (p && S.x[p]) || '';
+      return { t: S.t, c: S.c, m: S.m, z: parseInt(S.z, 10) || '', canto: X(cfg.zomx.canto), formato: X(cfg.zomx.formato), borda: X(cfg.zomx.borda), filhos: f };
     } catch (e) { return null; }
   };
   const estadoDaPagina = () => ({
@@ -662,8 +667,11 @@
       if (z.c) ok = (await toca(por('.sfc-zomx .sfc-zomx-cor .sfc-zomx-sws', z.c), () => S().c === z.c)) && ok;
       ok = (await toca(por('.sfc-zomx [data-et="m"] .sfc-zomx-sws', z.m), () => S().m === z.m)) && ok; await zz(300);
       ok = (await toca([...document.querySelectorAll('.sfc-zomx-tam .sfc-tamc')].find(b => parseInt(b.dataset.tam, 10) === +z.z), () => parseInt(S().z, 10) === +z.z)) && ok;
-      const canto = () => S().x[cfg.zomx.canto] || '', quer = z.canto || '';
-      if (canto() !== quer) ok = (await toca(por('.sfc-zomx-ex', quer || canto()), () => canto() === quer)) && ok;   // tocar no canto marcado desmarca
+      // passos depois do tamanho, na ordem da página: formato (sempre um marcado), borda e canto (tocar no marcado desmarca; fora do retangular a página esconde e limpa o canto)
+      for (const k of ['formato', 'borda', 'canto']) {
+        const p = cfg.zomx[k]; if (!p) continue; const tem = () => S().x[p] || '', quer = z[k] || ''; await zz(250);
+        if (tem() !== quer) ok = (await toca(por('.sfc-zomx-ex [data-ex="' + p + '"]', quer || tem()), () => tem() === quer)) && ok;
+      }
       for (let i = 0; i < 40 && !(Z.igual && Z.igual()); i++) await zz(250);   // o bloco leva a página até a derivação da escolha
       ok = ok && !!(Z.igual && Z.igual()) && S().t === z.t && S().c === (z.c || '') && S().m === z.m && parseInt(S().z, 10) === +z.z;
     }
