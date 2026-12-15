@@ -491,6 +491,7 @@
     '/mesa-de-jantar-alpendre': { pagina: 'produto.html', params: 'p=zom-mesa-de-jantar-alpendre', tamanho: 220, cartoes: true, derivacao: 208, zomx: { canto: 'Escolha o canto do tampo (ZOM):' }, sel: {} },
     // zomx: nome da personalização de cada passo que o anúncio tem depois do tamanho (formato, borda, canto); vazio = só tampo, madeira e tamanho
     '/mesa-de-jantar-beiral': { pagina: 'produto.html', params: 'p=zom-mesa-de-jantar-beiral', tamanho: 240, cartoes: true, derivacao: 208, zomx: { formato: 'Escolha o formato do tampo (ZOM):', borda: 'Escolha a borda do tampo (ZOM):', canto: 'Escolha o canto do tampo (ZOM):' }, sel: {} },
+    '/mesa-de-jantar-soleira': { pagina: 'produto.html', params: 'p=zom-mesa-de-jantar-soleira', tamanho: 240, cartoes: true, derivacao: 208, zomx: { formato: 'Escolha o formato do tampo (ZOM):', borda: 'Escolha a borda do tampo (ZOM):', canto: 'Escolha o canto do tampo (ZOM):' }, sel: {} },
     '/mesa-de-jantar-varanda': { pagina: 'produto.html', params: 'p=zom-mesa-de-jantar-varanda', tamanho: 240, cartoes: true, derivacao: 208, zomx: { formato: 'Escolha o formato do tampo (ZOM):' }, sel: {} },
     '/mesa-de-jantar-quintal': { pagina: 'produto.html', params: 'p=zom-mesa-de-jantar-quintal', tamanho: 260, cartoes: true, derivacao: 208, zomx: {}, sel: {} },
   };
