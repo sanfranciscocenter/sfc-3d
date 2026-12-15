@@ -294,7 +294,7 @@ function monta(geo, an, modo, so) {   // so = 'painel' | 'fino': só as peças l
     const an3 = [Math.abs(fn.x), Math.abs(fn.y), Math.abs(fn.z)], nAxis = an3.indexOf(Math.max(...an3));
     let uA, vA, su, sv;
     if (modo === 'madeira') {
-      const cx = caixas.get(r), L = cx.longo;   // o veio acompanha o comprimento de cada peça
+      const cx = caixas.get(r), L = P && P.veioEmPe && cx.tam[1] >= 0.45 ? 1 : cx.longo;   // o veio acompanha o comprimento de cada peça; veioEmPe: base em parede com a lâmina em pé (Mesa Soleira)
       if (L !== nAxis) { vA = L; uA = 3 - L - nAxis; } else { [uA, vA] = [0, 1, 2].filter(a => a !== nAxis); }
       su = MADEIRA_U; sv = MADEIRA_V;
       // tampo, prateleira e painel (peça com 45 cm ou mais num sentido e 22 cm ou mais no outro): o veio miúdo de pé de cadeira vira listra; a repetição cresce para ~27 x 96 cm. Peça fina fica como era
