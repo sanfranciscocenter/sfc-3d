@@ -1,4 +1,4 @@
-// Catálogo da Zomm para o configurador (mesmo formato de bru/catalogo.js). Mesas: tampo (material + cor), madeira da base, tamanho e canto do tampo.
+// Catálogo da Zomm para o configurador (mesmo formato de bru/catalogo.js). Mesas: tampo (material + cor), madeira da base, tamanho, formato, borda e canto do tampo.
 // Nomes e opções = os do bloco de escolhas do anúncio, lidos da página em 14/12/2026. Texturas em zom/madeiras, feitas das amostras do anúncio.
 // Ebanizado: lâmina de cinamomo em preto. Extraclaro branco: mesma amostra (cor lisa) e mesmos parâmetros do vidro branco extra clear já usado no site: #F6F9FE, rugosidade 0,08. Decisões de Matheus, 14/12/2026.
 // madeira = base: [rótulo, cor média, textura, { esp: grupo de preço (cj, nc, eb), valor: opção do site }]. Repetição de 1,00 m x 2,50 m (eu/ev).
@@ -39,6 +39,13 @@ export const ZOM = {
   // canto do tampo: [opção do site, raio em metros, rótulo]
   selCanto: 'Escolha o canto do tampo (ZOM):',
   cantos: [['Canto reto', 0, 'Reto'], ['Canto levemente arredondado', 0.03, 'Levemente arredondado · raio 3 cm'], ['Canto arredondado', 0.07, 'Arredondado · raio 7 cm']],
+  // formato do tampo: [opção do site, desenho]. Desenho em partes da profundidade do tampo: re = raio do arco das pontas, rc = raio do canto, sl = flecha do arco das laterais. null = retângulo (o canto vem da escolha de canto)
+  // Modelado: medido no tampo do bloco 240 x 110 (pontas em arco de 3,05 m, canto de 10 cm). Ovalizado: medido no desenho do anúncio.
+  selFormato: 'Escolha o formato do tampo (ZOM):',
+  formatos: [['Retangular', null], ['Modelado', { re: 2.77, rc: 0.09 }], ['Ovalizado', { re: 2, rc: 0.2, sl: 0.027 }]],
+  // borda do tampo: [opção do site, rótulo, desenho]. null = borda fina (chanfro longo por baixo, a do produto); chanfro = borda grossa, com a espessura inteira à vista e um chanfro pequeno embaixo
+  selBorda: 'Escolha a borda do tampo (ZOM):',
+  bordas: [['Borda fina', 'Fina', null], ['Borda grossa', 'Grossa', { chanfro: 0.012 }]],
   // miniaturas: as mesmas amostras do anúncio (CDN da loja)
   amostras: {
     'Cinamomo Natural': '2026/12/produto/41575/zom-madeira-cinamomo-natural.jpg', 'Cinamomo Castanho': '2026/12/produto/41574/zom-madeira-cinamomo-castanho.jpg', 'Cinamomo Café': '2026/12/produto/41573/zom-madeira-cinamomo-cafe.jpg',
@@ -46,6 +53,8 @@ export const ZOM = {
     'Nogueira': '2026/12/produto/41579/zom-madeira-nogueira.jpg', 'Carvalho': '2026/12/produto/41572/zom-madeira-carvalho.jpg',
     'vidro|Preto': '2026/12/produto/41587/zom-vidro-preto.jpg', 'vidro|Off-white': '2026/12/produto/41586/zom-vidro-off-white.jpg', 'vidro|Fendi': '2026/12/produto/41585/zom-vidro-fendi.jpg', 'vidro|Branco': '2026/12/produto/41584/zom-vidro-branco.jpg',
     'marm|Ágata': '2026/12/produto/41588/zom-vidro-marmorizado-agata.jpg', 'marm|Carrara Gold': '2026/12/produto/41589/zom-vidro-marmorizado-carrara-gold.jpg', 'marm|Donatello': '2026/12/produto/41590/zom-vidro-marmorizado-donatello.jpg', 'marm|Travertino': '2026/12/produto/41591/zom-vidro-marmorizado-travertino.jpg',
+    'formato|Retangular': '2026/12/produto/41619/zom-formato-retangular.jpg', 'formato|Modelado': '2026/12/produto/41620/zom-formato-modelado.jpg', 'formato|Ovalizado': '2026/12/produto/41621/zom-formato-ovalizado.jpg',
+    'borda|Borda fina': '2026/12/produto/41603/zom-borda-fina.jpg', 'borda|Borda grossa': '2026/12/produto/41604/zom-borda-grossa.jpg',
     'canto|Canto reto': '2026/12/produto/41596/zom-canto-reto.jpg', 'canto|Canto levemente arredondado': '2026/12/produto/41597/zom-canto-levemente-arredondado.jpg', 'canto|Canto arredondado': '2026/12/produto/41598/zom-canto-arredondado.jpg',
     'ts|Concreto': '2026/12/produto/41581/zom-tampo-ts-concreto.jpg', 'ts|Carrara': '2026/12/produto/41580/zom-tampo-ts-carrara.jpg', 'ts|Nero': '2026/12/produto/41583/zom-tampo-ts-nero.jpg', 'ts|Millenia': '2026/12/produto/41582/zom-tampo-ts-millenia.jpg'
   }
