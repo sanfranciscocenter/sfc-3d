@@ -119,6 +119,10 @@
       <div class="pilulas" id="z-cores"></div>
       <p class="aviso" id="z-aviso" role="status" style="margin:10px 0 0"></p>
     </section>
+    <section class="grupo" id="g-menor" hidden>
+      <h2>Tampo menor <b id="nm-menor"></b></h2>
+      <div class="pilulas" id="z-menores"></div>
+    </section>
     <section class="grupo">
       <h2>Madeira <b id="nm-madeira"></b></h2>
       <div class="amostras" id="madeiras"></div>
@@ -272,7 +276,7 @@ function analisa(geo) {
 // Geometria com mapeamento de textura (UV) em caixa, na escala real do material.
 let PAINEL_K = 0;
 function monta(geo, an, modo, so) {   // so = 'painel' | 'fino': só as peças largas ou só as finas da madeira (marca com textura própria de tampo)
-  const pos = geo.attributes.position, nor = P && P.facetado && !geo.userData.normais ? null : geo.attributes.normal, { idx, nt, raiz, caixas } = an;   // facetado: peça de quinas vivas (ripado) — a normal é a da face
+  const pos = geo.attributes.position, nor = P && (P.facetado || P.vinco) && !geo.userData.normais ? null : geo.attributes.normal, { idx, nt, raiz, caixas } = an;   // facetado: peça de quinas vivas (ripado) — a normal é a da face
   const P3 = [], N = [], UV = [];
   const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), fn = new THREE.Vector3();
   const PAINEL = modo === 'madeira' && P && P.marca !== 'bru' ? (P.painelMad != null ? P.painelMad : KF.painelMad != null ? KF.painelMad : 6) : 0; if (PAINEL) PAINEL_K = PAINEL;   // Brunido tem escala própria por opção de tampo (eu/ev)
@@ -294,7 +298,7 @@ function monta(geo, an, modo, so) {   // so = 'painel' | 'fino': só as peças l
     const an3 = [Math.abs(fn.x), Math.abs(fn.y), Math.abs(fn.z)], nAxis = an3.indexOf(Math.max(...an3));
     let uA, vA, su, sv;
     if (modo === 'madeira') {
-      const cx = caixas.get(r), L = P && P.veioEmPe && cx.tam[1] >= 0.45 ? 1 : cx.longo;   // o veio acompanha o comprimento de cada peça; veioEmPe: base em parede com a lâmina em pé (Mesa Soleira)
+      const cx = caixas.get(r), L = geo.userData.veio != null ? geo.userData.veio : P && P.veioBase != null ? P.veioBase : P && P.veioEmPe && cx.tam[1] >= 0.45 ? 1 : cx.longo;   // o veio acompanha o comprimento de cada peça; veioEmPe: base em parede com a lâmina em pé (Mesa Soleira)
       if (L !== nAxis) { vA = L; uA = 3 - L - nAxis; } else { [uA, vA] = [0, 1, 2].filter(a => a !== nAxis); }
       su = MADEIRA_U; sv = MADEIRA_V;
       // tampo, prateleira e painel (peça com 45 cm ou mais num sentido e 22 cm ou mais no outro): o veio miúdo de pé de cadeira vira listra; a repetição cresce para ~27 x 96 cm. Peça fina fica como era
@@ -303,9 +307,11 @@ function monta(geo, an, modo, so) {   // so = 'painel' | 'fino': só as peças l
       [uA, vA] = nAxis === 0 ? [2, 1] : nAxis === 1 ? [0, 2] : [0, 1];
       su = sv = lado;
     }
+    const mch = modo === 'madeira' && geo.userData.march && nAxis === 1 && fn.y > 0 ? ((A.x + B.x + C.x) * (A.z + B.z + C.z) < 0 ? -1 : 1) : 0;   // tampo com marchetaria (Zomm): a lâmina muda de direção a cada quarto do tampo
     for (const i of [i0, i1, i2]) {
       const p = [pos.getX(i), pos.getY(i), pos.getZ(i)];
       P3.push(...p);
+      if (mch) { if (nor) N.push(0, 1, 0); UV.push((p[2] * 0.82 - p[0] * 0.574 * mch) / su, (p[0] * 0.82 + p[2] * 0.574 * mch) / sv); continue; }
       if (nor) { const nx = nor.getX(i), ny = nor.getY(i), nz = nor.getZ(i), s = nx * fn.x + ny * fn.y + nz * fn.z < 0 ? -1 : 1; N.push(nx * s, ny * s, nz * s); }   // normal sempre para fora
       UV.push(p[uA] / su, p[vA] / sv);
     }
@@ -313,8 +319,24 @@ function monta(geo, an, modo, so) {   // so = 'painel' | 'fino': só as peças l
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(P3, 3));
   if (nor) g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); else g.computeVertexNormals();
+  if (!nor && P && P.vinco) vinca(g, P.vinco);
   g.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2));
   return g;
+}
+// vinco (Zomm): normais suaves nas curvas e quina viva onde o ângulo entre as faces passa de "vinco" (radianos). Espera a geometria solta, com a normal de cada face.
+function vinca(g, ang) {
+  const p = g.attributes.position.array, n = g.attributes.normal.array, c = Math.cos(ang), M = new Map(), nt = p.length / 9, ar = new Float32Array(nt), out = new Float32Array(n.length);
+  const ch = i => Math.round(p[i] * 5e3) + '_' + Math.round(p[i + 1] * 5e3) + '_' + Math.round(p[i + 2] * 5e3);
+  for (let t = 0; t < nt; t++) {
+    const i = t * 9, ux = p[i + 3] - p[i], uy = p[i + 4] - p[i + 1], uz = p[i + 5] - p[i + 2], vx = p[i + 6] - p[i], vy = p[i + 7] - p[i + 1], vz = p[i + 8] - p[i + 2]; ar[t] = Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx);
+    for (let k = 0; k < 3; k++) { const q = ch(i + k * 3), l = M.get(q); if (l) l.push(t); else M.set(q, [t]); }
+  }
+  for (let t = 0; t < nt; t++) for (let k = 0; k < 3; k++) {
+    const i = t * 9 + k * 3; let x = 0, y = 0, z = 0;
+    for (const u of M.get(ch(i))) { const j = u * 9; if (n[j] * n[t * 9] + n[j + 1] * n[t * 9 + 1] + n[j + 2] * n[t * 9 + 2] > c) { x += n[j] * ar[u]; y += n[j + 1] * ar[u]; z += n[j + 2] * ar[u]; } }
+    const l = Math.hypot(x, y, z); if (l > 1e-12) { out[i] = x / l; out[i + 1] = y / l; out[i + 2] = z / l; } else { out[i] = n[i]; out[i + 1] = n[i + 1]; out[i + 2] = n[i + 2]; }
+  }
+  g.setAttribute('normal', new THREE.BufferAttribute(out, 3));
 }
 function junta(geos) {
   const g = new THREE.BufferGeometry();
@@ -513,8 +535,15 @@ function emFloat(geo) {
 // forma = null: retângulo de cantos com raio r. forma = { re, rc, sl } (em partes da profundidade): pontas em arco de raio re, canto de raio rc e, no ovalizado, laterais em arco de flecha sl.
 // O contorno é feito de arcos tangentes (ponta, canto, lateral); o recuo para dentro mantém os centros e encolhe os raios.
 function tampoGerado(L, D, r, y0, c, placa, forma) {
+  // forma.oval: elipse (redonda quando L = D). forma.livre: contorno desenhado, [x, z] em partes do comprimento e da profundidade (tampo orgânico). Nos dois, o recuo anda pela normal do contorno
+  const livre = forma && (forma.livre || forma.oval) ? (() => {
+    const giro = forma.livre && forma.livre.reduce((s, q, i, A) => { const b = A[(i + 1) % A.length]; return s + q[0] * b[1] - b[0] * q[1]; }, 0) < 0, B = forma.oval ? Array.from({ length: 96 }, (_, i) => [Math.cos(i * Math.PI / 48) * L / 2, Math.sin(i * Math.PI / 48) * D / 2]) : (giro ? [...forma.livre].reverse() : forma.livre).map(q => [q[0] * L, q[1] * D]), n = B.length;
+    const N = B.map((q, i) => { if (forma.oval) { const u = q[0] / (L * L), v = q[1] / (D * D), l = Math.hypot(u, v); return [u / l, v / l]; } const a = B[(i + n - 1) % n], b = B[(i + 1) % n], x = b[1] - a[1], z = a[0] - b[0], l = Math.hypot(x, z) || 1; return [x / l, z / l]; });
+    return (d, y) => { const e = forma.oval ? d : Math.min(d, 0.1), k = 1 - (d - e) / (Math.min(L, D) / 2 - e); return B.map((q, i) => [(q[0] - N[i][0] * e) * k, y, (q[1] - N[i][1] * e) * k, N[i][0], N[i][1]]); };
+  })() : null;
   const K = 10, RETO = 1e4, a0 = L / 2, b0 = D / 2, Re0 = forma ? forma.re * D : RETO, rc0 = forma ? forma.rc * D : r, sl = forma && forma.sl ? forma.sl * D : 0, hl = a0 - 1.15 * rc0, Rl0 = sl ? (hl * hl + sl * sl) / (2 * sl) : RETO;
   const anel = (d, y, rmin) => {
+    if (livre) return livre(d, y);
     const a = a0 - d, b = b0 - d, Re = Re0 - d, Rl = Rl0 - d, rc = Math.max(rmin || 0, Math.min(rc0 - d, a, b)), ex = a - Re, lz = b - Rl, R1 = Re - rc, R2 = Rl - rc;
     const d0 = Math.hypot(ex, lz), A = (R1 * R1 - R2 * R2 + d0 * d0) / (2 * d0), h = Math.sqrt(Math.max(0, R1 * R1 - A * A)), ux = -ex / d0, uz = lz / d0;   // centro do canto: encontro dos dois círculos (ponta e lateral) encolhidos de rc
     const C1 = [ex + A * ux - h * uz, A * uz + h * ux], C2 = [ex + A * ux + h * uz, A * uz - h * ux], C = C1[0] + C1[1] > C2[0] + C2[1] ? C1 : C2, te = Math.atan2(C[1], C[0] - ex), tl = Math.atan2(C[1] - lz, C[0]);
@@ -532,17 +561,33 @@ function tampoGerado(L, D, r, y0, c, placa, forma) {
   const tampa = (o, A, cima) => { const C = [0, A[0][1], 0], n = [0, cima ? 1 : -1, 0]; for (let i = 0; i < A.length; i++) { const j = (i + 1) % A.length; if (cima) tri(o, C, A[j], A[i], n, n, n); else tri(o, C, A[i], A[j], n, n, n); } };
   const geo = o => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(o.P3, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(o.N3, 3)); g.userData.normais = true; g.userData.fixo = true; g.computeBoundingBox(); return g; };
   const ep = placa && c.placa ? c.placa[1] : 0, topo = y0 + c.esp - ep, corpo = faz(), ch = c.grossa || 0, lab = ch ? c.esp - ep - ch : c.labio, bis = ch ? [ch, ch] : c.bisel, rec = ch ? 0 : c.recuo;
-  const r1 = anel(0, topo), r2 = anel(0, topo - lab), r3 = anel(bis[0], topo - lab - bis[1]), r4 = anel(bis[0] + rec, y0 - 0.002);
-  tampa(corpo, r1, true); faixa(corpo, r1, r2); faixa(corpo, r2, r3); faixa(corpo, r3, r4); tampa(corpo, r4, false);
+  if (c.perfil) {   // seção medida no bloco: [recuo, altura] de cima para baixo, com a placa de apoio embaixo quando existe
+    const an = c.perfil.map(([d, h], i) => anel(d, i ? Math.min(y0 + h, topo - 0.0005 * i) : topo)); tampa(corpo, an[0], true); for (let i = 1; i < an.length; i++) faixa(corpo, an[i - 1], an[i]); tampa(corpo, an[an.length - 1], false);
+  } else {
+    const r1 = anel(0, topo), r2 = anel(0, topo - lab), r3 = anel(bis[0], topo - lab - bis[1]), r4 = anel(bis[0] + rec, y0 - 0.002);
+    tampa(corpo, r1, true); faixa(corpo, r1, r2); faixa(corpo, r2, r3); faixa(corpo, r3, r4); tampa(corpo, r4, false);
+  }
   if (!ep) return [geo(corpo)];
   const pl = faz(), d = c.placa[0], p1 = anel(d, topo + ep, 0.002), p2 = anel(d, topo, 0.002);
   tampa(pl, p1, true); faixa(pl, p1, p2);
   return [geo(corpo), geo(pl)];
 }
 
+// Tampo em dois (Zomm, c.duplo): disco menor numa ponta, com a placa de TS ou vidro por cima, e o tampo maior de madeira, de ponta redonda, recortado em volta do disco. Borda reta.
+function tampoDuplo(L, D, y0, c) {
+  const R = D / 2, rd = R * c.duplo.disco, xd = -L / 2 + rd, f = 0.002, xr = L / 2 - R, a0 = Math.acos(c.duplo.corte), ep = c.placa[1];
+  const faz = (pts, y, h) => { const s = new THREE.Shape(pts.map(q => new THREE.Vector2(q[0], -q[1]))), g0 = new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: false, curveSegments: 1 }); const g = g0.index ? g0.toNonIndexed() : g0; g.rotateX(-Math.PI / 2); g.translate(0, y, 0); g.deleteAttribute('uv'); g.userData.fixo = true; g.computeBoundingBox(); return g; };
+  const circ = r => Array.from({ length: 96 }, (_, i) => [xd + r * Math.cos(i * Math.PI / 48), r * Math.sin(i * Math.PI / 48)]), maior = [], rc = rd + f, x0 = xd + rc * Math.cos(a0), z0 = rc * Math.sin(a0);
+  for (let i = 0; i <= 40; i++) { const t = a0 - 2 * a0 * i / 40; maior.push([xd + rc * Math.cos(t), rc * Math.sin(t)]); }   // recorte em volta do disco
+  if (R - z0 > 1e-4) maior.push([x0, -R]);
+  for (let i = 0; i <= 48; i++) { const t = -Math.PI / 2 + Math.PI * i / 48; maior.push([xr + R * Math.cos(t), R * Math.sin(t)]); }
+  if (R - z0 > 1e-4) maior.push([x0, R]);
+  return [faz(maior, y0, c.esp), faz(circ(rd), y0, c.esp - ep - (c.duplo.baixo || 0)), faz(circ(rd - c.placa[0]), y0 + c.esp - ep - (c.duplo.baixo || 0), ep)];
+}
+
 let gltfCache = {};   // por tamanho quando o produto tem um bloco para cada medida (glbTam)
 async function prepararModelo(largura) {
-  const ZG = P.tampoGerado && largura ? { r: zRaio(), placa: zPlaca(), forma: zForma(), grossa: zGrossa(), fundo: (P.fundos ? P.fundos[estado.z] : 0) / 100 } : null;   // lido já: o resto da função espera o bloco chegar
+  const ZG = P.tampoGerado && largura ? { r: zRaio(), placa: zPlaca(), forma: zForma(), grossa: zGrossa(), fundo: (P.fundos ? P.fundos[estado.z] : 0) / 100, march: zTampo().k === 'marc', fina: !!estado.bd && !zGrossa() } : null;   // lido já: o resto da função espera o bloco chegar
   const draco = new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/');
   // glb pode ser uma lista: bloco grande dividido em partes (o envio ao GitHub aceita até 10 MB por arquivo)
   const zg = P.glbTam ? estado.z : 0;
@@ -652,10 +697,15 @@ async function prepararModelo(largura) {
   // mesa redonda: o tamanho é o diâmetro — escala igual em x e z (a altura não muda)
   // Ateliê Brunido: a profundidade muda com o tamanho (P.fundos, na ordem de P.tamanhos; P.fundoBloco = a do bloco)
   if (P.fundos && P.fundoBloco && largura) { const kz = (P.fundos[estado.z] || P.fundoBloco) / P.fundoBloco; if (Math.abs(kz - 1) > 1e-3) pecas.forEach(p => { p.geo.scale(1, 1, kz); p.geo.computeBoundingBox(); }); }
-  if (P.redonda && largura && P.tamanhoBloco) { const kr = largura / (P.tamanhoBloco / 100); pecas.forEach(p => { p.geo.scale(kr, 1, kr); p.geo.computeBoundingBox(); }); }
+  if (P.esticaZ && ZG && ZG.fundo) pecas.forEach(p => { const a = p.geo.attributes, troca = () => { for (const nm of ['position', 'normal']) if (a[nm]) for (let i = 0; i < a[nm].count; i++) { const x = a[nm].getX(i); a[nm].setX(i, a[nm].getZ(i)); a[nm].setZ(i, x); } p.geo.computeBoundingBox(); }; troca(); estica(p.geo, P.esticaZ, ZG.fundo); troca(); });   // Zomm, mesa de quatro pés: os pés acompanham também a profundidade, sem deformar
+  if (P.escalaBase && largura && P.tamanhoBloco) { const kb = Math.pow(largura / (P.tamanhoBloco / 100), P.escalaBase); pecas.forEach(p => { p.geo.scale(kb, 1, 1); p.geo.computeBoundingBox(); }); }   // Zomm, base única: acompanha o comprimento em parte (expoente)
+  if (P.redonda && largura && P.tamanhoBloco) { const kr = Math.pow(largura / (P.tamanhoBloco / 100), P.redonda === true ? 1 : P.redonda); pecas.forEach(p => { p.geo.scale(kr, 1, kr); p.geo.computeBoundingBox(); }); }
   if (ZG) {   // tampo gerado sobre as bases do bloco
     const cb = new THREE.Box3(); pecas.forEach(p => cb.union(p.geo.boundingBox));
-    tampoGerado(largura, ZG.fundo || cb.max.z - cb.min.z, ZG.r, cb.max.y, ZG.grossa ? { ...P.tampoGerado, grossa: ZG.grossa } : P.tampoGerado, ZG.placa, ZG.forma).forEach((g, k) => pecas.push({ i: n++, geo: g, nomeMat: 'gerado', original: null, papel: k ? 'tampo' : 'madeiraTopo' }));
+    const TG = P.tampoGerado, y0T = TG.y0 != null ? TG.y0 : cb.max.y, LT = largura - 2 * (TG.entre || 0), DT = (ZG.fundo || cb.max.z - cb.min.z) - 2 * (TG.entreZ || 0);   // entre: tampo encaixado entre os pés
+    const cT = { ...TG }; if (ZG.grossa) { cT.grossa = ZG.grossa; if (TG.perfil && TG.grosso) cT.perfil = TG.grosso; else delete cT.perfil; } else if (ZG.fina && TG.fino) cT.perfil = TG.fino;
+    const gT = TG.duplo ? tampoDuplo(LT, DT, y0T, cT) : tampoGerado(LT, DT, ZG.r || TG.raio || 0, y0T, cT, ZG.placa, ZG.forma), kx = largura / ((P.estica ? P.estica.base : (P.tamanhoBloco || 0) / 100) || largura);
+    gT.forEach((g, k) => { if (TG.desvio) { g.translate(TG.desvio[0] * kx, 0, TG.desvio[1]); g.computeBoundingBox(); } if (ZG.march) g.userData.march = true; else if (TG.veio != null) g.userData.veio = TG.veio; pecas.push({ i: n++, geo: g, nomeMat: 'gerado', original: null, papel: k === (TG.duplo ? 2 : 1) ? 'tampo' : 'madeiraTopo' }); });
   }
 
   // peças geradas aqui (não existem no bloco): pés em esfera, almofadas soltas. Posições na medida do tamanhoBloco;
@@ -708,6 +758,8 @@ async function prepararModelo(largura) {
     const mats = {
       madeira: new THREE.MeshStandardMaterial({ name: 'madeira', color: 0xffffff, roughness: 0.5, metalness: 0, side: EH_VND || P.duasFaces ? THREE.DoubleSide : THREE.FrontSide }),   // Vindima: blocos com faces viradas ao contrário
       madeiraTopo: new THREE.MeshStandardMaterial({ name: 'madeiraTopo', color: 0xffffff, roughness: 0.5, metalness: 0 }),   // corpo do tampo gerado (Zomm): a mesma madeira, com o ganho de luz da face de cima (ZX.ganhoTopo)
+      madeiraDentro: new THREE.MeshStandardMaterial({ name: 'madeiraDentro', color: 0xffffff, roughness: 0.5, metalness: 0, side: THREE.DoubleSide }),   // miolo da base que é sempre de madeira, mesmo com a base em laca (Zomm)
+      madeiraSulco: new THREE.MeshStandardMaterial({ name: 'madeiraSulco', color: 0xffffff, roughness: 0.9, metalness: 0 }),   // fundo do friso (Zomm): a mesma madeira, na sombra
       tecido: new THREE.MeshPhysicalMaterial({ name: 'tecido', color: 0xffffff, roughness: 1, metalness: 0, sheen: 1, sheenRoughness: 0.8, sheenColor: new THREE.Color(0.05, 0.05, 0.05), side: THREE.DoubleSide }),   // dois lados: alguns blocos trazem o tampo como uma folha aberta
       madeiraPainel: new THREE.MeshStandardMaterial({ name: 'madeiraPainel', color: 0xffffff, roughness: 0.5, metalness: 0, side: EH_VND || P.duasFaces ? THREE.DoubleSide : THREE.FrontSide }),   // tampo e painel de marca com textura longa (KF.madPainel)
       palha: new THREE.MeshStandardMaterial({ name: 'palha', color: 0xffffff, roughness: 0.7, metalness: 0, side: THREE.DoubleSide, alphaTest: 0.5 }),
@@ -742,7 +794,7 @@ async function prepararModelo(largura) {
     }
     for (const [papel, geos] of Object.entries(porPapel)) {
       papeis.add(papel);
-      const modo = papel === 'madeiraTopo' ? 'madeira' : papel === 'madeira' || papel === 'palha' ? papel : 'tecido';
+      const modo = /^madeira(Topo|Dentro|Sulco)$/.test(papel) ? 'madeira' : papel === 'madeira' || papel === 'palha' ? papel : 'tecido';
       if (papel === 'madeira' && KF.madPainel && !(KF.madPainel.fora && KF.madPainel.fora.test(CHAVE))) {   // peça fina no material de sempre; tampo e painel num material à parte, com a textura longa
         const ans = geos.map(g => [g, analisa(g)]);
         for (const [so, nm] of [['fino', 'madeira'], ['painel', 'madeiraPainel']]) { const gs = ans.map(([g, a]) => monta(g, a, 'madeira', so)).filter(g => g.attributes.position.count); if (gs.length) { const m = new THREE.Mesh(junta(gs), mats[nm]); m.name = nm; cena.add(m); } }
@@ -850,7 +902,7 @@ const CAT = EH_KF ? {
 // A lista do 3D junta tudo: [rótulo, cor, texto do Modelo no site, personalização que guarda a cor ('metal' | 'laca' | ''), valor]
 const METAIS = P && P.modelos ? P.modelos.flatMap(mo => mo.usa === 'metal' ? KF.metais.map(([n, c]) => [(mo.pre || '') + n, c, mo.linha, 'metal', n]) : mo.usa === 'laca' ? (KF.lacas || []).map(([n, c]) => [(mo.pre != null ? mo.pre : 'Pintado ') + n, c, mo.linha, 'laca', n]) : [[mo.nome, mo.cor, mo.linha, '', '']]) : EH_KF ? KF.metais : [];
 const MODELO = () => P && P.modelos ? METAIS[estado.x] : null, MODL = () => P && P.modeloCartao ? null : MODELO();   // modeloCartao (Ateliê Brunido): a estrutura é um cartão; a linha de preço continua sendo a do tecido
-const MADS = EH_KF ? (P.grupoMad ? KF.madeiras.filter(m => m[4] === P.grupoMad) : P.laminas ? KF.madeiras.filter(m => m[3] && P.laminas.includes(m[3].esp)) : P.madeiras ? KF.madeiras.filter(m => !m[3] && P.madeiras.includes(m[0])) : KF.madeiras.filter(m => !m[3] && m[4] !== 'cin')) : MADEIRAS;
+const MADS = EH_KF ? (P.grupoMad ? KF.madeiras.filter(m => m[4] === P.grupoMad) : P.laminas ? KF.madeiras.filter(m => m[3] && P.laminas.includes(m[3].esp) && !(P.zx && P.zx.so && P.zx.so[m[3].esp] && !P.zx.so[m[3].esp].includes(m[0]))) : P.madeiras ? KF.madeiras.filter(m => !m[3] && P.madeiras.includes(m[0])) : KF.madeiras.filter(m => !m[3] && m[4] !== 'cin')) : MADEIRAS;
 // Vindima, móveis em lâmina: cada opção é madeira + cor; no site a madeira é um cartão (linha) e a cor, a personalização dessa madeira
 const infoMad = m => { const e = m && m[3]; if (!e) return null; if (e.esp === 'laca' && P.lacaNoJequitiba) return { linha: KF.especies.jequitiba.linha, sel: P.selJequitiba, valor: 'Laca ' + e.valor }; const E = KF.especies[e.esp]; return { linha: E.linha, sel: (e.esp === 'jequitiba' && P.selJequitiba) || E.sel, valor: e.valor }; };   // KF: [nome, cor]; Alma: [nome, arquivo, rugosidade]
 const TAMANHOS = (P && P.tamanhos) || [], TAM_NOMES = (P && P.tamanhoNomes) || null, TAM_ROT = (P && P.tamanhoRotulos) || TAM_NOMES;   // rótulo curto na tela quando o nome do cartão do site é longo (mesas Litoral)   // camas: Solteiro, Casal, Queen, King
@@ -859,7 +911,7 @@ const grupoDaTela = i => PALHAS[i][2] || 'corda', linhaTrama = () => GRUPOS_TELA
 if (EH_KF) {
   estado.t = CAT.valido(par.get('t')) ? par.get('t') : (LINHAS[0] || [0, ['']])[1][0];   // marca sem tecido (Zomm): lista vazia
   estado.x = num('x', METAIS.length - 1, 0); estado.m = num('m', MADS.length - 1, 0);
-  estado.z = num('z', TAMANHOS.length - 1, Math.max(0, TAMANHOS.indexOf(P.tamanhoBloco)));
+  estado.z = num('z', TAMANHOS.length - 1, Math.max(0, TAMANHOS.indexOf(P.tamanhoAbre || P.tamanhoBloco)));
 }
 const larguraAtual = () => TAMANHOS.length ? TAMANHOS[estado.z] / 100 : 0;
 // Zomm (mesas): tampo (material + cor), madeira da base, tamanho e canto do tampo — as mesmas escolhas do bloco do anúncio.
@@ -867,17 +919,20 @@ const larguraAtual = () => TAMANHOS.length ? TAMANHOS[estado.z] / 100 : 0;
 const ZX = P && P.marca === 'zom' && P.tampoGerado ? KF : null;
 const ZT = ZX ? ZX.tampos.flatMap(t => t.cores ? t.cores.map(c => ({ k: t.k, t, nome: c[0], cor: c[1], arq: c[2], o: c[3] || {} })) : [{ k: t.k, t, nome: '', cor: null, arq: null, o: {} }]) : [];
 // ZO = o que este anúncio oferece além de tampo, madeira e tamanho: formatos (lista de nomes do catálogo), formato de partida, bordas e canto. Sem P.zx vale só o canto (Alpendre).
-const ZO = ZX ? (P.zx || { canto: true }) : {}, ZFM = ZX && ZO.formatos ? ZX.formatos.filter(f => ZO.formatos.includes(f[0])) : [], ZBD = ZX && ZO.bordas ? ZX.bordas : [];
-if (ZX) { estado.tp = num('tp', ZT.length - 1, Math.max(0, ZT.findIndex(t => t.k === (ZO.abre || ZX.abre)))); estado.ct = num('ct', ZX.cantos.length, 0); estado.fm = num('fm', Math.max(0, ZFM.length - 1), Math.max(0, ZFM.findIndex(f => f[0] === ZO.formato))); estado.bd = num('bd', ZBD.length, 0); }
-const zFormato = () => ZFM.length ? ZFM[estado.fm][0] : (ZO.formato || 'Retangular'), zForma = () => { const f = ZX && (ZX.formatos || []).find(x => x[0] === zFormato()); return (f && f[1]) || null; };
+const ZO = ZX ? (P.zx || { canto: true }) : {}, ZFM = ZX && ZO.formatos ? ZO.formatos.map(n => ZX.formatos.find(f => f[0] === n)).filter(Boolean) : [], ZBD = ZX && ZO.bordas ? ZX.bordas : [];
+if (ZX) { estado.tp = num('tp', ZT.length - 1, Math.max(0, ZT.findIndex(t => t.k === (ZO.abre || ZX.abre)))); estado.ct = num('ct', ZX.cantos.length, 0); estado.fm = num('fm', Math.max(0, ZFM.length - 1), Math.max(0, ZFM.findIndex(f => f[0] === ZO.formato))); estado.bd = num('bd', ZBD.length, 0);
+  if (ZO.cor && !par.get('tp')) { const i = ZT.findIndex(t => t.k === (ZO.abre || ZX.abre) && t.nome === ZO.cor); if (i >= 0) estado.tp = i; }   // abre no acabamento da foto do anúncio
+  if (ZO.mad && !par.get('m')) { const i = MADS.findIndex(m => m[0] === ZO.mad); if (i >= 0) estado.m = i; } }
+const ZMN = ZX && ZO.menor ? ZT.map((t, i) => i).filter(i => ZO.menor.includes(ZT[i].k)) : []; if (ZMN.length) estado.mn = num('mn', ZMN.length - 1, Math.max(0, ZMN.findIndex(i => ZT[i].nome === ZO.corMenor)));   // tampo menor (Tulha, Engenho): TS ou vidro pintado por cima do disco
+const zFormato = () => ZFM.length ? ZFM[estado.fm][0] : (ZO.formato || 'Retangular'), zForma = () => { if (ZO.forma) return ZO.forma; if (ZO.formas && ZO.formas[zFormato()]) return ZO.formas[zFormato()]; const f = ZX && (ZX.formatos || []).find(x => x[0] === zFormato()); return (f && f[1]) || null; };
 const zTemCanto = () => !!ZO.canto && zFormato() === 'Retangular', zGrossa = () => ZX && estado.bd && ZBD[estado.bd - 1][2] ? ZBD[estado.bd - 1][2].chanfro : 0;
 let zFilhos = null;   // dentro da loja: item de preço -> tamanhos à venda, lido da página
 const zTampo = () => ZT[estado.tp], zGrupo = () => MADS[estado.m][3].esp;
 // A luz do estúdio chega fraca e fria na face de cima: sem ganho, o tampo sai escuro e cinza e foge da amostra. ZX.ganhoTopo = [r, g, b] que multiplica a cor da face de cima (o.ganho troca o valor num material)
 const zGanho = (cor, o) => { const k = (o && o.ganho) || (ZX && ZX.ganhoTopo) || [1, 1, 1], lin = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }, c = cor ? [1, 3, 5].map(i => lin(parseInt(cor.slice(i, i + 2), 16))) : [1, 1, 1]; return [c[0] * k[0], c[1] * k[1], c[2] * k[2], 1]; };
-const zExiste = (k, g, cm) => { const it = (ZX.itens[k] || {})[g]; if (!it) return false; if (zFilhos) return !!zFilhos[it] && (cm == null || zFilhos[it].includes(cm)); return cm == null || !((ZX.semTamanho || {})[k] || []).includes(cm); };
-const zPlaca = () => !!ZX && zTampo().k !== 'madeira', zRaio = () => ZX && estado.ct && zTemCanto() ? ZX.cantos[estado.ct - 1][1] : 0;
-const chaveModelo = () => String(larguraAtual()) + (ZX ? '|' + zRaio() + '|' + zPlaca() + '|' + zFormato() + '|' + zGrossa() : '');
+const zExiste = (k, g, cm) => { const it = (ZX.itens[k] || {})[g]; if (!it || (k === 'marc' && !ZO.marc) || (ZO.sem || []).some(s => s === k || s === k + '|' + g)) return false; if (zFilhos) return !!zFilhos[it] && (cm == null || zFilhos[it].includes(cm)); return cm == null || !((ZO.semTamanho || ZX.semTamanho || {})[k] || []).includes(cm); };
+const zPlaca = () => !!ZX && zTampo().k !== 'madeira' && zTampo().k !== 'marc', zRaio = () => ZX && estado.ct && zTemCanto() ? ZX.cantos[estado.ct - 1][1] : 0;
+const chaveModelo = () => String(larguraAtual()) + (ZX ? '|' + estado.z + '|' + zRaio() + '|' + zPlaca() + '|' + zFormato() + '|' + (estado.bd || 0) + (zTampo().k === 'marc' ? '|m' : '') : '');
 // combinação que o anúncio não vende (ex.: marmorizado com base ebanizada, TS em 320): troca a madeira ou o tamanho pelo mais próximo e avisa
 function zAcerta() {
   const T = zTampo(), k = T.k; let av = '';
@@ -913,16 +968,30 @@ async function aplica() {
   const m = mat('madeira'), t = mat('tecido'), p = mat('palha');
   if (m && mc) { m.pbrMetallicRoughness.setBaseColorFactor('#ffffff'); m.pbrMetallicRoughness.baseColorTexture.setTexture(mc); m.normalTexture.setTexture(mn); m.pbrMetallicRoughness.setRoughnessFactor(roughM); }
   if (m && mc && EH_KF) m.pbrMetallicRoughness.setRoughnessFactor(0.72);
+  if (ZX && m && mc && MADS[estado.m][3].lisa) { m.normalTexture.setTexture(null); m.pbrMetallicRoughness.setRoughnessFactor(0.45); }   // laca: lisa, sem o relevo da madeira
+  const mDentro = ZX && mat('madeiraDentro');
+  if (mDentro && mc) {   // miolo de madeira: a madeira escolhida; com a base em laca, a da foto do anúncio (ZO.dentro)
+    const md = MADS[estado.m][3].lisa ? MADS.find(x => x[0] === ZO.dentro) || MADS[0] : MADS[estado.m], ud = PASTA + '/madeiras/' + md[2], e3 = md[3], pb = mDentro.pbrMetallicRoughness;
+    const [dc, dn] = await Promise.all([textura('mc:' + ud, ud, 'image/jpeg'), textura('mn:' + ud, relevoDe(ud, e3.relevo, 512, 1024), 'image/jpeg')]); if (minha !== vez) return;
+    pb.setBaseColorFactor('#ffffff'); pb.baseColorTexture.setTexture(dc); mDentro.normalTexture.setTexture(dn); pb.setRoughnessFactor(0.72);
+    for (const info of [pb.baseColorTexture, mDentro.normalTexture]) { const s = info && info.texture && info.texture.sampler; if (s && s.setScale) s.setScale({ u: e3.eu, v: e3.ev }); }
+  }
   // mármore no lugar da madeira (Mesa Franci): a malha usa a escala do veio (4,5 x 16 cm); a pedra é ampliada para ~64 cm e fica polida, sem o relevo do veio
   if (m && mc && EH_KF) { const e3 = MADS[estado.m][3], pedra = !!(e3 && (e3.esp === 'marmore' || e3.pedra)); for (const info of [m.pbrMetallicRoughness.baseColorTexture, m.normalTexture]) { const s = info && info.texture && info.texture.sampler; if (s && s.setScale) s.setScale(e3 && e3.eu ? { u: e3.eu, v: e3.ev } : pedra ? { u: 0.07 * (PAINEL_K || 1), v: 0.25 * (PAINEL_K || 1) } : { u: 1, v: 1 }); if (s && KF.madEspelho && s.setWrapS) { s.setWrapS(33648); s.setWrapT(33648); } } if (e3 && e3.lisa) { m.pbrMetallicRoughness.baseColorTexture.setTexture(null); m.pbrMetallicRoughness.setBaseColorFactor(MADS[estado.m][1]); } if (pedra) { m.normalTexture.setTexture(null); m.pbrMetallicRoughness.setRoughnessFactor(e3.rug != null ? e3.rug : 0.2); } m.pbrMetallicRoughness.setMetallicFactor((e3 && e3.met) || 0); }
   const mTopo = ZX && mat('madeiraTopo');
   if (mTopo && mc) {   // corpo do tampo: a mesma textura e a mesma escala da base, mais o ganho da face de cima
     const e3 = MADS[estado.m][3], pb = mTopo.pbrMetallicRoughness; pb.setBaseColorFactor(zGanho(null, e3)); pb.baseColorTexture.setTexture(mc); mTopo.normalTexture.setTexture(mn); pb.setRoughnessFactor(0.72);
-    for (const info of [pb.baseColorTexture, mTopo.normalTexture]) { const s = info && info.texture && info.texture.sampler; if (s && s.setScale) { s.setScale({ u: e3.eu, v: e3.ev }); if (KF.madEspelho && s.setWrapS) { s.setWrapS(33648); s.setWrapT(33648); } } }
+    if (e3.lisa) { pb.baseColorTexture.setTexture(null); mTopo.normalTexture.setTexture(null); pb.setBaseColorFactor(zGanho(MADS[estado.m][1], e3)); pb.setRoughnessFactor(0.45); }
+    else for (const info of [pb.baseColorTexture, mTopo.normalTexture]) { const s = info && info.texture && info.texture.sampler; if (s && s.setScale) { s.setScale({ u: e3.eu, v: e3.ev }); if (KF.madEspelho && s.setWrapS) { s.setWrapS(33648); s.setWrapT(33648); } } }
+  }
+  const mSulco = ZX && mat('madeiraSulco');
+  if (mSulco && mc) {   // fundo do friso: a textura da base escurecida (o visualizador não faz a sombra dentro do vão)
+    const e3 = MADS[estado.m][3], pb = mSulco.pbrMetallicRoughness, c = e3.lisa ? 0.45 : 0.22; pb.setBaseColorFactor([c, c, c, 1]); pb.setRoughnessFactor(0.9);
+    if (!e3.lisa) { pb.baseColorTexture.setTexture(mc); const s = pb.baseColorTexture.texture && pb.baseColorTexture.texture.sampler; if (s && s.setScale) s.setScale({ u: e3.eu, v: e3.ev }); } else pb.baseColorTexture.setTexture(null);
   }
   const tm = ZX && mat('tampo');
   if (tm) {   // placa do tampo: cor lisa (vidro pintado) ou textura em metros (marmorizado, TS)
-    const T = zTampo(), pb = tm.pbrMetallicRoughness, u = T.arq && PASTA + '/madeiras/' + T.arq, tx = u ? await textura('zt:' + u, u, 'image/jpeg') : null;
+    const T = ZMN.length ? ZT[ZMN[estado.mn]] : zTampo(), pb = tm.pbrMetallicRoughness, u = T.arq && PASTA + '/madeiras/' + T.arq, tx = u ? await textura('zt:' + u, u, 'image/jpeg') : null;
     if (minha !== vez) return;
     pb.baseColorTexture.setTexture(tx); pb.setBaseColorFactor(zGanho(tx ? null : T.cor, T.o)); pb.setRoughnessFactor(T.o.rug != null ? T.o.rug : 0.1); pb.setMetallicFactor(0);
     const s = tx && pb.baseColorTexture.texture && pb.baseColorTexture.texture.sampler; if (s && s.setScale) { s.setScale({ u: 1 / (T.o.lado || 1.2), v: 1 / (T.o.lado || 1.2) }); if (s.setOffset) s.setOffset({ u: 0.5, v: 0.5 }); s.setWrapS(33648); s.setWrapT(33648); }   // uma amostra inteira no meio do tampo; nas emendas ela repete espelhada
@@ -976,7 +1045,8 @@ const boxM = $('madeiras'), boxE = $('encostos'), boxT = $('tecidos'), boxV = $(
 // Zomm: grupos Tampo e Canto, e o estado dos botões (marcado, indisponível) a cada escolha
 function zMonta() {
   const tipos = $('z-tipos'), cantos = $('z-cantos');
-  ZX.tampos.forEach(t => { const i0 = ZT.findIndex(x => x.k === t.k), mini = t.cores ? amo(t.k + '|' + t.cores[Math.min(1, t.cores.length - 1)][0]) : amo('Jequitibá Natural');
+  ZMN.forEach((i, j) => pilula($('z-menores'), (ZT[i].k === 'ts' ? 'TS ' : 'Vidro ') + ZT[i].nome.toLowerCase(), ZT[i].cor, false, () => { estado.mn = j; aplica(); }, j, amo(ZT[i].k + '|' + ZT[i].nome))); $('g-menor').hidden = !ZMN.length;
+  ZX.tampos.filter(t => MADS.some(m => zExiste(t.k, m[3].esp))).forEach(t => { const i0 = ZT.findIndex(x => x.k === t.k), mini = t.cores ? amo(t.k + '|' + t.cores[Math.min(1, t.cores.length - 1)][0]) : amo('Jequitibá Natural');
     pilula(tipos, t.nome, ZT[i0].cor || '#AB774C', false, () => { if (zTampo().k !== t.k) estado.tp = i0; aplica(); }, t.k, mini); });
   ZX.cantos.forEach((c, i) => pilula(cantos, c[2], amo('canto|' + c[0]) ? '#fff' : null, false, () => { estado.ct = estado.ct === i + 1 ? 0 : i + 1; aplica(); }, i + 1, amo('canto|' + c[0])));   // tocar de novo desmarca, como no anúncio
   ZFM.forEach((f, i) => pilula($('z-formatos'), f[0], amo('formato|' + f[0]) ? '#fff' : null, false, () => { estado.fm = i; aplica(); }, i, amo('formato|' + f[0])));
@@ -987,17 +1057,18 @@ let zCoresDe = '';
 function zPinta() {
   const T = zTampo(), cores = $('z-cores'), aperta = (caixa, k) => caixa.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === String(k) ? 'true' : 'false'));
   if (zCoresDe !== T.k) { zCoresDe = T.k; cores.innerHTML = ''; ZT.forEach((x, i) => { if (x.k === T.k && x.nome) pilula(cores, x.nome, x.cor, false, () => { estado.tp = i; aplica(); }, i, amo(x.k + '|' + x.nome)); }); $('z-rot').textContent = T.t.rot || ''; $('z-rot').hidden = cores.hidden = !T.t.cores; }
+  if (ZMN.length) { aperta($('z-menores'), estado.mn); $('nm-menor').textContent = (ZT[ZMN[estado.mn]].k === 'ts' ? 'TS ' : 'Vidro ') + ZT[ZMN[estado.mn]].nome.toLowerCase(); }
   if (!zTemCanto()) estado.ct = 0;   // canto só existe no tampo retangular, como no anúncio
   $('g-canto').hidden = !zTemCanto();
   aperta($('z-tipos'), T.k); aperta(cores, estado.tp); aperta($('z-cantos'), estado.ct); aperta($('z-formatos'), estado.fm); aperta($('z-bordas'), estado.bd); aperta(boxM, estado.m); aperta(boxZ, estado.z);
   $('nm-tampo').textContent = T.t.nome + (T.nome ? ' · ' + T.nome : ''); $('nm-canto').textContent = estado.ct ? ZX.cantos[estado.ct - 1][2] : 'opcional';
   $('nm-formato').textContent = ZFM.length ? zFormato() : ''; $('nm-borda').textContent = estado.bd ? ZBD[estado.bd - 1][1] : 'opcional';
-  boxM.closest('.grupo').querySelector('h2').firstChild.textContent = T.k === 'madeira' ? 'Madeira do tampo e da base ' : 'Madeira da base ';
+  boxM.closest('.grupo').querySelector('h2').firstChild.textContent = T.k === 'madeira' || T.k === 'marc' ? 'Madeira do tampo e da base ' : P.laminas.includes('la') ? 'Madeira ou laca da base ' : 'Madeira da base ';
   boxM.querySelectorAll('[data-k]').forEach(b => b.disabled = !zExiste(T.k, MADS[+b.dataset.k][3].esp));
   boxZ.querySelectorAll('[data-k]').forEach(b => { const ok = zExiste(T.k, zGrupo(), TAMANHOS[+b.dataset.k]); b.disabled = !ok; b.title = ok ? '' : 'Não disponível ' + T.t.em; });
 }
 const zUsar = () => { const T = zTampo(), e = MADS[estado.m][3]; return { sfc3d: 'usar', zomx: { t: T.k, c: T.nome, m: e.esp + '|' + e.valor, z: TAMANHOS[estado.z], canto: estado.ct ? ZX.cantos[estado.ct - 1][0] : '', formato: ZFM.length ? zFormato() : '', borda: estado.bd ? ZBD[estado.bd - 1][0] : '',
-  resumo: [T.t.nome + (T.nome ? ' ' + T.nome : ''), (T.k === 'madeira' ? '' : 'base ') + MADS[estado.m][0], TAM_ROT[estado.z], ZFM.length ? 'tampo ' + zFormato().toLowerCase() : '', estado.bd ? ZBD[estado.bd - 1][0].toLowerCase() : '', estado.ct ? ZX.cantos[estado.ct - 1][0].toLowerCase() : ''].filter(Boolean).join(', ') } }; };
+  resumo: [T.t.nome + (T.nome ? ' ' + T.nome : ''), (T.k === 'madeira' ? '' : 'base ') + MADS[estado.m][0], TAM_ROT[estado.z], ZMN.length ? 'tampo menor em ' + (ZT[ZMN[estado.mn]].k === 'ts' ? 'TS ' : 'vidro ') + ZT[ZMN[estado.mn]].nome.toLowerCase() : '', ZFM.length ? 'tampo ' + zFormato().toLowerCase() : '', estado.bd ? ZBD[estado.bd - 1][0].toLowerCase() : '', estado.ct ? ZX.cantos[estado.ct - 1][0].toLowerCase() : ''].filter(Boolean).join(', ') } }; };
 function montaInterface() {
   if (ZX) zMonta();
   if (EH_KF) MADS.forEach(([nome, cor], i) => pilula(boxM, nome, cor, i === estado.m, () => { estado.m = i; aplica(); }, i, amo(nome)));
@@ -1030,7 +1101,7 @@ function ajustaGrupos() {   // só aparecem os grupos de opção que este produt
   if (P.tituloMetal) $('g-metal').querySelector('h2').firstChild.textContent = P.tituloMetal + ' ';
   const lista = itens.length > 1 ? itens.slice(0, -1).join(', ') + ' e ' + itens.at(-1) : itens[0] || 'as opções';
   const peca = /^banqueta/i.test(P.nome) ? 'a banqueta' : /^poltrona/i.test(P.nome) ? 'a poltrona' : /^sof/i.test(P.nome) ? 'o sofá' : /^cama/i.test(P.nome) ? 'a cama' : /^(mesa|c.moda|estante|escrivaninha|cristaleira|lumin|carrinho|puff|bar )/i.test(P.nome) ? 'a peça' : /^(aparador|buffet|espelho|cabideiro)/i.test(P.nome) ? 'o móvel' : /^recamier/i.test(P.nome) ? 'o recamier' : /^chaise/i.test(P.nome) ? 'a chaise' : 'a cadeira';
-  document.querySelector('.texto').textContent = ZX ? 'Escolha ' + ['o tampo', 'a madeira', 'o tamanho', ZFM.length && 'o formato', ZBD.length && 'a borda', ZO.canto && 'o canto'].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' e $1') + ' e veja a mesa mudar na hora. No celular, toque em “Ver no meu ambiente” para colocar a mesa na sua sala.' : `Escolha ${lista} e veja a peça mudar na hora. No celular, toque em “Ver no meu ambiente” para colocar ${peca} na sua sala.`;
+  document.querySelector('.texto').textContent = ZX ? 'Escolha ' + ['o tampo', ZMN.length && 'o tampo menor', 'a madeira', 'o tamanho', ZFM.length && 'o formato', ZBD.length && 'a borda', ZO.canto && 'o canto'].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' e $1') + ' e veja a mesa mudar na hora. No celular, toque em “Ver no meu ambiente” para colocar a mesa na sua sala.' : `Escolha ${lista} e veja a peça mudar na hora. No celular, toque em “Ver no meu ambiente” para colocar ${peca} na sua sala.`;
 }
 
 if (EMBED) {
@@ -1088,7 +1159,7 @@ lupa.addEventListener('click', e => { if (e.target === lupa) fechaLupa(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lupa.hidden) fechaLupa(); });
 
 $('compartilhar').addEventListener('click', async () => {
-  const url = `${location.origin}${location.pathname}?p=${encodeURIComponent(CHAVE)}&m=${estado.m}&e=${estado.e}&t=${encodeURIComponent(estado.t)}&x=${estado.x}&z=${estado.z}${ZX ? '&tp=' + estado.tp + '&ct=' + estado.ct : ''}`;
+  const url = `${location.origin}${location.pathname}?p=${encodeURIComponent(CHAVE)}&m=${estado.m}&e=${estado.e}&t=${encodeURIComponent(estado.t)}&x=${estado.x}&z=${estado.z}${ZX ? '&tp=' + estado.tp + '&ct=' + estado.ct + '&fm=' + estado.fm + '&bd=' + estado.bd + (ZMN.length ? '&mn=' + estado.mn : '') : ''}${['nome', 'sobre'].map(k => par.get(k) ? '&' + k + '=' + encodeURIComponent(par.get(k)) : '').join('')}`;
   const texto = ZX ? P.nome + ': ' + zUsar().zomx.resumo : [P.nome + ': ' + MADS[estado.m][0], tem('palha') && 'palha ' + PALHAS[estado.e][0], tem('tecido') && CAT.nome(estado.t), METAIS.length && 'metal ' + METAIS[estado.x][0], TAMANHOS.length && (TAM_NOMES ? TAM_NOMES[estado.z] : TAMANHOS[estado.z] + ' cm')].filter(Boolean).join(', ');
   try {
     if (navigator.share) await navigator.share({ title: P.nome, text: texto, url });
@@ -1137,7 +1208,7 @@ function arAlternativo() {
   const ua = navigator.userAgent, ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
   if (!ios && !android) return;
   const fora = () => {
-    const q = new URLSearchParams(location.search); q.delete('embed'); q.set('m', estado.m); q.set('e', estado.e); q.set('t', estado.t); q.set('x', estado.x); q.set('z', estado.z); if (ZX) { q.set('tp', estado.tp); q.set('ct', estado.ct); }
+    const q = new URLSearchParams(location.search); q.delete('embed'); q.set('m', estado.m); q.set('e', estado.e); q.set('t', estado.t); q.set('x', estado.x); q.set('z', estado.z); if (ZX) { q.set('tp', estado.tp); q.set('ct', estado.ct); q.set('fm', estado.fm); q.set('bd', estado.bd); if (ZMN.length) q.set('mn', estado.mn); }
     const resto = location.host + location.pathname + '?' + q;
     const a = document.createElement('a'); a.target = '_top';
     a.href = ios ? 'x-safari-https://' + resto : 'intent://' + resto + '#Intent;scheme=https;action=android.intent.action.VIEW;end';
