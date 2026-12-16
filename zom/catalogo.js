@@ -4,7 +4,9 @@
 // madeira = base: [rótulo, cor média, textura, { esp: grupo de preço (cj, nc, eb), valor: opção do site }]. Repetição de 1,00 m x 2,50 m (eu/ev).
 // ganho = luz a mais na face de cima do tampo, por tom (claro, escuro, preto), para a cor no 3D bater com a amostra
 const CLARA = [2.0, 2.0, 2.1], ESCURA = [2.05, 2.1, 2.6], PRETA = [3.9, 3.8, 3.6];
-const M = (nome, cor, arq, esp, valor, ganho = CLARA) => [nome, cor, arq, { esp, valor, eu: 0.045, ev: 0.064, relevo: 0.7, ganho }];
+// base = correção da luz nas faces em pé (pés, colunas e lateral do tampo), que no estúdio saíam claras e rosadas. Medido em 16/12/2026 contra as fotos dos anúncios: nogueira (11 mesas), jequitibá natural (6), cinamomo natural (1).
+// Carvalho não tem foto de mesa: base levada à cor da amostra. Tons castanho já batiam com a foto; café e ebanizado sem foto para medir: sem correção. Nos três tons medidos o ganho da face de cima também vem da foto.
+const M = (nome, cor, arq, esp, valor, ganho = CLARA, base) => [nome, cor, arq, { esp, valor, eu: 0.045, ev: 0.064, relevo: 0.7, ganho, base }];
 const PEDRA = { rug: 0.6, lado: 1.2 }, TS = { rug: 0.6, lado: 1.2 }, VIDRO = { rug: 0.06 };
 export const ZOM = {
   pasta: 'zom',
@@ -14,9 +16,9 @@ export const ZOM = {
   linhas: [], metais: [],
   mini: { arquivo: '', colunas: 1, linhas: 1, ordem: [] },
   madeiras: [
-    M('Cinamomo Natural', '#9D7A52', 'cinamomo-natural.jpg', 'cj', 'Cinamomo Natural'), M('Cinamomo Castanho', '#654126', 'cinamomo-castanho.jpg', 'cj', 'Cinamomo Castanho', ESCURA), M('Cinamomo Café', '#3B2A13', 'cinamomo-cafe.jpg', 'cj', 'Cinamomo Café', ESCURA),
-    M('Jequitibá Natural', '#AB774C', 'jequitiba-natural.jpg', 'cj', 'Jequitibá Natural'), M('Jequitibá Castanho', '#623C24', 'jequitiba-castanho.jpg', 'cj', 'Jequitibá Castanho', ESCURA), M('Jequitibá Café', '#44321E', 'jequitiba-cafe.jpg', 'cj', 'Jequitibá Café', ESCURA),
-    M('Nogueira', '#986850', 'nogueira.jpg', 'nc', 'Nogueira'), M('Carvalho', '#D19C6E', 'carvalho.jpg', 'nc', 'Carvalho'),
+    M('Cinamomo Natural', '#9D7A52', 'cinamomo-natural.jpg', 'cj', 'Cinamomo Natural', [3.3, 3.7, 4.7], [0.56, 0.46, 0.38]), M('Cinamomo Castanho', '#654126', 'cinamomo-castanho.jpg', 'cj', 'Cinamomo Castanho', ESCURA), M('Cinamomo Café', '#3B2A13', 'cinamomo-cafe.jpg', 'cj', 'Cinamomo Café', ESCURA),
+    M('Jequitibá Natural', '#AB774C', 'jequitiba-natural.jpg', 'cj', 'Jequitibá Natural', [2.7, 3.0, 3.7], [0.62, 0.57, 0.53]), M('Jequitibá Castanho', '#623C24', 'jequitiba-castanho.jpg', 'cj', 'Jequitibá Castanho', ESCURA), M('Jequitibá Café', '#44321E', 'jequitiba-cafe.jpg', 'cj', 'Jequitibá Café', ESCURA),
+    M('Nogueira', '#986850', 'nogueira.jpg', 'nc', 'Nogueira', [2.85, 3.5, 3.75], [0.42, 0.39, 0.31]), M('Carvalho', '#D19C6E', 'carvalho.jpg', 'nc', 'Carvalho', CLARA, [0.64, 0.61, 0.52]),
     M('Ebanizado', '#1C1B1B', 'ebanizado.jpg', 'eb', '', PRETA),
     ['Laca off-white', '#F4F4F3', 'laca-off-white.jpg', { esp: 'la', valor: '', eu: 1, ev: 1, relevo: 0, lisa: true, ganho: [1.5, 1.5, 1.5] }]   // base em laca: cor única do anúncio, só com vidro ou TS
   ],
