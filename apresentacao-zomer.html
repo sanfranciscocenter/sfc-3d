@@ -42,15 +42,60 @@
 <script>
 // [arquivo do modelo, nome da mesa na fábrica]
 const PECAS = {
-  'Mesas de jantar': [['mesa-de-jantar-beiral','Mesa Arc'],['mesa-de-jantar-soleira','Mesa Arc Lan'],['mesa-de-jantar-alpendre','Mesa Bora'],['mesa-de-jantar-varanda','Mesa Bréscia'],['mesa-de-jantar-quintal','Mesa Brisata']]
+  'Mesas de jantar': [
+    ['mesa-de-jantar-garoa','Mesa Aero Oval','mesa-de-jantar-oval-garoa'],
+    ['mesa-de-jantar-orvalho','Mesa Aero Redonda','mesa-de-jantar-redonda-orvalho'],
+    ['mesa-de-jantar-beiral','Mesa Arc'],
+    ['mesa-de-jantar-soleira','Mesa Arc Lan'],
+    ['mesa-de-jantar-mirante','Mesa Athenas'],
+    ['mesa-de-jantar-terreiro','Mesa Belize'],
+    ['mesa-de-jantar-alpendre','Mesa Bora'],
+    ['mesa-de-jantar-varanda','Mesa Bréscia'],
+    ['mesa-de-jantar-caramanchao','Mesa Brigitte'],
+    ['mesa-de-jantar-quintal','Mesa Brisata'],
+    ['mesa-de-jantar-pomar','Mesa Brise','mesa-de-jantar-redonda-pomar'],
+    ['mesa-de-jantar-paiol','Mesa Cannes'],
+    ['mesa-de-jantar-taipa','Mesa Catânia'],
+    ['mesa-de-jantar-chale','Mesa Charlotte'],
+    ['mesa-de-jantar-gamela','Mesa Davilla','mesa-de-jantar-redonda-gamela'],
+    ['mesa-de-jantar-planalto','Mesa Float'],
+    ['mesa-de-jantar-pilao','Mesa Florença'],
+    ['mesa-de-jantar-lagoa','Mesa Georgia Oval','mesa-de-jantar-oval-lagoa'],
+    ['mesa-de-jantar-cisterna','Mesa Georgia Redonda','mesa-de-jantar-redonda-cisterna'],
+    ['mesa-de-jantar-moenda','Mesa Gran Florença'],
+    ['mesa-de-jantar-casarao','Mesa Gran Vitara'],
+    ['mesa-de-jantar-jirau','Mesa Lemme'],
+    ['mesa-de-jantar-assoalho','Mesa Lignum'],
+    ['mesa-de-jantar-chapada','Mesa Manta'],
+    ['mesa-de-jantar-varal','Mesa Mari'],
+    ['mesa-de-jantar-acude','Mesa Minara','mesa-de-jantar-redonda-acude'],
+    ['mesa-de-jantar-rancho','Mesa New Siena'],
+    ['mesa-de-jantar-copa','Mesa Nice'],
+    ['mesa-de-jantar-cerrado','Mesa Organic'],
+    ['mesa-de-jantar-vargem','Mesa Orla'],
+    ['mesa-de-jantar-cachoeira','Mesa Pedra'],
+    ['mesa-de-jantar-porteira','Mesa Ravena'],
+    ['mesa-de-jantar-vereda','Mesa Renna'],
+    ['mesa-de-jantar-tulha','Mesa Safira'],
+    ['mesa-de-jantar-riacho','Mesa Segóvia','mesa-de-jantar-redonda-riacho'],
+    ['mesa-de-jantar-engenho','Mesa Selena'],
+    ['mesa-de-jantar-poente','Mesa Soiê Redonda','mesa-de-jantar-redonda-poente'],
+    ['mesa-de-jantar-cancela','Mesa Taco'],
+    ['mesa-de-jantar-coxilha','Mesa Tora'],
+    ['mesa-de-jantar-chacara','Mesa Umah'],
+    ['mesa-de-jantar-sereno','Mesa Verona'],
+    ['mesa-de-jantar-ribeirao','Mesa Verona Redonda','mesa-de-jantar-redonda-ribeirao'],
+    ['mesa-de-jantar-sobrado','Mesa Vitara'],
+    ['mesa-de-jantar-batente','Mesa Zara']
+  ]
 };
 const main = document.getElementById('main');
 for (const [grupo, lista] of Object.entries(PECAS)) {
   const h = document.createElement('h2'); h.textContent = grupo + ' · ' + lista.length; main.appendChild(h);
   const g = document.createElement('div'); g.className = 'grade'; main.appendChild(g);
-  for (const [arq, nome] of lista) {
+  for (const [arq, nome, chave] of lista) {
     const a = document.createElement('a'); a.className = 'peca';
-    a.href = 'produto.html?p=zom-' + arq + '&nome=' + encodeURIComponent(nome) + '&sobre=' + encodeURIComponent('Zomer');
+    a.href = 'produto.html?p=zom-' + (chave || arq) + '&nome=' + encodeURIComponent(nome) + '&sobre=' + encodeURIComponent('Zomer');
     a.innerHTML = '<img loading="lazy" alt="" src="zom/vitrine/' + arq + '.webp"><div><b></b><span>Abrir em 3D</span></div>';
     a.querySelector('b').textContent = nome; a.querySelector('img').alt = nome;
     g.appendChild(a);
