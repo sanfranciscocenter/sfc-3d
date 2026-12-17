@@ -1266,7 +1266,13 @@ function ajustaDetalhe() {
   b.dataset.o = `28deg 66deg ${(maior * 1.45).toFixed(2)}m`;
 }
 mv.addEventListener('load', () => { statusEl.hidden = true; boxV.hidden = false; pronto = true; ajustaDetalhe(); const feito = aplica(); setTimeout(arAlternativo, 800);
-  if (VER) feito.catch(() => {}).then(() => setTimeout(() => { if (pronto) parent.postMessage({ sfc3d: 'visivel' }, '*'); }, 150)); });   // já com as texturas: a página troca a foto pelo 3D
+  // já com as texturas e com o modelo desenhado na tela (dois quadros depois de aparecer): só então a página troca a foto pelo 3D
+  if (VER) feito.catch(() => {}).then(async () => {
+    for (let i = 0; i < 200 && !mv.modelIsVisible; i++) await new Promise(r => setTimeout(r, 50));
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    if (pronto && mv.modelIsVisible) parent.postMessage({ sfc3d: 'visivel' }, '*');
+  });
+});
 try {
   if (!P) throw new Error('Produto não cadastrado: ' + CHAVE);
   document.title = P.nome + ' · Personalize em 3D'; mv.alt = P.nome + ' em 3D';
