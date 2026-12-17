@@ -63,6 +63,12 @@
   body.embed .pagina { padding:12px; }
   body.embed #compartilhar { display:none; }
   body.embed h1 { font-size:clamp(28px,4vw,40px); }
+  /* ver=1: só o 3D, sem seletores (coluna da foto do pop-up de escolhas do anúncio); as escolhas chegam da página */
+  body.ver { overflow:hidden; background:#fff; }
+  body.ver .pagina { display:block; max-width:none; margin:0; padding:0; }
+  body.ver .painel, body.ver .vistas, body.ver .ra, body.ver .status, body.ver .lupa, body.ver #ra-alt { display:none !important; }
+  body.ver .palco { position:static; border-radius:0; background:#fff; }
+  body.ver model-viewer { height:100vh; min-height:0; }
   .lupa { position:fixed; inset:0; z-index:20; background:rgba(27,31,23,.72); display:grid; place-items:center; padding:16px; }
   .lupa[hidden] { display:none; }
   .lupa figure { margin:0; background:#fff; border-radius:24px; overflow:hidden; width:min(92vw,560px); }
@@ -877,7 +883,7 @@ const mat = nome => mv.model?.materials.find(m => m.name === nome);
 const num = (k, max, padrao) => { const v = parseInt(par.get(k), 10); return Number.isInteger(v) && v >= 0 && v <= max ? v : padrao; };
 const estado = { m: num('m', MADEIRAS.length - 1, 0), e: num('e', PALHAS.length - 1, 0), t: MIDIA[par.get('t')] ? +par.get('t') : 501, x: 0, z: 0 };
 let pronto = false, vez = 0;
-const EMBED = par.get('embed') === '1';
+const EMBED = par.get('embed') === '1', VER = EMBED && par.get('ver') === '1';   // ver: só o 3D, comandado pela página (pop-up de escolhas)
 let precos = null;
 const grupoDe = c => GRUPOS.find(([, cs]) => cs.includes(c));
 const LINHA_SITE = { 'Tecido Essencial': 'Essencial', 'Tecido Premium': 'Premium', 'Couro': 'Couro legítimo' };
@@ -1122,6 +1128,7 @@ function ajustaGrupos() {   // só aparecem os grupos de opção que este produt
 
 if (EMBED) {
   document.body.classList.add('embed'); $('barra').hidden = false;
+  if (VER) { document.body.classList.add('ver'); mv.removeAttribute('ar'); addEventListener('keydown', e => { if (e.key === 'Escape') parent.postMessage({ sfc3d: 'esc' }, '*'); }); }
   const SITES = ['https://www.sanfranciscocenter.com.br', 'https://sanfranciscocenter.com.br'];
   const marcaTudo = () => {
     for (const [caixa, k] of [[boxM, estado.m], [boxE, estado.e], [boxT, estado.t], [boxX, estado.x], [boxZ, estado.z]])
@@ -1152,6 +1159,13 @@ if (EMBED) {
     const naPag = q => P.modeloCartao ? noSite.includes(q[2]) : q[2] === d.linha, x = P.modelos ? METAIS.findIndex(q => naPag(q) && (!q[3] || q[4] === d[q[3]])) : METAIS.findIndex(q => q[0] === d.metal); if (x >= 0) estado.x = x;
     else if (P.modelos) { const x2 = METAIS.findIndex(naPag); if (x2 >= 0) estado.x = x2; }   // Modelo escolhido na página, cor ainda não
     let z = TAMANHOS.indexOf(parseInt(d.tamanho, 10)); if (z < 0 && TAM_NOMES) z = TAM_NOMES.findIndex(n => [].concat(d.cartoes || [], d.tamanho).includes(n)); if (z >= 0 && z !== estado.z) { estado.z = z; trocaModelo(); }
+    if (VER) {   // escolha da página sem par no 3D: fica a última válida; a página é avisada
+      const falta = [];
+      if (d.madeira && m < 0 && tem('madeira') && !MADS.some(infoMad)) falta.push('madeira: ' + d.madeira);
+      if (d.tela && e < 0 && tem('palha')) falta.push('tela: ' + d.tela);
+      if (d.acabamento && !CAT.valido(c) && tem('tecido')) falta.push('acabamento: ' + d.acabamento);
+      parent.postMessage({ sfc3d: 'eco', falta }, '*');
+    }
     marcaTudo(); aplica();
   });
   $('usar').addEventListener('click', () => ZX ? parent.postMessage(zUsar(), '*') : parent.postMessage({
@@ -1251,7 +1265,8 @@ function ajustaDetalhe() {
   b.dataset.alvo = `${(d.x * 0.12).toFixed(2)}m ${(d.y * 0.66).toFixed(2)}m 0m`;
   b.dataset.o = `28deg 66deg ${(maior * 1.45).toFixed(2)}m`;
 }
-mv.addEventListener('load', () => { statusEl.hidden = true; boxV.hidden = false; pronto = true; ajustaDetalhe(); aplica(); setTimeout(arAlternativo, 800); });
+mv.addEventListener('load', () => { statusEl.hidden = true; boxV.hidden = false; pronto = true; ajustaDetalhe(); const feito = aplica(); setTimeout(arAlternativo, 800);
+  if (VER) feito.catch(() => {}).then(() => setTimeout(() => { if (pronto) parent.postMessage({ sfc3d: 'visivel' }, '*'); }, 150)); });   // já com as texturas: a página troca a foto pelo 3D
 try {
   if (!P) throw new Error('Produto não cadastrado: ' + CHAVE);
   document.title = P.nome + ' · Personalize em 3D'; mv.alt = P.nome + ' em 3D';
