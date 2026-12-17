@@ -594,12 +594,21 @@
       return { t: S.t, c: S.c, m: S.m, z: parseInt(S.z, 10) || '', canto: X(cfg.zomx.canto), formato: X(cfg.zomx.formato), borda: X(cfg.zomx.borda), filhos: f };
     } catch (e) { return null; }
   };
-  const estadoDaPagina = precos => ({
+  const estadoBase = precos => ({
     zomx: cfg.zomx ? zomxEstado() : undefined,
     sfc3d: 'estado', precos: precos || precosPorLinha(), cartoes: cfg.cartoes ? cartoesAtuais() : [], todos: Object.fromEntries([...document.querySelectorAll('select.select-personaliza')].map(s => [s.name, s.value])),
     madeira: (cfg.sel.madeira && sel(cfg.sel.madeira)?.value) || '', tela: (cfg.sel.tela && sel(selTela(linhaAtual()))?.value) || '', acabamento: (cfg.sel.acabamento && sel(selAcab(linhaAtual()))?.value) || '',
     metal: (cfg.sel.metal && sel(cfg.sel.metal)?.value) || '', laca: (cfg.sel.laca && sel(cfg.sel.laca)?.value) || '', linha: cfg.derivacao ? linhaAtual() : '', tamanho: tamanhoAtual()
   });
+  // Ateliê Brunido: o tampo marcado na página (cartão data-k e a cor, que fica na personalização do tampo ou na de acabamento da madeira)
+  // vai no formato que o 3D lê: cartão 'tampo:<tipo>' e a cor em todos['tampo:<tipo>'], sem o sufixo " (até 270 cm)"
+  const tampoDaPagina = () => {
+    const c = cfg.tampo && document.querySelector('.sfc-tamc[data-k].is-on'); if (!c) return null;
+    const k = c.dataset.k.split('@'), fora = [cfg.sel.metal, cfg.sel.laca];
+    const s = [k[1] ? sel(k[1]) : null, ...document.querySelectorAll('select.select-personaliza')].find(x => x && x.value && !fora.includes(x.name));
+    return ['tampo:' + k[0], s ? s.value.replace(/\s*\(até[^)]*\)$/, '') : ''];
+  };
+  const estadoDaPagina = precos => { const e = estadoBase(precos), t = tampoDaPagina(); if (t) { e.cartoes = e.cartoes.concat(t[0]); if (t[1]) e.todos[t[0]] = t[1]; } return e; };
 
   /* ---------- pop-up ---------- */
   let modal = null, antesOverflow = '', focoAntes = null;
