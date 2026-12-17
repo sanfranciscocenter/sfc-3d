@@ -518,6 +518,12 @@
     #sfc3d-modal iframe{flex:1;width:100%;border:0;display:block;background:#fff}
     #sfc3d-aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483001;background:#1B1F17;color:#fff;border-radius:999px;padding:11px 18px;font:500 14px/1.2 Roboto,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.2);max-width:calc(100vw - 32px);text-align:center}
     @media (min-width:900px){#sfc3d-caixa{width:min(1280px,94vw);height:min(860px,92vh);border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.35)}}
+    #sfc3d-pop{display:none}
+    html.sfc-rc-on.sfc-rc-dk .sfc-rc-p #sfc3d-pop{display:block;grid-column:1;grid-row:2;position:relative;z-index:1;min-width:0;min-height:0;background:#fff;border-right:1px solid #e9e9e5;opacity:0;pointer-events:none;transition:opacity .8s ease}
+    html.sfc-rc-on.sfc-rc-dk .sfc-rc-p #sfc3d-pop.is-on{opacity:1;pointer-events:auto}
+    #sfc3d-pop iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;display:block;background:#fff}
+    #sfc3d-pop span{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.88);border:1px solid #e9e9e5;color:#6b6f66;font:500 12px/1 Manrope,Roboto,system-ui,sans-serif;letter-spacing:0;white-space:nowrap;pointer-events:none}
+    @media (prefers-reduced-motion:reduce){html.sfc-rc-on.sfc-rc-dk .sfc-rc-p #sfc3d-pop{transition:none}}
   `;
   document.head.appendChild(css);
 
@@ -588,9 +594,9 @@
       return { t: S.t, c: S.c, m: S.m, z: parseInt(S.z, 10) || '', canto: X(cfg.zomx.canto), formato: X(cfg.zomx.formato), borda: X(cfg.zomx.borda), filhos: f };
     } catch (e) { return null; }
   };
-  const estadoDaPagina = () => ({
+  const estadoDaPagina = precos => ({
     zomx: cfg.zomx ? zomxEstado() : undefined,
-    sfc3d: 'estado', precos: precosPorLinha(), cartoes: cfg.cartoes ? cartoesAtuais() : [], todos: Object.fromEntries([...document.querySelectorAll('select.select-personaliza')].map(s => [s.name, s.value])),
+    sfc3d: 'estado', precos: precos || precosPorLinha(), cartoes: cfg.cartoes ? cartoesAtuais() : [], todos: Object.fromEntries([...document.querySelectorAll('select.select-personaliza')].map(s => [s.name, s.value])),
     madeira: (cfg.sel.madeira && sel(cfg.sel.madeira)?.value) || '', tela: (cfg.sel.tela && sel(selTela(linhaAtual()))?.value) || '', acabamento: (cfg.sel.acabamento && sel(selAcab(linhaAtual()))?.value) || '',
     metal: (cfg.sel.metal && sel(cfg.sel.metal)?.value) || '', laca: (cfg.sel.laca && sel(cfg.sel.laca)?.value) || '', linha: cfg.derivacao ? linhaAtual() : '', tamanho: tamanhoAtual()
   });
@@ -621,8 +627,45 @@
     evento('sfc3d_abrir', { produto: location.pathname });
   }
 
+  /* ---------- 3D na coluna da foto do pop-up "Personalize esta peça" (computador) ---------- */
+  // O pop-up de escolhas do anúncio mostra a foto do produto à esquerda. Nos produtos de produto.html, o 3D entra por cima da foto
+  // quando avisa que está pronto (a foto fica por baixo: nunca abre em branco) e acompanha cada escolha feita no pop-up.
+  // Sem seletores próprios (ver=1): as escolhas vêm da página. Só é baixado depois que o pop-up abriu; ao fechar, sai e libera o WebGL.
+  const raiz = document.documentElement;
+  let pop = null, popT = 0, popUlt = '', popPrecos = {};
+  const popAberto = () => !modal && ['sfc-rc-on', 'sfc-rc-dk', 'sfc-rc-a'].every(c => raiz.classList.contains(c));
+  function popManda() {
+    if (!pop || !pop.pronto) return;
+    const e = estadoDaPagina(popPrecos), s = JSON.stringify(e); if (s === popUlt) return;
+    popUlt = s; try { pop.frame.contentWindow.postMessage(e, ORIGEM); } catch (x) {}
+  }
+  function popSai() {
+    clearTimeout(popT); popT = 0; if (!pop) return;
+    const p = pop; pop = null; popUlt = ''; clearInterval(p.iv); p.caixa.classList.remove('is-on');
+    setTimeout(() => p.caixa.remove(), 500);
+  }
+  function popEntra() {
+    popT = 0; if (pop || !popAberto()) return;
+    const painel = document.querySelector('.sfc-rc-p'); if (!painel || !painel.querySelector('.sfc-rc-pi')) return;
+    const caixa = document.createElement('div'); caixa.id = 'sfc3d-pop';
+    caixa.innerHTML = '<iframe title="Produto em 3D" tabindex="-1" src="' + BASE + cfg.pagina + '?embed=1&ver=1&' + cfg.params + '"></iframe><span aria-hidden="true">Arraste para girar</span>';
+    painel.appendChild(caixa); popPrecos = precosPorLinha();
+    pop = { caixa, frame: caixa.firstChild, pronto: false, iv: setInterval(() => { if (popAberto()) popManda(); else popSai(); }, 300) };
+  }
+  // espera a animação de abertura do pop-up (1 s) antes de começar a baixar o 3D
+  function popOlha() { if (popAberto()) { if (!pop && !popT) popT = setTimeout(popEntra, 1100); } else if (pop || popT) popSai(); }
+  if (cfg.pagina === 'produto.html') { new MutationObserver(popOlha).observe(raiz, { attributes: true, attributeFilter: ['class'] }); popOlha(); }
+
   window.addEventListener('message', ev => {
-    if (ev.origin !== ORIGEM || !ev.data || !modal) return;
+    if (ev.origin !== ORIGEM || !ev.data) return;
+    if (pop && ev.source === pop.frame.contentWindow) {
+      if (ev.data.sfc3d === 'pronto') { pop.pronto = true; popUlt = ''; popManda(); }
+      if (ev.data.sfc3d === 'visivel') pop.caixa.classList.add('is-on');
+      if (ev.data.sfc3d === 'esc') document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+      if (ev.data.sfc3d === 'eco' && ev.data.falta && ev.data.falta.length) console.info('[sfc3d] escolha sem textura no 3D (fica a anterior): ' + ev.data.falta.join(' | '));
+      return;
+    }
+    if (!modal) return;
     const frame = modal.querySelector('iframe');
     if (ev.source !== frame.contentWindow) return;
     if (ev.data.sfc3d === 'pronto') frame.contentWindow.postMessage(estadoDaPagina(), ORIGEM);
