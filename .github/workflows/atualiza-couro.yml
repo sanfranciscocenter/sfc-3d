@@ -1,8 +1,8 @@
-# Atualiza couro-precos.json (preco em couro dos cartoes de /sofas-em-couro) lendo as paginas publicas da loja.
+# Atualiza couro-precos.json (preco em couro dos cartoes de /sofas-em-couro) lendo o feed publico de produtos.
 name: Preco em couro
 on:
   schedule:
-    - cron: '17 */3 * * *'
+    - cron: '17 */6 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - shell: pwsh
-        run: ./ferramentas/gerar-tabela.ps1 -Saida couro-precos.json
+        run: ./ferramentas/gerar-tabela-feed.ps1 -Saida couro-precos.json
       - run: |
           git config user.name "tabela-couro"
           git config user.email "actions@users.noreply.github.com"
