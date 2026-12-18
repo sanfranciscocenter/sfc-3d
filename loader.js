@@ -494,6 +494,20 @@
     '/mesa-de-jantar-soleira': { pagina: 'produto.html', params: 'p=zom-mesa-de-jantar-soleira', tamanho: 240, cartoes: true, derivacao: 208, zomx: { formato: 'Escolha o formato do tampo (ZOM):', borda: 'Escolha a borda do tampo (ZOM):', canto: 'Escolha o canto do tampo (ZOM):' }, sel: {} },
     '/mesa-de-jantar-varanda': { pagina: 'produto.html', params: 'p=zom-mesa-de-jantar-varanda', tamanho: 240, cartoes: true, derivacao: 208, zomx: { formato: 'Escolha o formato do tampo (ZOM):' }, sel: {} },
     '/mesa-de-jantar-quintal': { pagina: 'produto.html', params: 'p=zom-mesa-de-jantar-quintal', tamanho: 260, cartoes: true, derivacao: 208, zomx: {}, sel: {} },
+    // Zomm, as outras 39 (T-224, 18/12/2026). Passos de cada anúncio: f = formato, b = borda, c = canto, m = tampo menor e a cor dele; o 3º campo é o nome próprio do formato (Chalé e Paiol)
+    ...Object.fromEntries([
+      ['terreiro'], ['casarao', 'bc'], ['varal', 'c'], ['planalto', 'c'], ['taipa'], ['oval-garoa', 'b'], ['redonda-orvalho', 'b'], ['oval-lagoa', 'b'], ['redonda-poente', 'b'], ['redonda-gamela', 'b'],
+      ['redonda-riacho', 'b'], ['chapada', 'fc'], ['vargem', 'b'], ['sereno', 'b'], ['mirante', 'fbc'], ['caramanchao', 'fbc'], ['moenda'], ['cerrado', 'b'], ['cachoeira', 'b'], ['chacara'],
+      ['copa', 'b'], ['batente'], ['pilao'], ['rancho'], ['paiol', 'fb', ' Paiol'], ['redonda-pomar', 'b'], ['sobrado', 'bc'], ['porteira', 'b'], ['cancela'], ['jirau'],
+      ['redonda-cisterna', 'b'], ['redonda-ribeirao', 'b'], ['vereda', 'b'], ['coxilha'], ['chale', 'fb', ' Chalé'], ['tulha', 'm'], ['engenho', 'm'], ['redonda-acude'], ['assoalho', 'bc']
+    ].map(([n, passos = '', proprio = '']) => {
+      const tem = k => passos.includes(k), zomx = {};
+      if (tem('f')) zomx.formato = 'Escolha o formato do tampo' + proprio + ' (ZOM):';
+      if (tem('b')) zomx.borda = 'Escolha a borda do tampo (ZOM):';
+      if (tem('c')) zomx.canto = 'Escolha o canto do tampo (ZOM):';
+      if (tem('m')) zomx.menor = { p: 'Escolha o tampo menor (ZOM):', ts: ['TS', 'Escolha o tampo TS (ZOM):'], vidro: ['Vidro pintado', 'Escolha a cor do vidro (ZOM):'] };
+      return ['/mesa-de-jantar-' + n, { pagina: 'produto.html', params: 'p=zom-mesa-de-jantar-' + n, tamanho: 240, cartoes: true, derivacao: 208, zomx, sel: {} }];
+    })),
   };
   const cfg = PRODUTOS[location.pathname.replace(/\/+$/, '')];
   if (!cfg) return;
@@ -586,12 +600,15 @@
   // trama como linha (Solenne: corda ou fibra): cada linha tem a sua personalização de cor (cfg.tramas = { linha: chave em sel })
   const selTela = linha => (cfg.tramas && cfg.sel[cfg.tramas[linha]]) || cfg.sel.tela;
   // Zomm: estado do bloco de escolhas e os tamanhos à venda de cada item de preço (dos filhos do anúncio)
+  // medida completa do cartão de tamanho ("180x90"; redonda, "140x140"): há mesas com o mesmo comprimento em duas medidas
+  const zomxMed = s => { const n = String(s || '').match(/\d+(?:[.,]\d+)?/g) || []; return /di[âa]metro/i.test(s) ? n[0] + 'x' + n[0] : n.length > 2 ? n[0] + 'x' + n[2] : ''; };
   const zomxEstado = () => {
     try {
-      const S = window.sfcZomx.estado, f = {};
-      (dataProduct.produto.derivacoes_produto || []).forEach(p => { let it = '', z = 0; (p.derivacoes || []).forEach(d => { if (+d.deri_id === cfg.derivacao) it = String(d.derivacao).replace(/\s+/g, ' ').trim(); else if (/tamanho/i.test(String(d.deri_nome || ''))) z = parseInt(d.derivacao, 10); }); if (it && z) (f[it] = f[it] || []).push(z); });
+      const S = window.sfcZomx.estado, f = {}, fm = {}, M = cfg.zomx.menor;
+      (dataProduct.produto.derivacoes_produto || []).forEach(p => { let it = '', z = 0, md = ''; (p.derivacoes || []).forEach(d => { if (+d.deri_id === cfg.derivacao) it = String(d.derivacao).replace(/\s+/g, ' ').trim(); else if (/tamanho/i.test(String(d.deri_nome || ''))) { z = parseInt(d.derivacao, 10); md = zomxMed(d.derivacao); } }); if (it && z) { (f[it] = f[it] || []).push(z); (fm[it] = fm[it] || []).push(md); } });
       const X = p => (p && S.x[p]) || '';
-      return { t: S.t, c: S.c, m: S.m, z: parseInt(S.z, 10) || '', canto: X(cfg.zomx.canto), formato: X(cfg.zomx.formato), borda: X(cfg.zomx.borda), filhos: f };
+      const mk = M ? ['ts', 'vidro'].find(k => X(M.p) === M[k][0]) || '' : '';
+      return { t: S.t, c: S.c, m: S.m, z: parseInt(S.z, 10) || '', med: zomxMed(S.z), filhosMed: fm, menor: M ? { k: mk, c: mk ? X(M[mk][1]) : '' } : undefined, canto: X(cfg.zomx.canto), formato: X(cfg.zomx.formato), borda: X(cfg.zomx.borda), filhos: f };
     } catch (e) { return null; }
   };
   const estadoBase = precos => ({
@@ -713,20 +730,24 @@
   // Zomm: marca a escolha do 3D tocando nos botões do próprio bloco do anúncio (ele vincula a derivação e grava as personalizações)
   async function aplicaZomx(z) {
     const Z = window.sfcZomx, S = () => Z.estado, por = (raiz, k) => [...document.querySelectorAll(raiz + ' [data-k]')].find(b => b.dataset.k === k);
+    const mesmo = t => z.med ? zomxMed(t) === z.med : parseInt(t, 10) === +z.z;   // tamanho pela medida completa
     const toca = async (el, ok) => { if (ok()) return true; if (!el) return false; el.click(); for (let i = 0; i < 20 && !ok(); i++) await zz(150); return ok(); };
     let ok = !!(Z && Z.estado && Z.ativo && Z.ativo());
     if (ok) {
       ok = await toca(por('.sfc-zomx [data-et="t"] > .sfc-tam-grid', z.t), () => S().t === z.t); await zz(400);
       if (z.c) ok = (await toca(por('.sfc-zomx .sfc-zomx-cor .sfc-zomx-sws', z.c), () => S().c === z.c)) && ok;
       ok = (await toca(por('.sfc-zomx [data-et="m"] .sfc-zomx-sws', z.m), () => S().m === z.m)) && ok; await zz(300);
-      ok = (await toca([...document.querySelectorAll('.sfc-zomx-tam .sfc-tamc')].find(b => parseInt(b.dataset.tam, 10) === +z.z), () => parseInt(S().z, 10) === +z.z)) && ok;
+      ok = (await toca([...document.querySelectorAll('.sfc-zomx-tam .sfc-tamc')].find(b => mesmo(b.dataset.tam)), () => mesmo(S().z))) && ok;
       // passos depois do tamanho, na ordem da página: formato (sempre um marcado), borda e canto (tocar no marcado desmarca; fora do retangular a página esconde e limpa o canto)
       for (const k of ['formato', 'borda', 'canto']) {
         const p = cfg.zomx[k]; if (!p) continue; const tem = () => S().x[p] || '', quer = z[k] || ''; await zz(250);
         if (tem() !== quer) ok = (await toca(por('.sfc-zomx-ex [data-ex="' + p + '"]', quer || tem()), () => tem() === quer)) && ok;
       }
+      // tampo menor (Tulha, Engenho): o material e, depois, a cor dele
+      const M = cfg.zomx.menor, mn = z.menor && M && M[z.menor.k];
+      if (mn) for (const [p, v] of [[M.p, mn[0]], [mn[1], z.menor.c]]) { await zz(250); ok = (await toca(por('.sfc-zomx-ex [data-ex="' + p + '"]', v), () => S().x[p] === v)) && ok; }
       for (let i = 0; i < 40 && !(Z.igual && Z.igual()); i++) await zz(250);   // o bloco leva a página até a derivação da escolha
-      ok = ok && !!(Z.igual && Z.igual()) && S().t === z.t && S().c === (z.c || '') && S().m === z.m && parseInt(S().z, 10) === +z.z;
+      ok = ok && !!(Z.igual && Z.igual()) && S().t === z.t && S().c === (z.c || '') && S().m === z.m && mesmo(S().z) && !(Z.falta && Z.falta());
     }
     avisa(ok ? 'Configuração aplicada: ' + (z.resumo || '') : 'Não consegui marcar todas as opções. Confira a seleção abaixo.');
     const alvo = document.querySelector('.sfc-zomx'); if (alvo && alvo.scrollIntoView) alvo.scrollIntoView({ behavior: 'smooth', block: 'center' });
