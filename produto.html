@@ -938,22 +938,25 @@ if (ZX) { estado.tp = num('tp', ZT.length - 1, Math.max(0, ZT.findIndex(t => t.k
   if (ZO.cor && !par.get('tp')) { const i = ZT.findIndex(t => t.k === (ZO.abre || ZX.abre) && t.nome === ZO.cor); if (i >= 0) estado.tp = i; }   // abre no acabamento da foto do anúncio
   if (ZO.mad && !par.get('m')) { const i = MADS.findIndex(m => m[0] === ZO.mad); if (i >= 0) estado.m = i; } }
 const ZMN = ZX && ZO.menor ? ZT.map((t, i) => i).filter(i => ZO.menor.includes(ZT[i].k)) : []; if (ZMN.length) estado.mn = num('mn', ZMN.length - 1, Math.max(0, ZMN.findIndex(i => ZT[i].nome === ZO.corMenor)));   // tampo menor (Tulha, Engenho): TS ou vidro pintado por cima do disco
-const zFormato = () => ZFM.length ? ZFM[estado.fm][0] : (ZO.formato || 'Retangular'), zForma = () => { if (ZO.forma) return ZO.forma; if (ZO.formas && ZO.formas[zFormato()]) return ZO.formas[zFormato()]; const f = ZX && (ZX.formatos || []).find(x => x[0] === zFormato()); return (f && f[1]) || null; };
+// medida completa de cada tamanho ("180x90"): há mesas com o mesmo comprimento em duas medidas (Sobrado 180 x 90 e 180 x 180, Pilão 120 x 120, 140 e 160), por isso a troca com a página casa por ela, não só pelo comprimento
+const zMed = i => { const n = String((TAM_ROT && TAM_ROT[i]) || TAMANHOS[i]).match(/\d+/g) || []; return n[0] + 'x' + (n[1] || n[0]); };
+const zQuad = () => { const m = zMed(estado.z).split('x'); return !!ZFM.length && m[0] === m[1]; };   // medida quadrada não tem formato de tampo, como no anúncio (Paiol)
+const zFormato = () => ZFM.length ? (zQuad() ? '' : ZFM[estado.fm][0]) : (ZO.formato || 'Retangular'), zForma = () => { if (ZO.forma) return ZO.forma; if (ZO.formas && ZO.formas[zFormato()]) return ZO.formas[zFormato()]; const f = ZX && (ZX.formatos || []).find(x => x[0] === zFormato()); return (f && f[1]) || null; };
 const zTemCanto = () => !!ZO.canto && zFormato() === 'Retangular', zGrossa = () => ZX && estado.bd && ZBD[estado.bd - 1][2] ? ZBD[estado.bd - 1][2].chanfro : 0;
-let zFilhos = null;   // dentro da loja: item de preço -> tamanhos à venda, lido da página
+let zFilhos = null, zPorMed = false;   // dentro da loja: item de preço -> tamanhos à venda, lido da página (zPorMed: pela medida completa; senão, pelo comprimento)
 const zTampo = () => ZT[estado.tp], zGrupo = () => MADS[estado.m][3].esp;
 // A luz do estúdio chega fraca e fria na face de cima: sem ganho, o tampo sai escuro e cinza e foge da amostra. ZX.ganhoTopo = [r, g, b] que multiplica a cor da face de cima (o.ganho troca o valor num material)
 const zGanho = (cor, o) => { const k = (o && o.ganho) || (ZX && ZX.ganhoTopo) || [1, 1, 1], lin = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }, c = cor ? [1, 3, 5].map(i => lin(parseInt(cor.slice(i, i + 2), 16))) : [1, 1, 1]; return [c[0] * k[0], c[1] * k[1], c[2] * k[2], 1]; };
 const zBase = o => [...((o && o.base) || [1, 1, 1]), 1];   // base e lateral do tampo: a luz chega forte e quente; o.base = [r, g, b] por tom traz a cor para a da foto do anúncio
-const zExiste = (k, g, cm) => { const it = (ZX.itens[k] || {})[g]; if (!it || (k === 'marc' && !ZO.marc) || (ZO.sem || []).some(s => s === k || s === k + '|' + g)) return false; if (zFilhos) return !!zFilhos[it] && (cm == null || zFilhos[it].includes(cm)); return cm == null || !((ZO.semTamanho || ZX.semTamanho || {})[k] || []).includes(cm); };
+const zExiste = (k, g, i) => { const cm = i == null ? null : TAMANHOS[i]; const it = (ZX.itens[k] || {})[g]; if (!it || (k === 'marc' && !ZO.marc) || (ZO.sem || []).some(s => s === k || s === k + '|' + g)) return false; if (zFilhos) return !!zFilhos[it] && (cm == null || zFilhos[it].includes(zPorMed ? zMed(i) : cm)); return cm == null || !((ZO.semTamanho || ZX.semTamanho || {})[k] || []).includes(cm); };
 const zPlaca = () => !!ZX && zTampo().k !== 'madeira' && zTampo().k !== 'marc', zRaio = () => ZX && estado.ct && zTemCanto() ? ZX.cantos[estado.ct - 1][1] : 0;
 const chaveModelo = () => String(larguraAtual()) + (ZX ? '|' + estado.z + '|' + zRaio() + '|' + zPlaca() + '|' + zFormato() + '|' + (estado.bd || 0) + (zTampo().k === 'marc' ? '|m' : '') : '');
 // combinação que o anúncio não vende (ex.: marmorizado com base ebanizada, TS em 320): troca a madeira ou o tamanho pelo mais próximo e avisa
 function zAcerta() {
   const T = zTampo(), k = T.k; let av = '';
   if (!zExiste(k, zGrupo())) { const era = MADS[estado.m][0], i = MADS.findIndex(m => zExiste(k, m[3].esp)); if (i >= 0) { estado.m = i; av = era + ' não é feito ' + T.t.em + '. Mostrando ' + MADS[i][0] + '.'; } }
-  if (!zExiste(k, zGrupo(), TAMANHOS[estado.z])) {
-    const era = TAM_ROT[estado.z], ok = TAMANHOS.map((cm, i) => i).filter(i => zExiste(k, zGrupo(), TAMANHOS[i])).sort((a, b) => Math.abs(TAMANHOS[a] - TAMANHOS[estado.z]) - Math.abs(TAMANHOS[b] - TAMANHOS[estado.z]));
+  if (!zExiste(k, zGrupo(), estado.z)) {
+    const era = TAM_ROT[estado.z], longe = i => { const a = zMed(i).split('x'), b = zMed(estado.z).split('x'); return Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) / 100; }, ok = TAMANHOS.map((cm, i) => i).filter(i => zExiste(k, zGrupo(), i)).sort((a, b) => longe(a) - longe(b));
     if (ok.length) { estado.z = ok[0]; av = era + ' não é feito ' + T.t.em + '. Mostrando ' + TAM_ROT[ok[0]] + '.'; }
   }
   if (av) { $('z-aviso').textContent = av; clearTimeout(zAcerta.t); zAcerta.t = setTimeout(() => $('z-aviso').textContent = '', 7000); }
@@ -1081,16 +1084,17 @@ function zPinta() {
   if (zCoresDe !== T.k) { zCoresDe = T.k; cores.innerHTML = ''; ZT.forEach((x, i) => { if (x.k === T.k && x.nome) pilula(cores, x.nome, x.cor, false, () => { estado.tp = i; aplica(); }, i, amo(x.k + '|' + x.nome)); }); $('z-rot').textContent = T.t.rot || ''; $('z-rot').hidden = cores.hidden = !T.t.cores; }
   if (ZMN.length) { aperta($('z-menores'), estado.mn); $('nm-menor').textContent = (ZT[ZMN[estado.mn]].k === 'ts' ? 'TS ' : 'Vidro ') + ZT[ZMN[estado.mn]].nome.toLowerCase(); }
   if (!zTemCanto()) estado.ct = 0;   // canto só existe no tampo retangular, como no anúncio
-  $('g-canto').hidden = !zTemCanto();
+  $('g-canto').hidden = !zTemCanto(); $('g-formato').hidden = !ZFM.length || zQuad();
   aperta($('z-tipos'), T.k); aperta(cores, estado.tp); aperta($('z-cantos'), estado.ct); aperta($('z-formatos'), estado.fm); aperta($('z-bordas'), estado.bd); aperta(boxM, estado.m); aperta(boxZ, estado.z);
   $('nm-tampo').textContent = T.t.nome + (T.nome ? ' · ' + T.nome : ''); $('nm-canto').textContent = estado.ct ? ZX.cantos[estado.ct - 1][2] : 'opcional';
   $('nm-formato').textContent = ZFM.length ? zFormato() : ''; $('nm-borda').textContent = estado.bd ? ZBD[estado.bd - 1][1] : 'opcional';
   boxM.closest('.grupo').querySelector('h2').firstChild.textContent = T.k === 'madeira' || T.k === 'marc' ? 'Madeira do tampo e da base ' : P.laminas.includes('la') ? 'Madeira ou laca da base ' : 'Madeira da base ';
   boxM.querySelectorAll('[data-k]').forEach(b => b.disabled = !zExiste(T.k, MADS[+b.dataset.k][3].esp));
-  boxZ.querySelectorAll('[data-k]').forEach(b => { const ok = zExiste(T.k, zGrupo(), TAMANHOS[+b.dataset.k]); b.disabled = !ok; b.title = ok ? '' : 'Não disponível ' + T.t.em; });
+  boxZ.querySelectorAll('[data-k]').forEach(b => { const ok = zExiste(T.k, zGrupo(), +b.dataset.k); b.disabled = !ok; b.title = ok ? '' : 'Não disponível ' + T.t.em; });
 }
-const zUsar = () => { const T = zTampo(), e = MADS[estado.m][3]; return { sfc3d: 'usar', zomx: { t: T.k, c: T.nome, m: e.esp + '|' + e.valor, z: TAMANHOS[estado.z], canto: estado.ct ? ZX.cantos[estado.ct - 1][0] : '', formato: ZFM.length ? zFormato() : '', borda: estado.bd ? ZBD[estado.bd - 1][0] : '',
-  resumo: [T.t.nome + (T.nome ? ' ' + T.nome : ''), (T.k === 'madeira' ? '' : 'base ') + MADS[estado.m][0], TAM_ROT[estado.z], ZMN.length ? 'tampo menor em ' + (ZT[ZMN[estado.mn]].k === 'ts' ? 'TS ' : 'vidro ') + ZT[ZMN[estado.mn]].nome.toLowerCase() : '', ZFM.length ? 'tampo ' + zFormato().toLowerCase() : '', estado.bd ? ZBD[estado.bd - 1][0].toLowerCase() : '', estado.ct ? ZX.cantos[estado.ct - 1][0].toLowerCase() : ''].filter(Boolean).join(', ') } }; };
+// o cartão de marchetaria se chama marq no anúncio e marc aqui; menor = tampo menor (Tulha, Engenho)
+const zUsar = () => { const T = zTampo(), e = MADS[estado.m][3], MN = ZMN.length ? ZT[ZMN[estado.mn]] : null; return { sfc3d: 'usar', zomx: { t: T.k === 'marc' ? 'marq' : T.k, c: T.nome, m: e.esp + '|' + e.valor, z: TAMANHOS[estado.z], med: zMed(estado.z), menor: MN ? { k: MN.k, c: MN.nome } : null, canto: estado.ct ? ZX.cantos[estado.ct - 1][0] : '', formato: ZFM.length ? zFormato() : '', borda: estado.bd ? ZBD[estado.bd - 1][0] : '',
+  resumo: [T.t.nome + (T.nome ? ' ' + T.nome : ''), (T.k === 'madeira' ? '' : 'base ') + MADS[estado.m][0], TAM_ROT[estado.z], ZMN.length ? 'tampo menor em ' + (ZT[ZMN[estado.mn]].k === 'ts' ? 'TS ' : 'vidro ') + ZT[ZMN[estado.mn]].nome.toLowerCase() : '', ZFM.length && zFormato() ? 'tampo ' + zFormato().toLowerCase() : '', estado.bd ? ZBD[estado.bd - 1][0].toLowerCase() : '', estado.ct ? ZX.cantos[estado.ct - 1][0].toLowerCase() : ''].filter(Boolean).join(', ') } }; };
 function montaInterface() {
   if (ZX) zMonta();
   if (EH_KF) MADS.forEach(([nome, cor], i) => pilula(boxM, nome, cor, i === estado.m, () => { estado.m = i; aplica(); }, i, amo(nome)));
@@ -1139,10 +1143,11 @@ if (EMBED) {
     const d = ev.data;
     if (d.precos && typeof d.precos === 'object') precos = d.precos;
     if (ZX) {   // Zomm: o estado vem do bloco de escolhas do anúncio (tampo, cor, madeira, tamanho, canto) e os tamanhos à venda de cada combinação
-      const s = d.zomx || {}; if (s.filhos && Object.keys(s.filhos).length) zFilhos = s.filhos;
-      const tp = ZT.findIndex(t => t.k === s.t && t.nome === (s.c || '')), tp2 = tp >= 0 ? tp : ZT.findIndex(t => t.k === s.t); if (tp2 >= 0) estado.tp = tp2;
+      const s = d.zomx || {}; if (s.filhosMed && Object.keys(s.filhosMed).length) { zFilhos = s.filhosMed; zPorMed = true; } else if (s.filhos && Object.keys(s.filhos).length) { zFilhos = s.filhos; zPorMed = false; }
+      const st = s.t === 'marq' ? 'marc' : s.t, tp = ZT.findIndex(t => t.k === st && t.nome === (s.c || '')), tp2 = tp >= 0 ? tp : zTampo().k === st ? estado.tp : ZT.findIndex(t => t.k === st); if (tp2 >= 0) estado.tp = tp2;   // cor ainda não escolhida na página: fica a que já está no 3D
+      if (ZMN.length && s.menor && s.menor.k) { let j = ZMN.findIndex(i => ZT[i].k === s.menor.k && ZT[i].nome === s.menor.c); if (j < 0 && ZT[ZMN[estado.mn]].k !== s.menor.k) j = ZMN.findIndex(i => ZT[i].k === s.menor.k); if (j >= 0) estado.mn = j; }
       const mm = MADS.findIndex(x => x[3].esp + '|' + x[3].valor === s.m); if (mm >= 0) estado.m = mm;
-      const zz = TAMANHOS.indexOf(parseInt(s.z, 10)); if (zz >= 0) estado.z = zz;
+      const zz = s.med ? TAMANHOS.findIndex((cm, i) => zMed(i) === s.med) : TAMANHOS.indexOf(parseInt(s.z, 10)); if (zz >= 0) estado.z = zz;
       estado.ct = ZX.cantos.findIndex(c => c[0] === s.canto) + 1;
       const ff = ZFM.findIndex(f => f[0] === s.formato); if (ff >= 0) estado.fm = ff; estado.bd = ZBD.findIndex(b => b[0] === s.borda) + 1;
       aplica(); return;
