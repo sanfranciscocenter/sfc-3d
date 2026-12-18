@@ -1,4 +1,4 @@
-# Atualiza couro-precos.json (preco em couro dos cartoes de /sofas-em-couro) lendo o feed publico de produtos.
+# Atualiza couro-precos.json (cartoes de /sofas-em-couro) e sofas-larguras.json (filtro de largura) com o feed publico de produtos.
 name: Preco em couro
 on:
   schedule:
@@ -12,10 +12,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - shell: pwsh
-        run: ./ferramentas/gerar-tabela-feed.ps1 -Saida couro-precos.json
-      - run: |
+      - name: Baixar feed
+        run: curl -fsS --retry 3 --retry-delay 20 --max-time 300 -o "$RUNNER_TEMP/feed.xml" "https://sanfranciscocenter.painel.magazord.com.br/feed/?operation=facebookdpa"
+      - name: Preco em couro
+        id: couro
+        shell: pwsh
+        run: ./ferramentas/gerar-tabela-feed.ps1 -Saida couro-precos.json -Feed "$env:RUNNER_TEMP/feed.xml"
+      - name: Larguras dos sofas
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        run: ./ferramentas/gerar-larguras-feed.ps1 -Mapa ferramentas/sofas-mapa.json -Saida sofas-larguras.json -Feed "$env:RUNNER_TEMP/feed.xml"
+      - name: Gravar
+        if: ${{ !cancelled() }}
+        run: |
           git config user.name "tabela-couro"
           git config user.email "actions@users.noreply.github.com"
-          git add couro-precos.json
-          git commit -m "Preco em couro" && git pull --rebase && git push
+          git add -A couro-precos.json sofas-larguras.json
+          git diff --cached --quiet || (git commit -m "Precos e larguras dos sofas" && git pull --rebase && git push)
