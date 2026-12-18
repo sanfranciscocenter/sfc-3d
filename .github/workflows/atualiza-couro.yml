@@ -1,0 +1,21 @@
+# Atualiza couro-precos.json (preco em couro dos cartoes de /sofas-em-couro) lendo as paginas publicas da loja.
+name: Preco em couro
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: preco-couro
+jobs:
+  tabela:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        run: ./ferramentas/gerar-tabela.ps1 -Saida couro-precos.json
+      - run: |
+          git config user.name "tabela-couro"
+          git config user.email "actions@users.noreply.github.com"
+          git add couro-precos.json
+          git commit -m "Preco em couro" && git pull --rebase && git push
