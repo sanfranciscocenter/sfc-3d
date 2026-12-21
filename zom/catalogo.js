@@ -23,11 +23,12 @@ export const ZOM = {
     ['Laca off-white', '#F4F4F3', 'laca-off-white.jpg', { esp: 'la', valor: '', eu: 1, ev: 1, relevo: 0, lisa: true, ganho: [1.5, 1.5, 1.5] }]   // base em laca: cor única do anúncio, só com vidro ou TS
   ],
   especies: { cj: { linha: '', sel: 'Escolha o tom da madeira (ZOM):' }, nc: { linha: '', sel: 'Escolha nogueira ou carvalho (ZOM):' }, eb: { linha: '', sel: '' }, la: { linha: '', sel: '' } },
+  // reflexo (só no vidro Preto) = parte do estúdio claro que a placa espelha, de 0 a 1 (sem ele, 1). Com o reflexo cheio o preto saía cinza-azulado (#7a7b83, amostra #242424). Medido em 21/12/2026.
   // tampo: k = cartão do anúncio; cores = [opção do site, cor média, textura ou null (cor lisa), { rug, lado em metros }]. A amostra cobre 1,20 m (a largura do tampo) e repete espelhada ao longo do comprimento
   abre: 'vidro',
   tampos: [
     { k: 'madeira', nome: 'Madeira', em: 'com tampo de madeira' },
-    { k: 'vidro', nome: 'Vidro pintado', em: 'com vidro pintado', rot: 'Cor do vidro', cores: [['Preto', '#242424', null, { rug: 0.06, ganho: [4.8, 4.8, 4.6] }], ['Off-white', '#E4E0D7', null, VIDRO], ['Fendi', '#C6BDB6', null, VIDRO], ['Branco', '#F1F1F1', null, VIDRO]] },
+    { k: 'vidro', nome: 'Vidro pintado', em: 'com vidro pintado', rot: 'Cor do vidro', cores: [['Preto', '#242424', null, { rug: 0.06, ganho: [2.1, 2.0, 1.65], reflexo: 0.2 }], ['Off-white', '#E4E0D7', null, VIDRO], ['Fendi', '#C6BDB6', null, VIDRO], ['Branco', '#F1F1F1', null, VIDRO]] },
     { k: 'marm', nome: 'Marmorizado', em: 'com vidro marmorizado', rot: 'Desenho do vidro', cores: [['Ágata', '#F3F1EE', 'marmorizado-agata.jpg', PEDRA], ['Carrara Gold', '#FDFCFA', 'marmorizado-carrara-gold.jpg', PEDRA], ['Donatello', '#A0A0A0', 'marmorizado-donatello.jpg', PEDRA], ['Travertino', '#B0BABC', 'marmorizado-travertino.jpg', PEDRA], ['Extraclaro branco', '#F6F9FE', null, { rug: 0.08 }]] },
     { k: 'ts', nome: 'TS', em: 'em TS', rot: 'Padrão do TS', cores: [['Concreto', '#C7C2BC', 'ts-concreto.jpg', TS], ['Carrara', '#E8E8E4', 'ts-carrara.jpg', TS], ['Nero', '#2C2C28', 'ts-nero.jpg', { rug: 0.6, lado: 1.2, ganho: [3.2, 3.2, 3.0] }], ['Millenia', '#C4BAAD', 'ts-millenia.jpg', TS]] },
     { k: 'marc', nome: 'Madeira com marchetaria', em: 'com tampo de marchetaria' }   // só na mesa que oferece (zx.marc)
