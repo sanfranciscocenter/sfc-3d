@@ -781,7 +781,7 @@ async function prepararModelo(largura) {
       // camas: colchão e roupa de cama do bloco, em tons neutros (não mudam com as escolhas)
       couro: new THREE.MeshStandardMaterial({ name: 'couro', color: 0x7A4A2E, roughness: 0.6, metalness: 0, side: THREE.DoubleSide }),   // detalhe em couro, fixo
       vidro: new THREE.MeshPhysicalMaterial({ name: 'vidro', color: 0xDDE8E6, roughness: 0.05, metalness: 0, transparent: true, opacity: 0.28, side: THREE.DoubleSide }),
-      tampo: new THREE.MeshStandardMaterial({ name: 'tampo', color: 0xE4E0D7, roughness: 0.1, metalness: 0 }),   // placa de vidro ou pedra do tampo gerado (Zomm); cor e textura vêm da escolha
+      tampo: new THREE.MeshPhysicalMaterial({ name: 'tampo', color: 0xE4E0D7, roughness: 0.1, metalness: 0, specularIntensity: 0.99 }),   // placa de vidro ou pedra do tampo gerado (Zomm); cor, textura e reflexo vêm da escolha (0.99 só para o reflexo ir no arquivo e poder ser trocado)
       laca: new THREE.MeshStandardMaterial({ name: 'laca', color: 0xDAD9D5, roughness: 0.45, metalness: 0, side: THREE.DoubleSide }),   // laca fixa (corpo ou prateleira que o anúncio não deixa escolher)
       aco: new THREE.MeshStandardMaterial({ name: 'aco', color: 0x8B8D90, roughness: 0.4, metalness: 0.8, side: THREE.DoubleSide }),   // metal fixo (anúncio sem escolha de metal)
       cupula: new THREE.MeshStandardMaterial({ name: 'cupula', color: new THREE.Color(P.corCupula || '#EFE6D6'), roughness: 0.95, metalness: 0, side: THREE.DoubleSide }),   // cúpula de luminária, cor fixa
@@ -1018,7 +1018,7 @@ async function aplica() {
   if (tm) {   // placa do tampo: cor lisa (vidro pintado) ou textura em metros (marmorizado, TS)
     const T = ZMN.length ? ZT[ZMN[estado.mn]] : zTampo(), pb = tm.pbrMetallicRoughness, u = T.arq && PASTA + '/madeiras/' + T.arq, tx = u ? await textura('zt:' + u, u, 'image/jpeg') : null;
     if (minha !== vez) return;
-    pb.baseColorTexture.setTexture(tx); pb.setBaseColorFactor(zGanho(tx ? null : T.cor, T.o)); pb.setRoughnessFactor(T.o.rug != null ? T.o.rug : 0.1); pb.setMetallicFactor(0);
+    pb.baseColorTexture.setTexture(tx); pb.setBaseColorFactor(zGanho(tx ? null : T.cor, T.o)); pb.setRoughnessFactor(T.o.rug != null ? T.o.rug : 0.1); pb.setMetallicFactor(0); tm.setSpecularFactor(T.o.reflexo != null ? T.o.reflexo : 1);   // o.reflexo = quanto do estúdio claro a placa espelha: no vidro preto o reflexo cheio cobre a cor e o tampo sai cinza
     const s = tx && pb.baseColorTexture.texture && pb.baseColorTexture.texture.sampler; if (s && s.setScale) { s.setScale({ u: 1 / (T.o.lado || 1.2), v: 1 / (T.o.lado || 1.2) }); if (s.setOffset) s.setOffset({ u: 0.5, v: 0.5 }); s.setWrapS(33648); s.setWrapT(33648); }   // uma amostra inteira no meio do tampo; nas emendas ela repete espelhada
   }
   const mp = KF.madPainel && mat('madeiraPainel');
