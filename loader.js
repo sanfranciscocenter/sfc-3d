@@ -494,8 +494,10 @@
         ['poltrona-beatriz', { acabamento: T, metal: X }], ['puff-beatriz', { acabamento: T, metal: X }], ['kit-poltrona-e-puff-beatriz', { acabamento: T, metal: X }],
         ['poltrona-brioche', { acabamento: T }, { semPreco: true }], ['puff-brioche', { acabamento: T }], ['poltrona-tonia', { acabamento: T }, { semPreco: true }],
         ['banco-belmonte', { acabamento: T }, { tamanho: 199 }],
-        // lote 3 (sem linha de preço: o formato do tampo fica na página)
-        ['mesa-avela', { madeira: M }, { derivacao: undefined }],
+        // lote 3 + ajustes de 22/12 (sem linha de preço): o tampo (derivação 196, cartões com nome) acompanha o 3D e é gravado na página
+        ['mesa-avela', { madeira: M }, { derivacao: undefined, cartoes: true }],
+        // ajustes de 22/12: cama com tamanho em cartões com nome (derivação 196); a linha de preço segue na 208
+        ['cama-serafim', { acabamento: T, metal: X }, { cartoes: true }],
       ].map(([url, sel, c]) => ['/' + url, { pagina: 'produto.html', params: 'p=aj-' + url, derivacao: 208, sel, ...c }]);
     })()),
     // AJ-FIM
