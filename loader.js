@@ -460,7 +460,25 @@
         ['sofa-modular-sem-braco-tab-unico', 'sofa-modular-sem-braco-tab', { acabamento: T, metal: A }], ['mesa-de-centro-soho', 'mesa-de-centro-soho', { metal: A }],
         ['modulo-pufe-soho-unico', 'modulo-puff-soho', { acabamento: T, metal: A }], ['modulo-puff-soho-com-madeira-mestre-artesao', 'modulo-puff-soho-com-madeira', { acabamento: T, metal: A }],
         ['poltrona-modular-soho-unico', 'poltrona-modular-soho', { acabamento: T, metal: A }], ['sofa-modular-2-lugares-soho-unico', 'sofa-modular-2-lugares-soho', { acabamento: T, metal: A }],
-        ['sofa-soho-2-lugares-unico', 'sofa-soho-2-lugares', { acabamento: T, metal: A }], ['espreguicadeira-voga-mestre-artesao', 'espreguicadeira-voga', { acabamento: T, metal: A }]
+        ['sofa-soho-2-lugares-unico', 'sofa-soho-2-lugares', { acabamento: T, metal: A }], ['espreguicadeira-voga-mestre-artesao', 'espreguicadeira-voga', { acabamento: T, metal: A }],
+        // lote 13
+        ['poltrona-voga-mestre-artesao', 'poltrona-voga', { acabamento: T, metal: A }], ['sofa-voga-2-lugares-mestre-artesao', 'sofa-voga-2-lugares', { acabamento: T, metal: A }],
+        ['luminaria-solsticio-zen-140-mestre-artesao', 'luminaria-solsticio-zen-140', { tela: F }],
+        // lote 14
+        ['mesa-pipe-4-lugares-unico', 'mesa-pipe-4-lugares', { metal: A }], ['mesa-pipe-6-lugares-unico', 'mesa-pipe-6-lugares', { metal: A }], ['mesa-pipe-8-lugares-unico', 'mesa-pipe-8-lugares', { metal: A }],
+        ['mesa-aura-240-mestre-artesao', 'mesa-aura-240', { metal: A }], ['mesa-aura-280-mestre-artesao', 'mesa-aura-280', { metal: A }], ['mesa-aura-300-mestre-artesao', 'mesa-aura-300', { metal: A }],
+        ['mesa-sand-4-lugares-mestre-artesao', 'mesa-sand-4-lugares', { metal: A }], ['mesa-sand-6-lugares-mestre-artesao', 'mesa-sand-6-lugares', { metal: A }],
+        ['mesa-xaxado-6-lugares-mestre-artesao', 'mesa-xaxado-6-lugares', { metal: A }], ['mesa-xaxado-8-lugares-mestre-artesao', 'mesa-xaxado-8-lugares', { metal: A }], ['mesa-xaxado-10-lugares-mestre-artesao', 'mesa-xaxado-10-lugares', { metal: A }],
+        ['carrinho-bar-pino-unico', 'carrinho-bar-pino', { metal: A }], ['mesa-de-centro-pino-mestre-artesao', 'mesa-de-centro-pino', { metal: A }],
+        ['cadeira-sunna-com-braco-mestre-artesao', 'cadeira-sunna-com-braco', { metal: A }],
+        ['espreguicadeira-sunna-com-madeira-mestre-artesao', 'espreguicadeira-sunna-com-madeira', { metal: A }], ['espreguicadeira-sunna-sem-madeira-mestre-artesao', 'espreguicadeira-sunna-sem-madeira', { metal: A }],
+        ['cadeira-sand-mestre-artesao', 'cadeira-sand', { metal: A }], ['espreguicadeira-sand-mestre-artesao', 'espreguicadeira-sand', { metal: A }],
+        ['cadeira-flecheira-unico', 'cadeira-flecheiras-com-futon', { acabamento: T, tela: F, metal: A }], ['banqueta-flecheiras-com-futon-mestre-artesao', 'banqueta-flecheiras-com-futon', { acabamento: T, tela: F, metal: A }],
+        ['banqueta-flecheira-unico', 'banqueta-flecheira', { tela: F, metal: A }], ['modulo-puff-2l-amara', 'modulo-puff-2l-amara', { acabamento: T }],
+        ['poltrona-salsa-unico', 'poltrona-salsa', { acabamento: T, tela: C, metal: A }], ['sofa-salsa-2-lugares-unico', 'sofa-salsa-2-lugares', { acabamento: T, tela: C, metal: A }], ['chaise-salsa-unico', 'chaise-salsa', { acabamento: T, tela: C, metal: A }],
+        ['modulo-puff-amara', 'modulo-puff-amara', { acabamento: T }], ['modulo-puff-curvo-amara', 'modulo-puff-curvo-amara', { acabamento: T }], ['modulo-encosto-amara-l', 'modulo-encosto-amara-l', { acabamento: T }], ['modulo-encosto-amara-reto', 'modulo-encosto-amara-reto', { acabamento: T }],
+        ['cadeira-pipe-unico', 'cadeira-pipe', { tela: C, metal: A }], ['cadeira-aura-mestre-artesao', 'cadeira-aura', { acabamento: T, metal: A }], ['poltrona-flecheira-unico', 'poltrona-flecheira', { acabamento: T, tela: F, metal: A }],
+        ['poltrona-nexo-mestre-artesao', 'poltrona-nexo', { acabamento: T, metal: A }], ['sofa-nexo-2-lugares-mestre-artesao', 'sofa-nexo-2-lugares', { acabamento: T, metal: A }], ['sofa-nexo-3-lugares-mestre-artesao', 'sofa-nexo-3-lugares', { acabamento: T, metal: A }]
       ].map(([url, u, sel]) => ['/' + url, { pagina: 'produto.html', params: 'p=mts-' + u, sel }]);
     })()),
     // MTS-FIM
