@@ -398,6 +398,8 @@ export const PRODUTOS = {
   'aj-puff-brioche': AJ_P('Puff Brioche', 'puff-brioche'),
   'aj-poltrona-tonia': AJ_P('Poltrona Tônia', 'poltrona-tonia'),
   'aj-banco-belmonte': { ...AJ_P('Banco Belmonte', 'banco-belmonte-160'), tamanhos: [140, 160, 180], tamanhoBloco: 160, glbTam: [140, 160, 180].map(w => 'aj/modelos/banco-belmonte-' + w + '.glb') },
+  // lote 3: o 3D mostra o tampo orgânico (o da foto); o formato continua sendo escolhido na página
+  'aj-mesa-avela': AJ_P('Mesa Avelã Orgânica', 'mesa-avela', { veioEmPe: true }),
   // AJ-FIM
   // KF Mobiliário (T-118): catálogo próprio em kf/catalogo.js. Piloto: Sofá Portos.
   // O bloco "KF - Sofá Alva" da Warehouse NÃO é o do anúncio (Matheus, 12/11/2026) — não usar.
