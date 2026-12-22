@@ -338,6 +338,9 @@
     // lote 9 (22/12/2026): sofás e sofás-cama com mapa de bloco conferido pela foto
     ...Object.fromEntries([['sofa-veneto', 'veneto-sofa'], ['sofa-visconde', 'visconde-sofa'], ['sofa-cama-anfitriao', 'anfitriao-sofa-cama'], ['sofa-cama-pousada', 'pousada-sofa-cama']].map(([u, p]) => ['/' + u, { pagina: 'produto.html', params: 'p=vel-' + p, derivacao: 208, tamanho: 2, sel: { acabamento: 'Escolha o tecido (VEL):' } }])),
     ...Object.fromEntries([['sofa-plato', 'plato-sofa'], ['sofa-plato-duplo', 'plato-duplo-sofa'], ['sofa-cama-retilineo', 'retilineo-sofa-cama']].map(([u, p]) => ['/' + u, { pagina: 'produto.html', params: 'p=vel-' + p, derivacao: 208, sel: { acabamento: 'Escolha o tecido (VEL):' } }])),
+    // lote 10 (22/12/2026): retrátil, modular de módulos iguais e cadeiras
+    ...Object.fromEntries([['sofa-quartzo-retratil', 'quartzo-retratil-sofa'], ['sofa-galeria', 'galeria-sofa']].map(([u, p]) => ['/' + u, { pagina: 'produto.html', params: 'p=vel-' + p, derivacao: 208, tamanho: 2, sel: { acabamento: 'Escolha o tecido (VEL):' } }])),
+    ...Object.fromEntries([['cadeira-nacar', 'nacar-cadeira'], ['cadeira-facetta', 'facetta-cadeira'], ['cadeira-campanula', 'campanula-cadeira']].map(([u, p]) => ['/' + u, { pagina: 'produto.html', params: 'p=vel-' + p, derivacao: 208, sel: { acabamento: 'Escolha o tecido (VEL):' } }])),
     // Ateliê Ipê: tecido + cor da madeira, linhas de preço na derivação 208
     ...Object.fromEntries(['cadeira-calice', 'cadeira-folhagem', 'poltrona-bruma', 'poltrona-talhe',
       // demais anúncios reativados em 25/11/2026 (T-160); ficam SEM 3D, por decisão de Matheus (a fábrica não tem o bloco): banqueta-cipo-estofada, cadeira-crescente, cadeira-aragem
