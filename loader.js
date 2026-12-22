@@ -316,6 +316,10 @@
     ...Object.fromEntries(['novelo', 'nacar', 'argila', 'luar'].map(u => ['/poltrona-' + u, { pagina: 'produto.html', params: 'p=vel-' + u + '-poltrona', derivacao: 208, semPreco: true, sel: { acabamento: 'Escolha o tecido (VEL):' } }])),   // com Modelo na página
     '/poltrona-abside': { pagina: 'produto.html', params: 'p=vel-abside-poltrona', derivacao: 208, sel: { acabamento: 'Escolha o tecido (VEL):' } },   // lote 3 (22/12/2026)
     ...Object.fromEntries(['girassol', 'espiral', 'recanto'].map(u => ['/poltrona-' + u, { pagina: 'produto.html', params: 'p=vel-' + u + '-poltrona', derivacao: 208, semPreco: true, sel: { acabamento: 'Escolha o tecido (VEL):' } }])),   // lote 3, com Modelo na página
+    // lote 4 (22/12/2026): Recosto refeita pela foto; pufes. Girassol tem Modelo na página; Casulo, Meandro e Recanto têm tamanho em cartões
+    ...Object.fromEntries([['poltrona-recosto', 'vel-recosto-poltrona'], ['pufe-arena', 'vel-arena-pufe']].map(([u, p]) => ['/' + u, { pagina: 'produto.html', params: 'p=' + p, derivacao: 208, sel: { acabamento: 'Escolha o tecido (VEL):' } }])),
+    '/pufe-girassol': { pagina: 'produto.html', params: 'p=vel-girassol-pufe', derivacao: 208, semPreco: true, sel: { acabamento: 'Escolha o tecido (VEL):' } },
+    ...Object.fromEntries(['casulo', 'meandro', 'recanto'].map(u => ['/pufe-' + u, { pagina: 'produto.html', params: 'p=vel-' + u + '-pufe', derivacao: 208, tamanho: 2, sel: { acabamento: 'Escolha o tecido (VEL):' } }])),
     // Ateliê Ipê: tecido + cor da madeira, linhas de preço na derivação 208
     ...Object.fromEntries(['cadeira-calice', 'cadeira-folhagem', 'poltrona-bruma', 'poltrona-talhe',
       // demais anúncios reativados em 25/11/2026 (T-160); ficam SEM 3D, por decisão de Matheus (a fábrica não tem o bloco): banqueta-cipo-estofada, cadeira-crescente, cadeira-aragem
