@@ -560,7 +560,7 @@
       return [
         ...'poltrona-avana poltrona-bethara poltrona-cloara poltrona-flexara poltrona-florena poltrona-gavena poltrona-jasvara poltrona-kairona-com-mesa-lateral poltrona-lorana poltrona-lucara poltrona-maisara poltrona-manira poltrona-marvella poltrona-melora poltrona-oxfel poltrona-perlina poltrona-unora poltrona-windara pufe-florena pufe-parina pufe-belara poltrona-giuliara poltrona-senzia poltrona-drevia pufe-lunara pufe-serrana pufe-classena poltrona-embrace poltrona-serena poltrona-soul poltrona-soft poltrona-xilo poltrona-delicata poltrona-belinha poltrona-bela poltrona-luna poltrona-ivy poltrona-ceu poltrona-olivia cadeira-ava cadeira-jasmin namoradeira-jasmin'.split(' ').map(u => [u, { sel: base }]),
         ...'poltrona-galena poltrona-lizara poltrona-parina pufe-framera poltrona-frame'.split(' ').map(u => [u, { sel: { ...base, tela: R } }]),
-        ...'pufe-clubia-055cm pufe-hapera-048cm sofa-avana-reto-1-50-m sofa-mattea-reto-1-50-m sofa-mezzara-reto-1-50-m sofa-olvera-reto-1-50-m sofa-tamara-reto-1-50-m sofa-mondara-reto-1-50-m sofa-sharena-2-bracos-1-80-m sofa-belora-2-bracos-1-80-m'.split(' ').map(u => [u, { tamanho: 2, sel: base }])
+        ...'pufe-clubia-055cm pufe-hapera-048cm sofa-avana-reto-1-50-m sofa-mattea-reto-1-50-m sofa-mezzara-reto-1-50-m sofa-olvera-reto-1-50-m sofa-tamara-reto-1-50-m sofa-mondara-reto-1-50-m sofa-sharena-2-bracos-1-80-m sofa-belora-2-bracos-1-80-m sofa-confera-1-80-m'.split(' ').map(u => [u, { tamanho: 2, sel: base }])
       ].map(([u, c]) => ['/' + u + '-essencial', { pagina: 'produto.html', params: 'p=cmb-' + u, derivacao: 208, ...c }]);
     })()),
     // Buriti, Cama Belluno: tecido + tamanho em cartões com nome ("Para colchão de 138 cm"), derivação 186
