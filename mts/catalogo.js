@@ -1,0 +1,27 @@
+// Catálogo da marca Mestre Artesão (área externa) para o configurador — mesmo formato de sol/catalogo.js. T-265, 22/12/2026.
+// Os anúncios têm preço único (sem linha por tecido). Os nomes são o texto exato das opções de cada seletor do anúncio:
+// "Escolha o Tecido (MTS):" (TC 23-01…), "Escolha a Corda Náutica (MTS):" (FN…), "Escolha a Fibra Sintética (MTS):" (FB…),
+// "Escolha o Cordão Torcido (MTS):" (FB … Torcida) e "Escolha a cor do alumínio (MTS):" (AL…).
+// Tecido: textura feita da amostra do próprio anúncio. Fibra, corda e cordão: trama do repositório levada à cor média da amostra
+// (a amostra de corda é um rolo sobre fundo branco). Alumínio: cor média da esfera da amostra (brancos e bege clareados).
+const lista = (s) => s.split('|');
+export const MTS = {
+  pasta: 'mts', semLinha: true,
+  selTecido: 'Escolha o Tecido (MTS):',
+  cod: v => String(v || '').trim().toLowerCase().replace(/\s+/g, '-'),
+  tile: 0.10, tileCouro: 0.10, telaTile: 0.04,   // lado real da textura, em metros (estimado: a amostra não tem escala)
+  linhas: [
+    ['Tecidos', lista('TC 23-01|TC 28-01|TC 31-01|TC 39-01|TC 57-01|TC 58-01|TC 60-01|TC 72-01|TC 73-01|TC 75-01|TC 76-01|TC 77-01|TC 78-01|TC 85-01|TC 86-01|TC 88-01|TC 91-01|TC 92-02|TC 93-02|TC 94-02|TC 96-01|TC 97-01|TC 98-01|TC 99-01|TC 101-02|TC 105-02|TC 108-02|TC 109-02|TC 110-01|TC 119-02|TC 120-01|TC 121-02|TC 122-02|TC 123-02|TC 124-02|TC 125-02|TC 126-02|TC 127-02|TC 128-02|TC 129-02|TC 130-01|TC 131-01|TC 132-01|TC 133-01|TC 134-01|TC 135-01|TC 136-02|TC 137-02|TC 138-02|TC 139-02')]
+  ],
+  tipo: k => 'linhoKF',
+  mini: { arquivo: 'mts/tecidos-mini.jpg', colunas: 10, linhas: 5, ordem: 'tc-23-01,tc-28-01,tc-31-01,tc-39-01,tc-57-01,tc-58-01,tc-60-01,tc-72-01,tc-73-01,tc-75-01,tc-76-01,tc-77-01,tc-78-01,tc-85-01,tc-86-01,tc-88-01,tc-91-01,tc-92-02,tc-93-02,tc-94-02,tc-96-01,tc-97-01,tc-98-01,tc-99-01,tc-101-02,tc-105-02,tc-108-02,tc-109-02,tc-110-01,tc-119-02,tc-120-01,tc-121-02,tc-122-02,tc-123-02,tc-124-02,tc-125-02,tc-126-02,tc-127-02,tc-128-02,tc-129-02,tc-130-01,tc-131-01,tc-132-01,tc-133-01,tc-134-01,tc-135-01,tc-136-02,tc-137-02,tc-138-02,tc-139-02'.split(',') },
+  // tampo e detalhes em madeira (cumaru): fixo, o anúncio não tem escolha de madeira (grupo oculto)
+  madeiras: [['—', '#8C5A36', 'cumaru.jpg']],
+  // trama: [nome igual à opção do site, arquivo em mts/telas, grupo]. Sem grupo = corda náutica; o produto diz a sua lista em grupoTela ('fibra', 'cordao')
+  telas: [['FN 40 Preta', 'fn-40.jpg'], ['FN 51 Rami', 'fn-51.jpg'], ['FN 32 Marrom Claro Mescla', 'fn-32.jpg'], ['FN 33 Marrom Escuro Mescla', 'fn-33.jpg'], ['FN 46 Bronze Claro Mescla', 'fn-46.jpg'], ['FN 53 Prata Claro', 'fn-53.jpg'], ['FN 47 Areia', 'fn-47.jpg'], ['FN 31 Rami Mescla', 'fn-31.jpg'], ['FN 50 Verde Oliva', 'fn-50.jpg'], ['FN 55 Verde Musgo', 'fn-55.jpg'], ['FN 54 Marrom', 'fn-54.jpg'], ['FN 49 Ocre', 'fn-49.jpg'], ['FN 52 Vinho', 'fn-52.jpg'], ['FN 48 Marinho', 'fn-48.jpg'], ['FN 45 Preta Mescla', 'fn-45.jpg'],
+    ['FB 21 Branca', 'fb-21.jpg', 'fibra'], ['FB 23 Camurça', 'fb-23.jpg', 'fibra'], ['FB 36 Camurça Estonada', 'fb-36.jpg', 'fibra'], ['FB 32 Fortaleza Estonada', 'fb-32.jpg', 'fibra'], ['FB 41 Cinza Estonada', 'fb-41.jpg', 'fibra'], ['FB 22 Preta', 'fb-22.jpg', 'fibra'], ['FB 35 Ébano Estonada', 'fb-35.jpg', 'fibra'], ['FB 19 Sépia', 'fb-19.jpg', 'fibra'], ['FB 20 Chocolate', 'fb-20.jpg', 'fibra'], ['FB 34 Oliva Estonada', 'fb-34.jpg', 'fibra'], ['FB 16 Pedra Ferro', 'fb-16.jpg', 'fibra'], ['FB 17 Tabaco', 'fb-17.jpg', 'fibra'], ['FB 26 Verde Estonada', 'fb-26.jpg', 'fibra'], ['FB 57 Verde Claro Estonada', 'fb-57.jpg', 'fibra'], ['FB 37 Topázio Estonada', 'fb-37.jpg', 'fibra'], ['FB 49 Marinho Estonada', 'fb-49.jpg', 'fibra'], ['FB 58 Vinho Estonada', 'fb-58.jpg', 'fibra'], ['FB 25 Goiaba Estonada', 'fb-25.jpg', 'fibra'], ['FB 27 Cimento', 'fb-27.jpg', 'fibra'], ['FB 28 Cimento Estonada', 'fb-28.jpg', 'fibra'], ['FB 40 Pedra Ferro Estonada', 'fb-40.jpg', 'fibra'],
+    ['FB 45 Cinza Torcida', 'fb-45.jpg', 'cordao'], ['FB 44 Preta Torcida', 'fb-44.jpg', 'cordao'], ['FB 50 Fendi Torcida', 'fb-50.jpg', 'cordao'], ['FB 46 Verde Torcida', 'fb-46.jpg', 'cordao'], ['FB 48 Marinho Torcida', 'fb-48.jpg', 'cordao'], ['FB 47 Turquesa Torcida', 'fb-47.jpg', 'cordao'], ['FB 51 Mostarda Torcida', 'fb-51.jpg', 'cordao'], ['FB 55 Abóbora Torcida', 'fb-55.jpg', 'cordao'], ['FB 54 Marsala Torcida', 'fb-54.jpg', 'cordao'], ['FB 52 Marrom Torcida', 'fb-52.jpg', 'cordao'], ['FB 56 Natural Torcida', 'fb-56.jpg', 'cordao'], ['FB 53 Chumbo Torcida', 'fb-53.jpg', 'cordao']],
+  tituloTela: 'Corda náutica ', artigoTela: 'a corda',
+  // alumínio: [nome igual à opção do site, cor]
+  metais: [['AL 03 Branco Brilhante', '#EFEDE8'], ['AL 02 Branco Mtx Fosco', '#E9E9E7'], ['AL 04 Bege Mtx Fosco', '#D8C8B4'], ['AL 08 Preto Mtx Fosco', '#111111'], ['AL 06 Marrom Mtx Fosco', '#483433'], ['AL 16 Fendi Mtx Fosco', '#897D75'], ['AL 19 Cimento Mtx Fosco', '#B3B3B3'], ['AL 24 Azul Marinho Mtx Fosco', '#485364'], ['AL 21 Azul Náutico Mtx Fosco', '#042E62'], ['AL 20 Grafite Mtx Fosco', '#545454'], ['AL 22 Marsala Mtx Fosco', '#6A3238'], ['AL 25 Terracota Mtx Fosco', '#9A503C'], ['AL 23 Verde Mtx Fosco', '#555C49'], ['AL 26 Verde Náutico Mtx Fosco', '#999987']]
+};
