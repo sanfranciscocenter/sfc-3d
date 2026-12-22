@@ -254,6 +254,13 @@ export const PRODUTOS = {
   'vel-girassol-pufe': { nome: 'Pufe Girassol', sobre: '', marca: 'vel', glb: 'vel/modelos/pufe-girassol.glb', partes: { TECIDO: 'tecido', CUPULA: 'cupula' }, corCupula: '#4A3426' },   // CUPULA = pés de madeira, cor fixa
   'vel-casulo-pufe': { nome: 'Pufe Casulo', sobre: '', marca: 'vel', partes: { TECIDO: 'tecido', PRETO: 'preto' }, tamanhos: [74, 105, 135, 155], tamanhoBloco: 74, glbTam: [74, 105, 135, 155].map(w => 'vel/modelos/pufe-casulo-' + w + '.glb') },   // 74 = redondo; os demais = oval
   'vel-recanto-pufe': { nome: 'Pufe Recanto', sobre: '', marca: 'vel', partes: { TECIDO: 'tecido' }, tamanhos: [80, 90, 100, 110, 120], tamanhoBloco: 120, glbTam: [80, 90, 100, 110, 120].map(w => 'vel/modelos/pufe-recanto-' + w + '.glb') },
+  // Ilha Bela, lote 5 (T-257, 22/12/2026): Quartzo (bloco dos pés em acrílico) e sofás inteiros, um GLB por largura do anúncio.
+  'vel-albion-sofa': { nome: 'Sofá Albion', sobre: '', marca: 'vel', partes: { TECIDO: 'tecido', PRETO: 'preto' }, tamanhos: [180, 200, 220, 240], tamanhoBloco: 240, glbTam: [180, 200, 220, 240].map(w => 'vel/modelos/sofa-albion-' + w + '.glb') },
+  'vel-plano-sofa': { nome: 'Sofá Plano', sobre: '', marca: 'vel', partes: { TECIDO: 'tecido' }, tamanhos: [140, 160, 180], tamanhoBloco: 180, glbTam: [140, 160, 180].map(w => 'vel/modelos/sofa-plano-' + w + '.glb') },
+  'vel-casulo-sofa': { nome: 'Sofá Casulo', sobre: '', marca: 'vel', partes: { TECIDO: 'tecido', PRETO: 'preto' }, tamanhos: [225, 255], tamanhoBloco: 255, glbTam: [225, 255].map(w => 'vel/modelos/sofa-casulo-' + w + '.glb') },
+  'vel-meia-lua-sofa': { nome: 'Sofá Meia-Lua', sobre: '', marca: 'vel', glb: 'vel/modelos/sofa-meia-lua.glb', partes: { TECIDO: 'tecido', CUPULA: 'cupula' }, corCupula: '#A8845C' },
+  'vel-ondina-sofa': { nome: 'Sofá Ondina', sobre: '', marca: 'vel', partes: { TECIDO: 'tecido' }, tamanhos: [200, 220, 250], tamanhoBloco: 250, glbTam: [200, 220, 250].map(w => 'vel/modelos/sofa-ondina-' + w + '.glb') },
+  'vel-quartzo-poltrona': { nome: 'Poltrona Quartzo', sobre: '', marca: 'vel', glb: 'vel/modelos/poltrona-quartzo.glb', partes: { TECIDO: 'tecido', VIDRO: 'vidro' } },   // bloco do Modelo "Pés em acrílico" (o da capa); o Modelo fica na página
   // KF Mobiliário (T-118): catálogo próprio em kf/catalogo.js. Piloto: Sofá Portos.
   // O bloco "KF - Sofá Alva" da Warehouse NÃO é o do anúncio (Matheus, 12/11/2026) — não usar.
   'kf-flow-poltrona': { nome: 'Poltrona Flow', sobre: 'KF Mobiliário', marca: 'kf', glb: 'kf/modelos/flow-poltrona.glb',
