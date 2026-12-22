@@ -275,6 +275,10 @@ export const PRODUTOS = {
   'vel-menorca-sofa': { nome: 'Sofá Menorca', sobre: '', marca: 'vel', linhas: VEL_CAPA, semLinha: true, partes: { TECIDO: 'tecido', PRETO: 'preto' }, tamanhos: [195, 225, 250], tamanhoBloco: 250, glbTam: [195, 225, 250].map(w => 'vel/modelos/sofa-menorca-' + w + '.glb') },
   'vel-menorca-pufe': { nome: 'Pufe Menorca', sobre: '', marca: 'vel', linhas: VEL_CAPA, semLinha: true, glb: 'vel/modelos/pufe-menorca.glb', partes: { TECIDO: 'tecido', PRETO: 'preto' } },
   'vel-taormina-pufe': { nome: 'Pufe Taormina', sobre: '', marca: 'vel', linhas: VEL_CAPA, semLinha: true, glb: 'vel/modelos/pufe-taormina.glb', partes: { TECIDO: 'tecido', PRETO: 'preto' } },
+  // Ilha Bela, lote 7 (T-257, 22/12/2026)
+  'vel-franzido-sofa': { nome: 'Sofá Meia-Lua Franzido', sobre: '', marca: 'vel', glb: 'vel/modelos/sofa-meia-lua-franzido.glb', partes: { TECIDO: 'tecido', CUPULA: 'cupula' }, corCupula: '#6B4A36' },
+  'vel-ravello-sofa': { nome: 'Sofá Ravello', sobre: '', marca: 'vel', linhas: VEL_CAPA, semLinha: true, partes: { TECIDO: 'tecido', PRETO: 'preto' }, tamanhos: [195, 225, 250], tamanhoBloco: 250, glbTam: [195, 225, 250].map(w => 'vel/modelos/sofa-ravello-' + w + '.glb') },
+  'vel-portofino-sofa': { nome: 'Sofá Portofino', sobre: '', marca: 'vel', linhas: VEL_CAPA, semLinha: true, partes: { TECIDO: 'tecido', PRETO: 'preto' }, tamanhos: [220, 250, 270], tamanhoBloco: 250, glbTam: [220, 250, 270].map(w => 'vel/modelos/sofa-portofino-' + w + '.glb') },
   // KF Mobiliário (T-118): catálogo próprio em kf/catalogo.js. Piloto: Sofá Portos.
   // O bloco "KF - Sofá Alva" da Warehouse NÃO é o do anúncio (Matheus, 12/11/2026) — não usar.
   'kf-flow-poltrona': { nome: 'Poltrona Flow', sobre: 'KF Mobiliário', marca: 'kf', glb: 'kf/modelos/flow-poltrona.glb',
