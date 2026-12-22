@@ -379,7 +379,11 @@
         ['modulo-boston-sem-braco-unico', 'modulo-boston-sem-braco', { acabamento: T, metal: A }], ['modulo-boston-chaise-unico', 'modulo-boston-chaise', { acabamento: T, metal: A }], ['modulo-boston-pufe-unico', 'modulo-boston-pufe', { acabamento: T, metal: A }],
         ['modulo-boston-mesa-centro-unico', 'modulo-boston-mesa-centro', { metal: A }], ['mesa-de-centro-boston-g-unico', 'mesa-de-centro-boston-g', { metal: A }], ['mesa-de-centro-boston-m-unico', 'mesa-de-centro-boston-m', { metal: A }], ['mesa-de-centro-boston-p-unico', 'mesa-de-centro-boston-p', { metal: A }],
         ['mesa-boston-redonda-6-lugares-tampo-aluminio-ripado-mestre-artesao', 'mesa-boston-redonda-6-lugares-aluminio', { metal: A }], ['mesa-boston-retangular-6-lugares-tampo-aluminio-ripado-mestre-artesao', 'mesa-boston-retangular-6-lugares-aluminio', { metal: A }],
-        ['mesa-boston-tampo-ripado-6-lugares-unico', 'mesa-boston-redonda-6-lugares-madeira', { metal: A }], ['mesa-boston-retangular-6-lugares-tampo-madeira-mestre-artesao', 'mesa-boston-retangular-6-lugares-madeira', { metal: A }]
+        ['mesa-boston-tampo-ripado-6-lugares-unico', 'mesa-boston-redonda-6-lugares-madeira', { metal: A }], ['mesa-boston-retangular-6-lugares-tampo-madeira-mestre-artesao', 'mesa-boston-retangular-6-lugares-madeira', { metal: A }],
+        // lote 6: linha Diva (sem alumínio no modelo)
+        ['sofa-chaise-diva-100-unico', 'sofa-chaise-diva-100', { acabamento: T, tela: F }], ['chaise-diva-120-mestre-artesao', 'chaise-diva-120', { acabamento: T, tela: F }], ['sofa-chaise-diva-160-unico', 'sofa-chaise-diva-160', { acabamento: T, tela: F }],
+        // lote 7: Poltrona Piatã (sem alumínio no modelo)
+        ['poltrona-piata-unico', 'poltrona-piata', { acabamento: T, tela: C }]
       ].map(([url, u, sel]) => ['/' + url, { pagina: 'produto.html', params: 'p=mts-' + u, sel }]);
     })()),
     // MTS-FIM
