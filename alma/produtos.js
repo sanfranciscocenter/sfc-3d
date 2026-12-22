@@ -233,6 +233,15 @@ export const PRODUTOS = {
   'vel-casulo-poltrona': { nome: 'Poltrona Casulo', sobre: '', marca: 'vel', glb: 'vel/modelos/poltrona-casulo.glb', partes: { TECIDO: 'tecido', PRETO: 'preto' } },
   'vel-onix-poltrona': { nome: 'Poltrona Ônix', sobre: '', marca: 'vel', glb: 'vel/modelos/poltrona-onix.glb', partes: { TECIDO: 'tecido', PRETO: 'preto' } },   // o Modelo (fixa ou giratória) não muda o desenho: fica na página
   'vel-onix-chaise': { nome: 'Chaise Ônix', sobre: '', marca: 'vel', glb: 'vel/modelos/chaise-onix.glb', partes: { TECIDO: 'tecido', PRETO: 'preto' } },
+  // Ilha Bela, lote 2 (T-257, 22/12/2026): mais poltronas de medida única. Onde o anúncio tem Modelo (base fixa ou giratória, com pufe), ele fica na página e o desenho é o do bloco.
+  'vel-plano-poltrona': { nome: 'Poltrona Plano', sobre: '', marca: 'vel', glb: 'vel/modelos/poltrona-plano.glb', partes: { TECIDO: 'tecido', PRETO: 'preto' } },
+  'vel-novelo-poltrona': { nome: 'Poltrona Novelo', sobre: '', marca: 'vel', glb: 'vel/modelos/poltrona-novelo.glb', partes: { TECIDO: 'tecido', PRETO: 'preto' }, semTecido: /^Couro natural/ },   // o anúncio não tem a linha de couro legítimo
+  'vel-ondina-poltrona': { nome: 'Poltrona Ondina', sobre: '', marca: 'vel', glb: 'vel/modelos/poltrona-ondina.glb', partes: { TECIDO: 'tecido', PRETO: 'preto' } },
+  'vel-metropole-poltrona': { nome: 'Poltrona Metrópole', sobre: '', marca: 'vel', glb: 'vel/modelos/poltrona-metropole.glb', partes: { TECIDO: 'tecido', PRETO: 'preto' } },   // módulo do sofá estreitado para 80 cm e espelhado, como na foto
+  'vel-nacar-poltrona': { nome: 'Poltrona Nácar', sobre: '', marca: 'vel', glb: 'vel/modelos/poltrona-nacar.glb', partes: { TECIDO: 'tecido', PRETO: 'preto', CUPULA: 'cupula' }, corCupula: '#B98D5E' },   // CUPULA = concha do encosto em lâmina, cor fixa
+  'vel-argila-poltrona': { nome: 'Poltrona Argila', sobre: '', marca: 'vel', glb: 'vel/modelos/poltrona-argila.glb', partes: { TECIDO: 'tecido', PRETO: 'preto' } },   // sem o pufe do Modelo "com pufe"
+  'vel-petala-poltrona': { nome: 'Poltrona Pétala', sobre: '', marca: 'vel', glb: 'vel/modelos/poltrona-petala.glb', partes: { TECIDO: 'tecido', PRETO: 'preto' } },
+  'vel-luar-poltrona': { nome: 'Poltrona Luar', sobre: '', marca: 'vel', glb: 'vel/modelos/poltrona-luar.glb', partes: { TECIDO: 'tecido', PRETO: 'preto' } },
   // KF Mobiliário (T-118): catálogo próprio em kf/catalogo.js. Piloto: Sofá Portos.
   // O bloco "KF - Sofá Alva" da Warehouse NÃO é o do anúncio (Matheus, 12/11/2026) — não usar.
   'kf-flow-poltrona': { nome: 'Poltrona Flow', sobre: 'KF Mobiliário', marca: 'kf', glb: 'kf/modelos/flow-poltrona.glb',
