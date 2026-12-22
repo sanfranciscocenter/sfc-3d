@@ -374,7 +374,12 @@
         // lote 4: Suri corda náutica, Balanço Protéa e Cadeira Emília
         ['poltrona-suri-corda-nautica-mestre-artesao', 'poltrona-suri-corda', { acabamento: T, tela: C, metal: A }], ['namoradeira-suri-corda-nautica-mestre-artesao', 'namoradeira-suri-corda', { acabamento: T, tela: C, metal: A }], ['cadeira-suri-unico', 'cadeira-suri-corda', { acabamento: T, tela: C, metal: A }],
         ['balanco-protea-unico', 'balanco-protea', { acabamento: T, metal: A }], ['base-balanco-protea-unico', 'base-balanco-protea', { metal: A }],
-        ['cadeira-emilia', 'cadeira-emilia', { tela: F, metal: A }]
+        ['cadeira-emilia', 'cadeira-emilia', { tela: F, metal: A }],
+        // lote 5: linha Boston
+        ['modulo-boston-sem-braco-unico', 'modulo-boston-sem-braco', { acabamento: T, metal: A }], ['modulo-boston-chaise-unico', 'modulo-boston-chaise', { acabamento: T, metal: A }], ['modulo-boston-pufe-unico', 'modulo-boston-pufe', { acabamento: T, metal: A }],
+        ['modulo-boston-mesa-centro-unico', 'modulo-boston-mesa-centro', { metal: A }], ['mesa-de-centro-boston-g-unico', 'mesa-de-centro-boston-g', { metal: A }], ['mesa-de-centro-boston-m-unico', 'mesa-de-centro-boston-m', { metal: A }], ['mesa-de-centro-boston-p-unico', 'mesa-de-centro-boston-p', { metal: A }],
+        ['mesa-boston-redonda-6-lugares-tampo-aluminio-ripado-mestre-artesao', 'mesa-boston-redonda-6-lugares-aluminio', { metal: A }], ['mesa-boston-retangular-6-lugares-tampo-aluminio-ripado-mestre-artesao', 'mesa-boston-retangular-6-lugares-aluminio', { metal: A }],
+        ['mesa-boston-tampo-ripado-6-lugares-unico', 'mesa-boston-redonda-6-lugares-madeira', { metal: A }], ['mesa-boston-retangular-6-lugares-tampo-madeira-mestre-artesao', 'mesa-boston-retangular-6-lugares-madeira', { metal: A }]
       ].map(([url, u, sel]) => ['/' + url, { pagina: 'produto.html', params: 'p=mts-' + u, sel }]);
     })()),
     // MTS-FIM
