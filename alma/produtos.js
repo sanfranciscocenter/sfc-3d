@@ -632,6 +632,7 @@ export const PRODUTOS = {
   'mts-mesa-boston-redonda-8-lugares-madeira': MTS_P('Mesa Boston Redonda 8 Lugares Tampo Madeira', 'mesa-boston-redonda-8-lugares-madeira'),   // Ø 150 × 75 cm
   'mts-mesa-boston-retangular-8-lugares-aluminio': MTS_P('Mesa Boston Retangular 8 Lugares Alumínio', 'mesa-boston-retangular-8-lugares-aluminio'),   // 220 × 90 × 75 cm
   'mts-mesa-boston-retangular-8-lugares-madeira': MTS_P('Mesa Boston Retangular 8 Lugares Madeira', 'mesa-boston-retangular-8-lugares-madeira'),   // 220 × 90 × 75 cm
+  'mts-cadeira-raizes-corda': MTS_P('Cadeira Raízes em Corda Náutica', 'cadeira-raizes-corda'),   // 48 × 52 × 80 cm; corda em cor fixa
   // MTS-FIM
   // AJ-INI marca AJ (T-266, 22/12/2026): um bloco por peça, conferido com a foto do anúncio
   'aj-cadeira-helena': AJ_P('Cadeira Helena', 'cadeira-helena'),
