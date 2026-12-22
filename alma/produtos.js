@@ -1132,6 +1132,9 @@ export const PRODUTOS = {
   'cmb-cadeira-jasmin': CMB_P('Cadeira Jasmin', 'cadeira-jasmin'),
   'cmb-namoradeira-jasmin': CMB_P('Namoradeira Jasmin', 'namoradeira-jasmin', { metal: true, mais: [[/^ACO$/, 'metal']] }),
   'cmb-poltrona-frame': CMB_P('Poltrona Frame', 'poltrona-frame-puff', { metal: true, recouro: true, recorta: { z: [-1.2, 0.13] } }),   // mesmo bloco do Pufe Frame (poltrona + pufe), recortado na poltrona
+  // 4ª rodada (22/12/2026): .skp do Casoca convertido pela Warehouse da loja; bloco de 230 cm, sem troca por tamanho
+  'cmb-sofa-sharena-2-bracos-1-80-m': CMB_P('Sofá Sharpei 2 Braços', 'sofa-sharpei-2b', { mais: [[/^PRETO$/, 'preto']] }),
+  'cmb-sofa-belora-2-bracos-1-80-m': CMB_P('Sofá Blend 2 Braços', 'sofa-blend-2b'),   // bloco de 180 cm
   // CMB-T269-FIM
   // ---------- Buriti, sofás cujo bloco da fábrica é a mesma configuração do anúncio. Largura: o miolo estica entre os
   // braços (peças com menos de 50 cm, como almofadas e pés, só se deslocam). BUR_REGRAS classifica os materiais. ----------
