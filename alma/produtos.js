@@ -555,6 +555,10 @@ export const PRODUTOS = {
   'mts-sofa-2-lugares-aria-sem-braco': MTS_P('Sofá 2 Lugares Ária Sem Braço', 'sofa-2-lugares-aria-sem-braco'),   // 180 × 97 × 85 cm
   'mts-cadeira-raizes-tela': MTS_P('Cadeira Raízes em Tela', 'cadeira-raizes-tela', { partes: { CUPULA: 'cupula' }, corCupula: '#6E7378' }),   // tela em cor fixa
   'mts-sofa-modular-sem-braco-tab': MTS_P('Sofá Modular Sem Braço Tab', 'sofa-modular-sem-braco-tab'),   // 172 × 100 cm
+  // lote 13 (6ª rodada): Poltrona e Sofá Voga, Luminária Solstício Zen 140 (convertidos depois do fechamento do lote 12)
+  'mts-poltrona-voga': MTS_P('Poltrona Voga', 'poltrona-voga', { partes: { CUPULA: 'cupula' }, corCupula: '#5B3B32' }),   // 86 × 93 × 72 cm; fitas em cor fixa
+  'mts-sofa-voga-2-lugares': MTS_P('Sofá Voga 2 Lugares', 'sofa-voga-2-lugares', { partes: { CUPULA: 'cupula' }, corCupula: '#5B3B32' }),   // 168 × 93 × 72 cm; fitas em cor fixa
+  'mts-luminaria-solsticio-zen-140': MTS_P('Luminária Solstício Zen 140', 'luminaria-solsticio-zen-140', MTS_FIB),   // Ø 65 × 140 cm; toda em fibra
   // MTS-FIM
   // AJ-INI marca AJ (T-266, 22/12/2026): um bloco por peça, conferido com a foto do anúncio
   'aj-cadeira-helena': AJ_P('Cadeira Helena', 'cadeira-helena'),
