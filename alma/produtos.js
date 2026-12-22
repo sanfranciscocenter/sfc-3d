@@ -386,6 +386,18 @@ export const PRODUTOS = {
   'aj-poltrona-vinicius': AJ_P('Poltrona Vinícius', 'poltrona-vinicius', { corCupula: '#5B4534' }),
   'aj-poltrona-livia': AJ_P('Poltrona Lívia', 'poltrona-livia'),
   'aj-poltrona-syrah': AJ_P('Poltrona Syrah', 'poltrona-syrah', { madeiras: AJ5 }),
+  'aj-poltrona-gil': AJ_P('Poltrona Gil', 'poltrona-gil'),
+  'aj-poltrona-milton': AJ_P('Poltrona Milton', 'poltrona-milton'),
+  'aj-poltrona-bia': AJ_P('Poltrona Bia', 'poltrona-bia'),
+  'aj-poltrona-olga': AJ_P('Poltrona Olga', 'poltrona-olga', { corCupula: '#5B4534' }),
+  'aj-poltrona-fernanda': AJ_P('Poltrona Fernanda', 'poltrona-fernanda'),
+  'aj-poltrona-beatriz': AJ_P('Poltrona Beatriz', 'poltrona-beatriz'),
+  'aj-puff-beatriz': AJ_P('Puff Beatriz', 'puff-beatriz'),
+  'aj-kit-poltrona-e-puff-beatriz': AJ_P('Kit Poltrona e Puff Beatriz', 'kit-poltrona-e-puff-beatriz'),
+  'aj-poltrona-brioche': AJ_P('Poltrona Brioche', 'poltrona-brioche'),
+  'aj-puff-brioche': AJ_P('Puff Brioche', 'puff-brioche'),
+  'aj-poltrona-tonia': AJ_P('Poltrona Tônia', 'poltrona-tonia'),
+  'aj-banco-belmonte': { ...AJ_P('Banco Belmonte', 'banco-belmonte-160'), tamanhos: [140, 160, 180], tamanhoBloco: 160, glbTam: [140, 160, 180].map(w => 'aj/modelos/banco-belmonte-' + w + '.glb') },
   // AJ-FIM
   // KF Mobiliário (T-118): catálogo próprio em kf/catalogo.js. Piloto: Sofá Portos.
   // O bloco "KF - Sofá Alva" da Warehouse NÃO é o do anúncio (Matheus, 12/11/2026) — não usar.
