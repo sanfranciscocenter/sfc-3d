@@ -616,6 +616,22 @@ export const PRODUTOS = {
   'mts-banqueta-lina-corda-nautica': MTS_P('Banqueta Lina Corda Náutica', 'banqueta-lina-corda-nautica'),   // 45 × 52 × 105 cm
   'mts-cadeira-jack': MTS_P('Cadeira Jack', 'cadeira-jack', { partes: { CUPULA: 'cupula' }, corCupula: '#B5935A' }),   // 57 × 68 × 108 cm; cabide em latão (cor fixa)
   'mts-poltrona-giratoria-pietra': MTS_P('Poltrona Giratória Pietra', 'poltrona-giratoria-pietra', { partes: { CUPULA: 'cupula' }, corCupula: '#8C8375' }),   // 78 × 78 × 77 cm; encosto de metal em cor fixa
+  // lote 16 (7ª rodada): Lótus, Sofá Vaivêm e mesas Boston de 4 e 8 lugares (blocos .skp subidos nesta rodada). Mesas Boston por escala do bloco de 6 lugares
+  'mts-cadeira-lotus': MTS_P('Cadeira Lótus', 'cadeira-lotus'),   // 58 × 63 × 78 cm
+  'mts-poltrona-lotus': MTS_P('Poltrona Lótus', 'poltrona-lotus'),   // 90 × 80 × 100 cm (bloco)
+  'mts-sofa-namoradeira-lotus': MTS_P('Sofá Namoradeira Lótus', 'sofa-namoradeira-lotus'),   // 133 × 80 × 88 cm (bloco)
+  'mts-mesa-lotus-redonda-tampo-aluminio': MTS_P('Mesa Lótus Redonda Tampo Alumínio', 'mesa-lotus-redonda-tampo-aluminio'),   // Ø 90 × 75 cm
+  'mts-mesa-lotus-redonda-tampo-mdf': MTS_P('Mesa Lótus Redonda Tampo MDF', 'mesa-lotus-redonda-tampo-mdf'),   // Ø 90 × 74 cm; tampo preto fixo
+  'mts-mesa-lotus-quadrada-tampo-aluminio': MTS_P('Mesa Lótus Quadrada Tampo Alumínio', 'mesa-lotus-quadrada-tampo-aluminio'),   // 90 × 90 × 75 cm
+  'mts-mesa-lotus-quadrada-tampo-mdf': MTS_P('Mesa Lótus Quadrada Tampo MDF', 'mesa-lotus-quadrada-tampo-mdf'),   // 90 × 90 × 74 cm; tampo preto fixo
+  'mts-sofa-2-lugares-vaivem': MTS_P('Sofá 2 Lugares Vaivêm', 'sofa-2-lugares-vaivem', MTS_FIB),   // 204 × 84 × 80 cm (bloco)
+  'mts-balanco-casu-fibra-sintetica': MTS_P('Balanço Casú Fibra Sintética', 'balanco-casu-fibra-sintetica', MTS_FIB),   // 112 × 107 cm; haste encurtada
+  'mts-mesa-boston-redonda-4-lugares-aluminio': MTS_P('Mesa Boston Redonda 4 Lugares Alumínio', 'mesa-boston-redonda-4-lugares-aluminio'),   // Ø 110 × 75 cm
+  'mts-mesa-boston-redonda-8-lugares-aluminio': MTS_P('Mesa Boston Redonda 8 Lugares Alumínio', 'mesa-boston-redonda-8-lugares-aluminio'),   // Ø 150 × 75 cm
+  'mts-mesa-boston-redonda-4-lugares-madeira': MTS_P('Mesa Boston Tampo Ripado 4 Lugares', 'mesa-boston-redonda-4-lugares-madeira'),   // Ø 110 × 75 cm
+  'mts-mesa-boston-redonda-8-lugares-madeira': MTS_P('Mesa Boston Redonda 8 Lugares Tampo Madeira', 'mesa-boston-redonda-8-lugares-madeira'),   // Ø 150 × 75 cm
+  'mts-mesa-boston-retangular-8-lugares-aluminio': MTS_P('Mesa Boston Retangular 8 Lugares Alumínio', 'mesa-boston-retangular-8-lugares-aluminio'),   // 220 × 90 × 75 cm
+  'mts-mesa-boston-retangular-8-lugares-madeira': MTS_P('Mesa Boston Retangular 8 Lugares Madeira', 'mesa-boston-retangular-8-lugares-madeira'),   // 220 × 90 × 75 cm
   // MTS-FIM
   // AJ-INI marca AJ (T-266, 22/12/2026): um bloco por peça, conferido com a foto do anúncio
   'aj-cadeira-helena': AJ_P('Cadeira Helena', 'cadeira-helena'),
