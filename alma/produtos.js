@@ -199,6 +199,10 @@ export const PRODUTOS = {
   'bru-mesa-lateral-rodio': BRU_P('Mesa Lateral Ródio', 'mesa-lateral-rodio', { laminas: ['recouro'] }),
   
 /*BRU-FIM*/
+  // Velluto (T-257): tecido pela personalização "Escolha o tecido (VEL):", linhas na derivação 208, tamanho em cartões. Catálogo em vel/catalogo.js.
+  // Sofá Ônix: bloco de 281 × 75 × 95 cm gravado na medida do anúncio (276 × 77 × 90). TECIDO = corpo; PALHA, COURO e CUPULA = as três almofadas bola
+  // (mesmo revestimento do sofá); PRETO, ACO e INOX = sapatas. 206 e 226 cm acompanham 2 almofadas (a da direita não aparece); 256 e 276 cm, 3.
+  'vel-onix-sofa': { nome: 'Sofá Ônix', sobre: 'Velluto', marca: 'vel', glb: 'vel/modelos/sofa-onix.glb', partes: { TECIDO: 'tecido', PALHA: 'tecido', COURO: 'tecido', CUPULA: 'tecido', PRETO: 'preto', ACO: 'preto', INOX: 'preto' }, tamanhos: [206, 226, 256, 276], tamanhoBloco: 276, estica: { base: 2.76, braco: 0.6, rigido: 0.3, porMalha: true }, ocultaEm: { 206: ['#5'], 226: ['#5'] } },
   // KF Mobiliário (T-118): catálogo próprio em kf/catalogo.js. Piloto: Sofá Portos.
   // O bloco "KF - Sofá Alva" da Warehouse NÃO é o do anúncio (Matheus, 12/11/2026) — não usar.
   'kf-flow-poltrona': { nome: 'Poltrona Flow', sobre: 'KF Mobiliário', marca: 'kf', glb: 'kf/modelos/flow-poltrona.glb',
