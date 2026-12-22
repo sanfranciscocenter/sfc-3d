@@ -329,6 +329,9 @@
     '/sofa-espiral-com-chaise': { pagina: 'produto.html', params: 'p=vel-espiral-sofa', derivacao: 208, sel: { acabamento: 'Escolha o tecido (VEL):' } },   // o lado da chaise fica na página; o 3D mostra a chaise à esquerda, como a foto
     ...Object.fromEntries(['nimbo', 'menorca'].map(u => ['/sofa-' + u, { pagina: 'produto.html', params: 'p=vel-' + u + '-sofa', tamanho: 2, sel: { acabamento: 'Escolha o tecido de capa (VEL):' } }])),
     ...Object.fromEntries([['pufe-menorca', 'menorca-pufe'], ['pufe-taormina', 'taormina-pufe'], ['poltrona-nimbo', 'nimbo-poltrona']].map(([u, p]) => ['/' + u, { pagina: 'produto.html', params: 'p=vel-' + p, sel: { acabamento: 'Escolha o tecido de capa (VEL):' } }])),
+    // lote 7 (22/12/2026): Meia-Lua Franzido (83 tecidos) e os sofás de capa Ravello e Portofino
+    '/sofa-meia-lua-franzido': { pagina: 'produto.html', params: 'p=vel-franzido-sofa', derivacao: 208, sel: { acabamento: 'Escolha o tecido (VEL):' } },
+    ...Object.fromEntries(['ravello', 'portofino'].map(u => ['/sofa-' + u, { pagina: 'produto.html', params: 'p=vel-' + u + '-sofa', tamanho: 2, sel: { acabamento: 'Escolha o tecido de capa (VEL):' } }])),
     // Ateliê Ipê: tecido + cor da madeira, linhas de preço na derivação 208
     ...Object.fromEntries(['cadeira-calice', 'cadeira-folhagem', 'poltrona-bruma', 'poltrona-talhe',
       // demais anúncios reativados em 25/11/2026 (T-160); ficam SEM 3D, por decisão de Matheus (a fábrica não tem o bloco): banqueta-cipo-estofada, cadeira-crescente, cadeira-aragem
