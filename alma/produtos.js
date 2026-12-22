@@ -371,6 +371,8 @@ export const PRODUTOS = {
   'mts-sofa-chaise-diva-100': MTS_P('Sofá Chaise Diva 100', 'sofa-chaise-diva-100', MTS_FIB),   // Ø 100 × 75 cm
   'mts-chaise-diva-120': MTS_P('Chaise Diva 120', 'chaise-diva-120', MTS_FIB),   // Ø 120 × 73 cm
   'mts-sofa-chaise-diva-160': MTS_P('Sofá Chaise Diva 160', 'sofa-chaise-diva-160', MTS_FIB),   // Ø 160 × 81 cm
+  // lote 7: Poltrona Piatã (GLB de 1 milhão de triângulos, sem materiais: almofada separada pela caixa, o resto é corda; alumínio fica na página)
+  'mts-poltrona-piata': MTS_P('Poltrona Piatã', 'poltrona-piata'),   // 93 × 78 × 101 cm
   // MTS-FIM
   // KF Mobiliário (T-118): catálogo próprio em kf/catalogo.js. Piloto: Sofá Portos.
   // O bloco "KF - Sofá Alva" da Warehouse NÃO é o do anúncio (Matheus, 12/11/2026) — não usar.
