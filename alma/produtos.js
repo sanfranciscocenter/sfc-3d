@@ -139,6 +139,8 @@ const ZOM_39 = Object.fromEntries([
   ZOM_N(['Assoalho', 'assoalho'], { abre: 'madeira', mad: 'Nogueira', bordas: true, canto: true, marc: true }, { ...ZOM_M('160x90 180x90 200x90 220x90 240x100 260x100 274x100'), tamanhoBloco: 200, estica: { base: 2.4, braco: 0.38, rigido: 0.4 }, esticaZ: { base: 1, braco: 0.3, rigido: 0.31 }, tampoGerado: { ...ZOM_F25, raio: 0.015, veio: 2 } })
 ]);
 // ZOMM-39 fim
+// Ilha Bela: os 8 tecidos de capa (texto exato das opções de "Escolha o tecido de capa (VEL):"); texturas em vel/tecidos/c501 a c508
+const VEL_CAPA = [['Tecido de capa', ['Sarja 501', 'Sarja 502', 'Linho 503', 'Sarja 504', 'Sarja 505', 'Linho 506', 'Lona 507', 'Lona 508']]];
 export const PRODUTOS = {
   /*BRU-INI*/
   'bru-cadeira-alianca': BRU_P('Cadeira Aliança', 'cadeira-alianca', { semTecido: /^Couro natural/ }),
@@ -265,6 +267,14 @@ export const PRODUTOS = {
   'vel-meia-lua-sofa': { nome: 'Sofá Meia-Lua', sobre: '', marca: 'vel', glb: 'vel/modelos/sofa-meia-lua.glb', partes: { TECIDO: 'tecido', CUPULA: 'cupula' }, corCupula: '#A8845C' },
   'vel-ondina-sofa': { nome: 'Sofá Ondina', sobre: '', marca: 'vel', partes: { TECIDO: 'tecido' }, tamanhos: [200, 220, 250], tamanhoBloco: 250, glbTam: [200, 220, 250].map(w => 'vel/modelos/sofa-ondina-' + w + '.glb') },
   'vel-quartzo-poltrona': { nome: 'Poltrona Quartzo', sobre: '', marca: 'vel', glb: 'vel/modelos/poltrona-quartzo.glb', partes: { TECIDO: 'tecido', VIDRO: 'vidro' } },   // bloco do Modelo "Pés em acrílico" (o da capa); o Modelo fica na página
+  // Ilha Bela, lote 6 (T-257, 22/12/2026): sofás inteiros restantes e peças de capa. Capa = lista própria de 8 tecidos ("Escolha o tecido de capa (VEL):"), sem linha de preço.
+  'vel-abrigo-sofa': { nome: 'Sofá Abrigo', sobre: '', marca: 'vel', partes: { TECIDO: 'tecido', CUPULA: 'cupula' }, corCupula: '#5E4433', tamanhos: [250, 270, 290], tamanhoBloco: 290, glbTam: [250, 270, 290].map(w => 'vel/modelos/sofa-abrigo-' + w + '.glb') },   // CUPULA = estrutura de madeira, cor fixa
+  'vel-espiral-sofa': { nome: 'Sofá Espiral com Chaise', sobre: '', marca: 'vel', glb: 'vel/modelos/sofa-espiral-com-chaise.glb', partes: { TECIDO: 'tecido', PRETO: 'preto', CUPULA: 'cupula' }, corCupula: '#6B4A36' },
+  'vel-nimbo-sofa': { nome: 'Sofá Nimbo', sobre: '', marca: 'vel', linhas: VEL_CAPA, semLinha: true, partes: { TECIDO: 'tecido', CUPULA: 'cupula' }, corCupula: '#6B4A36', tamanhos: [200, 225, 250], tamanhoBloco: 250, glbTam: [200, 225, 250].map(w => 'vel/modelos/sofa-nimbo-' + w + '.glb') },
+  'vel-nimbo-poltrona': { nome: 'Poltrona Nimbo', sobre: '', marca: 'vel', linhas: VEL_CAPA, semLinha: true, glb: 'vel/modelos/poltrona-nimbo.glb', partes: { TECIDO: 'tecido', CUPULA: 'cupula' }, corCupula: '#6B4A36' },   // derivada do bloco do sofá (não há bloco da poltrona)
+  'vel-menorca-sofa': { nome: 'Sofá Menorca', sobre: '', marca: 'vel', linhas: VEL_CAPA, semLinha: true, partes: { TECIDO: 'tecido', PRETO: 'preto' }, tamanhos: [195, 225, 250], tamanhoBloco: 250, glbTam: [195, 225, 250].map(w => 'vel/modelos/sofa-menorca-' + w + '.glb') },
+  'vel-menorca-pufe': { nome: 'Pufe Menorca', sobre: '', marca: 'vel', linhas: VEL_CAPA, semLinha: true, glb: 'vel/modelos/pufe-menorca.glb', partes: { TECIDO: 'tecido', PRETO: 'preto' } },
+  'vel-taormina-pufe': { nome: 'Pufe Taormina', sobre: '', marca: 'vel', linhas: VEL_CAPA, semLinha: true, glb: 'vel/modelos/pufe-taormina.glb', partes: { TECIDO: 'tecido', PRETO: 'preto' } },
   // KF Mobiliário (T-118): catálogo próprio em kf/catalogo.js. Piloto: Sofá Portos.
   // O bloco "KF - Sofá Alva" da Warehouse NÃO é o do anúncio (Matheus, 12/11/2026) — não usar.
   'kf-flow-poltrona': { nome: 'Poltrona Flow', sobre: 'KF Mobiliário', marca: 'kf', glb: 'kf/modelos/flow-poltrona.glb',
