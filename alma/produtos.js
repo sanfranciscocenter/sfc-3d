@@ -1084,6 +1084,13 @@ export const PRODUTOS = {
   'cmb-poltrona-bela': CMB_P('Poltrona Bela', 'poltrona-bela'),
   'cmb-poltrona-luna': CMB_P('Poltrona Luna', 'poltrona-luna'),
   'cmb-poltrona-ivy': CMB_P('Poltrona Ivy', 'poltrona-ivy', { metal: true, mais: [[/^ACO$/, 'metal'], [/^PRETO$/, 'preto']] }),
+  // fase D, lote 2 do cadastro (22/12/2026, 3ª rodada): criados inativos; mesmos blocos públicos
+  'cmb-poltrona-ceu': CMB_P('Poltrona Céu', 'poltrona-ceu', { metal: true, mais: [[/^ACO$/, 'metal'], [/^PRETO$/, 'preto']] }),
+  'cmb-poltrona-olivia': CMB_P('Poltrona Olívia', 'poltrona-olivia', { metal: true, mais: [[/^ACO$/, 'metal']] }),
+  'cmb-cadeira-ava': CMB_P('Cadeira Ava', 'cadeira-ava'),
+  'cmb-cadeira-jasmin': CMB_P('Cadeira Jasmin', 'cadeira-jasmin'),
+  'cmb-namoradeira-jasmin': CMB_P('Namoradeira Jasmin', 'namoradeira-jasmin', { metal: true, mais: [[/^ACO$/, 'metal']] }),
+  'cmb-poltrona-frame': CMB_P('Poltrona Frame', 'poltrona-frame-puff', { metal: true, recouro: true, recorta: { z: [-1.2, 0.13] } }),   // mesmo bloco do Pufe Frame (poltrona + pufe), recortado na poltrona
   // CMB-T269-FIM
   // ---------- Buriti, sofás cujo bloco da fábrica é a mesma configuração do anúncio. Largura: o miolo estica entre os
   // braços (peças com menos de 50 cm, como almofadas e pés, só se deslocam). BUR_REGRAS classifica os materiais. ----------
