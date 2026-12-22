@@ -394,6 +394,13 @@
         // lote 1
         ['cadeira-helena', { acabamento: T, metal: X }], ['cadeira-loop', { acabamento: T, metal: X }], ['cadeira-ivone', { acabamento: T, metal: X }], ['banqueta-ivone', { acabamento: T, metal: X }],
         ['poltrona-vinicius', { acabamento: T, metal: X }], ['poltrona-livia', { acabamento: T, madeira: M }], ['poltrona-syrah', { acabamento: T, madeira: M }],
+        // lote 2 (c.semPreco: a base fixa ou giratória fica na página e muda o preço)
+        ['poltrona-gil', { acabamento: T, metal: X }], ['poltrona-milton', { acabamento: T, metal: X }], ['poltrona-bia', { acabamento: T, metal: X }], ['poltrona-olga', { acabamento: T, metal: X }], ['poltrona-fernanda', { acabamento: T, metal: X }],
+        ['poltrona-beatriz', { acabamento: T, metal: X }], ['puff-beatriz', { acabamento: T, metal: X }], ['kit-poltrona-e-puff-beatriz', { acabamento: T, metal: X }],
+        ['poltrona-brioche', { acabamento: T }, { semPreco: true }], ['puff-brioche', { acabamento: T }], ['poltrona-tonia', { acabamento: T }, { semPreco: true }],
+        ['banco-belmonte', { acabamento: T }, { tamanho: 199 }],
+        // lote 3 (sem linha de preço: o formato do tampo fica na página)
+        ['mesa-avela', { madeira: M }, { derivacao: undefined }],
       ].map(([url, sel, c]) => ['/' + url, { pagina: 'produto.html', params: 'p=aj-' + url, derivacao: 208, sel, ...c }]);
     })()),
     // AJ-FIM
