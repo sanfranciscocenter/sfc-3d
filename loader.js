@@ -362,7 +362,12 @@
         ['mesa-lateral-evora-unico', 'mesa-lateral-evora', { metal: A }], ['aparador-evora-unico', 'aparador-evora', { metal: A }], ['mesa-de-centro-evora-unico', 'mesa-de-centro-evora', { metal: A }],
         ['banco-evora-unico', 'banco-evora', { metal: A }], ['polterona-evora-unico', 'poltrona-evora', { metal: A }], ['banco-namoradeira-evora-unico', 'namoradeira-evora', { metal: A }],
         ['espreguicadeira-evora-ripada-unico', 'espreguicadeira-evora-ripada', { metal: A }], ['espreguicadeira-evora-estofada-unico', 'espreguicadeira-evora-estofada', { acabamento: T, metal: A }],
-        ['cadeira-doha-com-braco-unico', 'cadeira-doha-com-braco', { tela: F, metal: A }], ['cadeira-doha-sem-braco-unico', 'cadeira-doha-sem-braco', { tela: F, metal: A }]
+        ['cadeira-doha-com-braco-unico', 'cadeira-doha-com-braco', { tela: F, metal: A }], ['cadeira-doha-sem-braco-unico', 'cadeira-doha-sem-braco', { tela: F, metal: A }],
+        // lote 2: linha Agave e módulos Zuri
+        ['mesa-de-centro-agave-g-unico', 'mesa-de-centro-agave-g', { metal: A }], ['mesa-de-centro-agave-m-unico', 'mesa-de-centro-agave-m', { metal: A }], ['mesa-de-centro-agave-p-unico', 'mesa-de-centro-agave-p', { metal: A }],
+        ['modulo-pufe-agave-unico', 'modulo-pufe-agave', { acabamento: T, metal: A }], ['sofa-modular-agave-sem-braco-unico', 'sofa-modular-agave-sem-braco', { acabamento: T, metal: A }],
+        ['modulo-poltrona-agave-unico', 'modulo-poltrona-agave', { acabamento: T, metal: A }], ['modulo-pufe-canto-agave', 'modulo-pufe-canto-agave', { acabamento: T, metal: A }],
+        ['modulo-poltrona-zuri-mestre-artesao', 'modulo-poltrona-zuri', { acabamento: T, metal: A }], ['modulo-sofa-2-lugares-zuri-mestre-artesao', 'modulo-sofa-2-lugares-zuri', { acabamento: T, metal: A }]
       ].map(([url, u, sel]) => ['/' + url, { pagina: 'produto.html', params: 'p=mts-' + u, sel }]);
     })()),
     // MTS-FIM
