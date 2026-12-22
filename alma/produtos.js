@@ -486,6 +486,15 @@ export const PRODUTOS = {
   'mts-mesa-de-centro-pilotis-redonda-aluminio-baixa': MTS_P('Mesa de Centro Pilotis Redonda Alumínio Baixa', 'mesa-de-centro-pilotis-redonda-aluminio-baixa'),   // Ø 90 × 25 cm
   'mts-modulo-puff-pilotis-g': MTS_P('Módulo Puff Pilotis G', 'modulo-puff-pilotis-g'),   // 121 × 61 × 45 cm
   'mts-modulo-puff-pilotis-m': MTS_P('Módulo Puff Pilotis M', 'modulo-puff-pilotis-m'),   // 91 × 61 × 45 cm
+  // lote 10 (4ª rodada): Mesa Lira tampo de alumínio, mesas laterais Lira de corda e oval, mesas de centro Bossa
+  'mts-mesa-lira-4-lugares-aluminio': MTS_P('Mesa Lira 4 Lugares Tampo Alumínio', 'mesa-lira-4-lugares-aluminio'),   // Ø 110 × 75 cm
+  'mts-mesa-lira-6-lugares-aluminio': MTS_P('Mesa Lira 6 Lugares Alumínio', 'mesa-lira-6-lugares-aluminio'),   // Ø 130 × 75 cm
+  'mts-mesa-lira-8-lugares-aluminio': MTS_P('Mesa Lira 8 Lugares Tampo Alumínio', 'mesa-lira-8-lugares-aluminio'),   // Ø 160 × 75 cm
+  'mts-mesa-lateral-lira-p': MTS_P('Mesa Lateral Lira P', 'mesa-lateral-lira-p'),   // Ø 33 × 86 cm
+  'mts-mesa-lateral-lira-m': MTS_P('Mesa Lateral Lira M', 'mesa-lateral-lira-m'),   // Ø 39 × 58 cm
+  'mts-mesa-lateral-lira-oval': MTS_P('Mesa Lateral Lira Oval', 'mesa-lateral-lira-oval'),   // 49 × 34 × 52 cm
+  'mts-mesa-de-centro-bossa-p': MTS_P('Mesa de Centro Bossa P', 'mesa-de-centro-bossa-p', MTS_FIB),   // 90 × 96 × 20 cm
+  'mts-mesa-de-centro-bossa-m': MTS_P('Mesa de Centro Bossa M', 'mesa-de-centro-bossa-m', MTS_FIB),   // 90 × 96 × 27 cm
   // MTS-FIM
   // AJ-INI marca AJ (T-266, 22/12/2026): um bloco por peça, conferido com a foto do anúncio
   'aj-cadeira-helena': AJ_P('Cadeira Helena', 'cadeira-helena'),
