@@ -559,6 +559,42 @@ export const PRODUTOS = {
   'mts-poltrona-voga': MTS_P('Poltrona Voga', 'poltrona-voga', { partes: { CUPULA: 'cupula' }, corCupula: '#5B3B32' }),   // 86 × 93 × 72 cm; fitas em cor fixa
   'mts-sofa-voga-2-lugares': MTS_P('Sofá Voga 2 Lugares', 'sofa-voga-2-lugares', { partes: { CUPULA: 'cupula' }, corCupula: '#5B3B32' }),   // 168 × 93 × 72 cm; fitas em cor fixa
   'mts-luminaria-solsticio-zen-140': MTS_P('Luminária Solstício Zen 140', 'luminaria-solsticio-zen-140', MTS_FIB),   // Ø 65 × 140 cm; toda em fibra
+  // lote 14 (6ª rodada): Pipe, Aura, Sand, Xaxado, Piño, Sunna, Flecheira, Amara e Salsa (blocos .skp da biblioteca da fábrica)
+  'mts-mesa-pipe-4-lugares': MTS_P('Mesa Pipe 4 Lugares', 'mesa-pipe-4-lugares'),   // Ø 110 × 75 cm
+  'mts-mesa-pipe-6-lugares': MTS_P('Mesa Pipe 6 Lugares', 'mesa-pipe-6-lugares'),   // Ø 130 × 75 cm
+  'mts-mesa-pipe-8-lugares': MTS_P('Mesa Pipe 8 Lugares', 'mesa-pipe-8-lugares'),   // Ø 150 × 75 cm
+  'mts-mesa-aura-240': MTS_P('Mesa Aura 240', 'mesa-aura-240'),   // 240 × 110 × 75 cm; tampo em cumaru
+  'mts-mesa-aura-280': MTS_P('Mesa Aura 280', 'mesa-aura-280'),
+  'mts-mesa-aura-300': MTS_P('Mesa Aura 300', 'mesa-aura-300'),
+  'mts-mesa-sand-4-lugares': MTS_P('Mesa Sand 4 Lugares', 'mesa-sand-4-lugares'),   // Ø 110 × 75 cm
+  'mts-mesa-sand-6-lugares': MTS_P('Mesa Sand 6 Lugares', 'mesa-sand-6-lugares'),   // Ø 130 × 75 cm
+  'mts-mesa-xaxado-6-lugares': MTS_P('Mesa Xaxado 6 Lugares', 'mesa-xaxado-6-lugares'),   // 200 × 110 × 75 cm
+  'mts-mesa-xaxado-8-lugares': MTS_P('Mesa Xaxado 8 Lugares', 'mesa-xaxado-8-lugares'),   // 240 × 110 × 75 cm
+  'mts-mesa-xaxado-10-lugares': MTS_P('Mesa Xaxado 10 Lugares', 'mesa-xaxado-10-lugares'),   // 280 × 110 × 75 cm
+  'mts-carrinho-bar-pino': MTS_P('Carrinho Bar Piño', 'carrinho-bar-pino'),   // 80 × 37 × 80 cm
+  'mts-mesa-de-centro-pino': MTS_P('Mesa de Centro Piño', 'mesa-de-centro-pino'),   // 110 × 65 × 27 cm
+  'mts-cadeira-sunna-com-braco': MTS_P('Cadeira Sunna Com Braço', 'cadeira-sunna-com-braco', { partes: { CUPULA: 'cupula' }, corCupula: '#D9D2C8' }),
+  'mts-espreguicadeira-sunna-com-madeira': MTS_P('Espreguiçadeira Sunna Com Madeira', 'espreguicadeira-sunna-com-madeira', { partes: { CUPULA: 'cupula' }, corCupula: '#D9D2C8' }),   // 79 × 200 cm; tela em cor fixa
+  'mts-espreguicadeira-sunna-sem-madeira': MTS_P('Espreguiçadeira Sunna Sem Madeira', 'espreguicadeira-sunna-sem-madeira', { partes: { CUPULA: 'cupula' }, corCupula: '#D9D2C8' }),
+  'mts-cadeira-sand': MTS_P('Cadeira Sand', 'cadeira-sand', { partes: { CUPULA: 'cupula' }, corCupula: '#3A3D42' }),   // 49 × 59 × 82 cm; tela em cor fixa
+  'mts-espreguicadeira-sand': MTS_P('Espreguiçadeira Sand', 'espreguicadeira-sand', { partes: { CUPULA: 'cupula' }, corCupula: '#3A3D42' }),   // 71 × 190 cm; tela em cor fixa
+  'mts-cadeira-flecheiras-com-futon': MTS_P('Cadeira Flecheiras Com Futon', 'cadeira-flecheiras-com-futon', MTS_FIB),   // 50 × 56 × 79 cm
+  'mts-banqueta-flecheiras-com-futon': MTS_P('Banqueta Flecheiras Com Futon', 'banqueta-flecheiras-com-futon', MTS_FIB),   // 50 × 50 × 106 cm
+  'mts-banqueta-flecheira': MTS_P('Banqueta Flecheira', 'banqueta-flecheira', MTS_FIB),
+  'mts-modulo-puff-2l-amara': MTS_P('Módulo Puff 2L Amara', 'modulo-puff-2l-amara'),   // 213 × 110 × 45 cm
+  'mts-poltrona-salsa': MTS_P('Poltrona Salsa', 'poltrona-salsa'),
+  'mts-sofa-salsa-2-lugares': MTS_P('Sofá Salsa 2 Lugares', 'sofa-salsa-2-lugares'),
+  'mts-chaise-salsa': MTS_P('Sofá Chaise Salsa', 'chaise-salsa'),
+  'mts-modulo-puff-amara': MTS_P('Módulo Puff Amara', 'modulo-puff-amara'),   // 110 × 110 × 45 cm
+  'mts-modulo-puff-curvo-amara': MTS_P('Módulo Puff Curvo Amara', 'modulo-puff-curvo-amara'),
+  'mts-modulo-encosto-amara-l': MTS_P('Módulo Encosto Amara L', 'modulo-encosto-amara-l'),
+  'mts-modulo-encosto-amara-reto': MTS_P('Módulo Encosto Amara Reto', 'modulo-encosto-amara-reto'),
+  'mts-cadeira-pipe': MTS_P('Cadeira Pipe', 'cadeira-pipe'),   // 60 × 56 × 82 cm
+  'mts-cadeira-aura': MTS_P('Cadeira Aura', 'cadeira-aura'),   // 62 × 60 × 79 cm
+  'mts-poltrona-flecheira': MTS_P('Poltrona Flecheira', 'poltrona-flecheira', MTS_FIB),   // 75 × 65 × 66 cm
+  'mts-poltrona-nexo': MTS_P('Poltrona Nexo', 'poltrona-nexo'),   // 90 × 74 × 70 cm
+  'mts-sofa-nexo-2-lugares': MTS_P('Sofá Nexo 2 Lugares', 'sofa-nexo-2-lugares'),   // 180 × 74 × 70 cm
+  'mts-sofa-nexo-3-lugares': MTS_P('Sofá Nexo 3 Lugares', 'sofa-nexo-3-lugares'),   // 240 × 74 × 70 cm
   // MTS-FIM
   // AJ-INI marca AJ (T-266, 22/12/2026): um bloco por peça, conferido com a foto do anúncio
   'aj-cadeira-helena': AJ_P('Cadeira Helena', 'cadeira-helena'),
