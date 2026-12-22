@@ -340,6 +340,13 @@ export const PRODUTOS = {
   'mts-modulo-pufe-canto-agave': MTS_P('Módulo Pufe Canto Agave', 'modulo-pufe-canto-agave'),
   'mts-modulo-poltrona-zuri': MTS_P('Módulo Poltrona Zuri', 'modulo-poltrona-zuri'),   // 110 × 110 × 72 cm
   'mts-modulo-sofa-2-lugares-zuri': MTS_P('Módulo Sofá 2 Lugares Zuri', 'modulo-sofa-2-lugares-zuri'),
+  // lote 3: linha Bangkok (ponteiras de madeira fixas; namoradeira e poltrona: a fibra do encosto não vem no bloco e fica na página)
+  'mts-namoradeira-bangkok': MTS_P('Namoradeira Bangkok', 'namoradeira-bangkok'),   // 144 × 78 × 69 cm
+  'mts-poltrona-bangkok': MTS_P('Poltrona Bangkok', 'poltrona-bangkok'),   // 71 × 78 × 69 cm
+  'mts-cachepot-bangkok': MTS_P('Cachepot Bangkok', 'cachepot-bangkok', MTS_FIB),   // 45 × 45 × 55 cm
+  'mts-mesa-de-centro-bangkok-p': MTS_P('Mesa de Centro Bangkok P', 'mesa-de-centro-bangkok-p', MTS_FIB),
+  'mts-mesa-de-centro-bangkok-m': MTS_P('Mesa de Centro Bangkok M', 'mesa-de-centro-bangkok-m', MTS_FIB),
+  'mts-mesa-de-centro-bangkok-g': MTS_P('Mesa de Centro Bangkok G', 'mesa-de-centro-bangkok-g', MTS_FIB),
   // MTS-FIM
   // KF Mobiliário (T-118): catálogo próprio em kf/catalogo.js. Piloto: Sofá Portos.
   // O bloco "KF - Sofá Alva" da Warehouse NÃO é o do anúncio (Matheus, 12/11/2026) — não usar.
