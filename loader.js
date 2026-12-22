@@ -488,7 +488,16 @@
         ['banqueta-arua-mestre-artesao', 'banqueta-arua', { acabamento: T }], ['poltrona-arua-mestre-artesao', 'poltrona-arua', { acabamento: T }], ['poltrona-lev-mestre-artesao', 'poltrona-lev', { acabamento: T, metal: A }],
         ['sofa-chaise-tulip-sem-cobertura-unico', 'sofa-chaise-tulip', { acabamento: T, tela: F }], ['sofa-chaise-tulip-com-cobertura-unico', 'sofa-chaise-tulip-com-cobertura', { acabamento: T, tela: F }],
         ['banqueta-lina-corda-nautica-mestre-artesao', 'banqueta-lina-corda-nautica', { tela: C, metal: A }], ['cadeira-jack-mestre-artesao', 'cadeira-jack', { acabamento: T, metal: A }],
-        ['poltrona-giratoria-pietra-mestre-artesao', 'poltrona-giratoria-pietra', { acabamento: T }]
+        ['poltrona-giratoria-pietra-mestre-artesao', 'poltrona-giratoria-pietra', { acabamento: T }],
+        // lote 16
+        ['cadeira-lotus-unico', 'cadeira-lotus', { acabamento: T, tela: C, metal: A }], ['poltrona-lotus-mestre-artesao', 'poltrona-lotus', { acabamento: T, tela: C, metal: A }], ['sofa-namoradeira-lotus-unico', 'sofa-namoradeira-lotus', { acabamento: T, tela: C, metal: A }],
+        ['mesa-lotus-redonda-tampo-aluminio-mestre-artesao', 'mesa-lotus-redonda-tampo-aluminio', { metal: A }], ['mesa-lotus-redonda-tampo-mdf-mestre-artesao', 'mesa-lotus-redonda-tampo-mdf', { metal: A }],
+        ['mesa-lotus-quadrada-tampo-aluminio-mestre-artesao', 'mesa-lotus-quadrada-tampo-aluminio', { metal: A }], ['mesa-lotus-quadrada-tampo-mdf-mestre-artesao', 'mesa-lotus-quadrada-tampo-mdf', { metal: A }],
+        ['sofa-2-lugares-vaivem-unico', 'sofa-2-lugares-vaivem', { acabamento: T, tela: F, metal: A }], ['balanco-casu-fibra-sintetica-unico', 'balanco-casu-fibra-sintetica', { acabamento: T, tela: F, metal: A }],
+        ['mesa-boston-redonda-4-lugares-tampo-aluminio-ripado-mestre-artesao', 'mesa-boston-redonda-4-lugares-aluminio', { metal: A }], ['mesa-boston-redonda-8-lugares-tampo-aluminio-ripado-mestre-artesao', 'mesa-boston-redonda-8-lugares-aluminio', { metal: A }],
+        ['mesa-bostom-tampo-ripado-4-lugares-unico', 'mesa-boston-redonda-4-lugares-madeira', { metal: A }], ['mesa-boston-redonda-8-lugares-tampo-madeira-mestre-artesao', 'mesa-boston-redonda-8-lugares-madeira', { metal: A }],
+        ['mesa-boston-retangular-8-lugares-tampo-aluminio-ripado-mestre-artesao', 'mesa-boston-retangular-8-lugares-aluminio', { metal: A }], ['mesa-boston-retangular-8-lugares-tampo-madeira-mestre-artesao', 'mesa-boston-retangular-8-lugares-madeira', { metal: A }],
+        ['cadeira-raizes-em-corda-nautica-mestre-artesao', 'cadeira-raizes-corda', { metal: A }]
       ].map(([url, u, sel]) => ['/' + url, { pagina: 'produto.html', params: 'p=mts-' + u, sel }]);
     })()),
     // MTS-FIM
