@@ -287,6 +287,14 @@ export const PRODUTOS = {
   'vel-capri-sofa': { nome: 'Sofá Capri', sobre: '', marca: 'vel', linhas: VEL_CAPA, semLinha: true, partes: { TECIDO: 'tecido' }, tamanhos: [190, 210, 230, 250, 270], tamanhoBloco: 270, glbTam: [190, 210, 230, 250, 270].map(w => 'vel/modelos/sofa-capri-' + w + '.glb') },
   'vel-alcova-sofa': { nome: 'Sofá Alcova', sobre: '', marca: 'vel', partes: { TECIDO: 'tecido', PRETO: 'preto' }, tamanhos: [200, 220, 240, 260, 280], tamanhoBloco: 280, glbTam: [200, 220, 240, 260, 280].map(w => 'vel/modelos/sofa-alcova-' + w + '.glb') },
   'vel-cumulo-retratil-sofa': { nome: 'Sofá Cúmulo Retrátil', sobre: '', marca: 'vel', partes: { TECIDO: 'tecido', PRETO: 'preto' }, tamanhos: [200, 220, 240, 260, 280], tamanhoBloco: 280, glbTam: [200, 220, 240, 260, 280].map(w => 'vel/modelos/sofa-cumulo-retratil-' + w + '.glb') },   // o 3D mostra o sofá fechado, como a foto de capa
+  // Ilha Bela, lote 9 (T-257, 22/12/2026): sofás com mapa de bloco conferido pela foto
+  'vel-veneto-sofa': { nome: 'Sofá Vêneto', sobre: '', marca: 'vel', partes: { TECIDO: 'tecido', CUPULA: 'cupula' }, corCupula: '#B8813F', tamanhos: [170, 210, 230, 250, 270], tamanhoBloco: 270, glbTam: [170, 210, 230, 250, 270].map(w => 'vel/modelos/sofa-veneto-' + w + '.glb') },   // CUPULA = base e pés de madeira, cor fixa
+  'vel-anfitriao-sofa-cama': { nome: 'Sofá-cama Anfitrião', sobre: '', marca: 'vel', partes: { TECIDO: 'tecido' }, tamanhos: [96, 116, 156, 176], tamanhoBloco: 176, glbTam: [96, 116, 156, 176].map(w => 'vel/modelos/sofa-cama-anfitriao-' + w + '.glb') },
+  'vel-plato-sofa': { nome: 'Sofá Platô', sobre: '', marca: 'vel', glb: 'vel/modelos/sofa-plato.glb', partes: { TECIDO: 'tecido', CUPULA: 'cupula', PRETO: 'preto' }, corCupula: '#9C6B3F' },
+  'vel-plato-duplo-sofa': { nome: 'Sofá Platô Duplo', sobre: '', marca: 'vel', glb: 'vel/modelos/sofa-plato-duplo.glb', partes: { TECIDO: 'tecido', CUPULA: 'cupula', PRETO: 'preto' }, corCupula: '#B98A55' },
+  'vel-retilineo-sofa-cama': { nome: 'Sofá-cama Retilíneo', sobre: '', marca: 'vel', glb: 'vel/modelos/sofa-cama-retilineo.glb', partes: { TECIDO: 'tecido', PRETO: 'preto' } },
+  'vel-pousada-sofa-cama': { nome: 'Sofá-cama Pousada', sobre: '', marca: 'vel', partes: { TECIDO: 'tecido' }, tamanhos: [94, 154, 172, 214], tamanhoBloco: 214, glbTam: [94, 154, 172, 214].map(w => 'vel/modelos/sofa-cama-pousada-' + w + '.glb') },
+  'vel-visconde-sofa': { nome: 'Sofá Visconde', sobre: '', marca: 'vel', partes: { TECIDO: 'tecido', CUPULA: 'cupula' }, corCupula: '#B8813F', tamanhos: [168, 248], tamanhoBloco: 248, glbTam: [168, 248].map(w => 'vel/modelos/sofa-visconde-' + w + '.glb') },
   // KF Mobiliário (T-118): catálogo próprio em kf/catalogo.js. Piloto: Sofá Portos.
   // O bloco "KF - Sofá Alva" da Warehouse NÃO é o do anúncio (Matheus, 12/11/2026) — não usar.
   'kf-flow-poltrona': { nome: 'Poltrona Flow', sobre: 'KF Mobiliário', marca: 'kf', glb: 'kf/modelos/flow-poltrona.glb',
