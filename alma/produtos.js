@@ -145,6 +145,11 @@ const VEL_CAPA = [['Tecido de capa', ['Sarja 501', 'Sarja 502', 'Linho 503', 'Sa
 // SV3 = "Escolha a madeira (SV3):"; SV5 = "Escolha a madeira (SV):" (lâminas e lacas, com "Lam."/"Laca" no nome). Preço único: sem linha de tecido.
 const SV3 = ['Champagne', 'Castanho', 'Preto'], SV5 = ['Lam. Champagne', 'Lam. Castanho', 'Lam. Preto', 'Laca Branco', 'Laca Offwhite'];
 const SV_P = (nome, arq, o = {}) => ({ nome, sobre: 'Seiva', marca: 'sv', glb: 'sv/modelos/' + arq + '.glb', semLinha: true, madeiras: SV3, ...o, partes: { TECIDO: 'tecido', MADEIRA: 'madeira', PALHA: 'palha', CUPULA: 'cupula', PRETO: 'preto', ACO: 'aco', VIDRO: 'vidro', ...(o.partes || {}) } });
+// MTS-INI-C Mestre Artesão (T-265, 22/12/2026): papéis gravados no GLB. Preço único: sem linha de tecido. grupoTela diz a lista de trama do anúncio
+// (sem grupo = "Escolha a Corda Náutica (MTS):"; MTS_FIB = "Escolha a Fibra Sintética (MTS):"; MTS_CDO = "Escolha o Cordão Torcido (MTS):"). Madeira (cumaru) fixa.
+const MTS_P = (nome, arq, o = {}) => ({ nome, sobre: 'Mestre Artesão', marca: 'mts', glb: 'mts/modelos/' + arq + '.glb', tituloMetal: 'Alumínio', artigoMetal: 'o alumínio', semLinha: true, pintado: true, ...o, partes: { TECIDO: 'tecido', PALHA: 'palha', ACO: 'metal', MADEIRA: 'madeira', PRETO: 'preto', VIDRO: 'vidro', ...(o.partes || {}) } });
+const MTS_FIB = { grupoTela: 'fibra', tituloTela: 'Fibra sintética ', artigoTela: 'a fibra' }, MTS_CDO = { grupoTela: 'cordao', tituloTela: 'Cordão torcido ', artigoTela: 'o cordão' };
+// MTS-FIM-C
 export const PRODUTOS = {
   /*BRU-INI*/
   'bru-cadeira-alianca': BRU_P('Cadeira Aliança', 'cadeira-alianca', { semTecido: /^Couro natural/ }),
@@ -313,6 +318,19 @@ export const PRODUTOS = {
   'sv-aparador-san-marino-laminado': SV_P('Aparador San Marino Laminado', 'aparador-san-marino-laminado', { madeiras: SV5 }),
   'sv-mesa-columbia-laminada': SV_P('Mesa de Jantar Colúmbia Laminada', 'mesa-columbia-laminada-210', { madeiras: SV5, tamanhos: [140, 160, 180, 210], tamanhoBloco: 210, glbTam: [140, 160, 180, 210].map(w => 'sv/modelos/mesa-columbia-laminada-' + w + '.glb') }),
   'sv-mesa-columbia-vidro': SV_P('Mesa de Jantar Colúmbia Vidro', 'mesa-columbia-vidro', { madeiras: SV5, corCupula: '#ECE9E1' }),
+  // MTS-INI Mestre Artesão (T-265, 22/12/2026): peças tiradas dos blocos de linha do perfil da fábrica na 3D Warehouse, cada uma conferida com a foto do anúncio
+  // lote 1: linha Évora (toda em alumínio) e cadeiras Doha (fibra sintética)
+  'mts-mesa-lateral-evora': MTS_P('Mesa Lateral Évora', 'mesa-lateral-evora'),   // 50 × 50 × 50 cm
+  'mts-aparador-evora': MTS_P('Aparador Évora', 'aparador-evora'),   // 130 × 50 × 80 cm
+  'mts-mesa-de-centro-evora': MTS_P('Mesa de Centro Évora', 'mesa-de-centro-evora'),   // 85 × 60 × 35 cm
+  'mts-banco-evora': MTS_P('Banco Évora', 'banco-evora'),   // 120 × 40 × 44 cm
+  'mts-poltrona-evora': MTS_P('Poltrona Évora', 'poltrona-evora'),   // 65 × 60 × 87 cm
+  'mts-namoradeira-evora': MTS_P('Banco Namoradeira Évora', 'namoradeira-evora'),   // 130 × 60 × 87 cm
+  'mts-espreguicadeira-evora-ripada': MTS_P('Espreguiçadeira Évora Ripada', 'espreguicadeira-evora-ripada'),
+  'mts-espreguicadeira-evora-estofada': MTS_P('Espreguiçadeira Évora Estofada', 'espreguicadeira-evora-estofada'),
+  'mts-cadeira-doha-com-braco': MTS_P('Cadeira Doha Com Braço', 'cadeira-doha-com-braco', MTS_FIB),
+  'mts-cadeira-doha-sem-braco': MTS_P('Cadeira Doha Sem Braço', 'cadeira-doha-sem-braco', MTS_FIB),   // 47 × 59 × 80 cm
+  // MTS-FIM
   // KF Mobiliário (T-118): catálogo próprio em kf/catalogo.js. Piloto: Sofá Portos.
   // O bloco "KF - Sofá Alva" da Warehouse NÃO é o do anúncio (Matheus, 12/11/2026) — não usar.
   'kf-flow-poltrona': { nome: 'Poltrona Flow', sobre: 'KF Mobiliário', marca: 'kf', glb: 'kf/modelos/flow-poltrona.glb',
