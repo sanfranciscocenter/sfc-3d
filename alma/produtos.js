@@ -367,6 +367,10 @@ export const PRODUTOS = {
   // tampo de madeira (cumaru fixo): mesma peça do bloco de alumínio ripado, com o tampo (retangular) ou as ripas (redonda) em madeira
   'mts-mesa-boston-redonda-6-lugares-madeira': MTS_P('Mesa Boston Tampo Ripado 6 Lugares', 'mesa-boston-redonda-6-lugares-madeira'),   // Ø 130 × 75 cm
   'mts-mesa-boston-retangular-6-lugares-madeira': MTS_P('Mesa Boston Retangular 6 Lugares Madeira', 'mesa-boston-retangular-6-lugares-madeira'),   // 180 × 90 × 75 cm
+  // lote 6: linha Diva. O bloco não traz pés nem aro de alumínio: o 3D grava tecido e fibra; o alumínio fica na página. Trama aberta aproximada
+  'mts-sofa-chaise-diva-100': MTS_P('Sofá Chaise Diva 100', 'sofa-chaise-diva-100', MTS_FIB),   // Ø 100 × 75 cm
+  'mts-chaise-diva-120': MTS_P('Chaise Diva 120', 'chaise-diva-120', MTS_FIB),   // Ø 120 × 73 cm
+  'mts-sofa-chaise-diva-160': MTS_P('Sofá Chaise Diva 160', 'sofa-chaise-diva-160', MTS_FIB),   // Ø 160 × 81 cm
   // MTS-FIM
   // KF Mobiliário (T-118): catálogo próprio em kf/catalogo.js. Piloto: Sofá Portos.
   // O bloco "KF - Sofá Alva" da Warehouse NÃO é o do anúncio (Matheus, 12/11/2026) — não usar.
