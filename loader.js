@@ -320,6 +320,10 @@
     ...Object.fromEntries([['poltrona-recosto', 'vel-recosto-poltrona'], ['pufe-arena', 'vel-arena-pufe']].map(([u, p]) => ['/' + u, { pagina: 'produto.html', params: 'p=' + p, derivacao: 208, sel: { acabamento: 'Escolha o tecido (VEL):' } }])),
     '/pufe-girassol': { pagina: 'produto.html', params: 'p=vel-girassol-pufe', derivacao: 208, semPreco: true, sel: { acabamento: 'Escolha o tecido (VEL):' } },
     ...Object.fromEntries(['casulo', 'meandro', 'recanto'].map(u => ['/pufe-' + u, { pagina: 'produto.html', params: 'p=vel-' + u + '-pufe', derivacao: 208, tamanho: 2, sel: { acabamento: 'Escolha o tecido (VEL):' } }])),
+    // lote 5 (22/12/2026): Quartzo (Modelo na página) e sofás inteiros; Meia-Lua tem medida única
+    '/poltrona-quartzo': { pagina: 'produto.html', params: 'p=vel-quartzo-poltrona', derivacao: 208, semPreco: true, sel: { acabamento: 'Escolha o tecido (VEL):' } },
+    '/sofa-meia-lua': { pagina: 'produto.html', params: 'p=vel-meia-lua-sofa', derivacao: 208, sel: { acabamento: 'Escolha o tecido (VEL):' } },
+    ...Object.fromEntries(['albion', 'plano', 'casulo', 'ondina'].map(u => ['/sofa-' + u, { pagina: 'produto.html', params: 'p=vel-' + u + '-sofa', derivacao: 208, tamanho: 2, sel: { acabamento: 'Escolha o tecido (VEL):' } }])),
     // Ateliê Ipê: tecido + cor da madeira, linhas de preço na derivação 208
     ...Object.fromEntries(['cadeira-calice', 'cadeira-folhagem', 'poltrona-bruma', 'poltrona-talhe',
       // demais anúncios reativados em 25/11/2026 (T-160); ficam SEM 3D, por decisão de Matheus (a fábrica não tem o bloco): banqueta-cipo-estofada, cadeira-crescente, cadeira-aragem
