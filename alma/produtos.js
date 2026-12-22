@@ -1006,6 +1006,14 @@ export const PRODUTOS = {
   'cmb-sofa-mondara-reto-1-50-m': CMB_P('Sofá Mondo Reto', 'sofa-mondo'),
   'cmb-sofa-olvera-reto-1-50-m': CMB_P('Sofá Oliver Reto', 'sofa-oliver', { tamanhos: CMB_SOFA, recortaTam: { 150: { x: [-3.11, -1.55], z: [2.67, 3.71] }, 180: { x: [-0.83, 1.03], z: [2.67, 3.71] }, 210: { x: [-3.11, -0.95], z: [0.53, 1.57] }, 230: { x: [-0.39, 1.97], z: [0.53, 1.58] }, 260: { x: [-3.1, -0.45], z: [-1.55, -0.51] }, 280: { x: [0.25, 3.11], z: [-1.55, -0.51] }, 300: { x: [-1.65, 1.41], z: [-3.71, -2.67] } } }),
   'cmb-sofa-tamara-reto-1-50-m': CMB_P('Sofá Thomas Reto', 'sofa-thomas', { tamanhos: CMB_SOFA, recortaTam: { 150: { x: [-5.07, -3.51], z: [0.68, 1.68] }, 180: { x: [-2.53, -0.68], z: [0.68, 1.68] }, 210: { x: [0.03, 2.19], z: [0.69, 1.68] }, 230: { x: [2.68, 5.03], z: [0.68, 1.68] }, 260: { x: [-5.07, -2.41], z: [-1.68, -0.68] }, 280: { x: [-1.73, 1.13], z: [-1.68, -0.68] }, 300: { x: [2.02, 5.07], z: [-1.68, -0.68] } } }),
+  // CMB-T269-INI (22/12/2026): blocos públicos da 3D Warehouse convertidos com o papel no nome do material (TECIDO, MADEIRA, PRETO)
+  'cmb-poltrona-giuliara': CMB_P('Poltrona Giulia', 'poltrona-giulia', { mais: [[/^PRETO$/, 'preto']] }),
+  'cmb-poltrona-senzia': CMB_P('Poltrona Senz', 'poltrona-senz'),
+  'cmb-poltrona-drevia': CMB_P('Poltrona Dream', 'poltrona-dream'),
+  'cmb-pufe-lunara': CMB_P('Pufe Luna', 'pufe-luna', { mais: [[/^PRETO$/, 'preto']] }),
+  'cmb-pufe-serrana': CMB_P('Pufe Serra', 'pufe-serra'),
+  'cmb-pufe-classena': CMB_P('Pufe Class', 'pufe-class', { mais: [[/^PRETO$/, 'preto']] }),
+  // CMB-T269-FIM
   // ---------- Buriti, sofás cujo bloco da fábrica é a mesma configuração do anúncio. Largura: o miolo estica entre os
   // braços (peças com menos de 50 cm, como almofadas e pés, só se deslocam). BUR_REGRAS classifica os materiais. ----------
   'bur-sofa-sonata': { nome: 'Sofá Sonata', sobre: 'Buriti', marca: 'bur', glb: 'bur/modelos/sofa-sonata.glb', texMadeira: 'kf/madeiras/imbuia.jpg', partes: { '*': 'tecido' }, regras: BUR_REGRAS, tamanhos: [200,220,240,260,280], tamanhoBloco: 280, estica: { base: 2.78, braco: 0.25, rigido: 0.5, porMalha: true } },
