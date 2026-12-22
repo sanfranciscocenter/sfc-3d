@@ -106,7 +106,7 @@
     '/banco-camboinhas-com-ratan-essencial': { pagina: 'produto.html', params: 'p=lit-banco-camboinhas-ratan', derivacao: 208, sel: { acabamento: 'Escolha o tecido (LG):', madeira: 'Escolha a madeira (LG):', tela: 'Escolha a tela de ratan (LG):' } },
     // Ancezki (15/11/2026): linha do tecido na derivação 208; madeira maciça, lâmina e cor do metal como personalização
     '/cadeira-moa': { pagina: 'produto.html', params: 'p=anc-cadeira-moa', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', madeira: 'Escolha a madeira (ANC):' } },
-    '/cadeira-emy': { pagina: 'produto.html', params: 'p=anc-cadeira-emy', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
+    '/cadeira-emy': { pagina: 'produto.html', params: 'p=anc-cadeira-emy', derivacao: 208, semPreco: true, sel: { acabamento: 'Escolha o tecido (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
     '/poltrona-hug': { pagina: 'produto.html', params: 'p=anc-poltrona-hug', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
     '/poltrona-hana': { pagina: 'produto.html', params: 'p=anc-poltrona-hana', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', madeira: 'Escolha a lâmina (ANC):' } },
     '/banqueta-hellenia': { pagina: 'produto.html', params: 'p=anc-banqueta-hellenia', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', madeira: 'Escolha a lâmina (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
@@ -115,7 +115,7 @@
     '/poltrona-aloe': { pagina: 'produto.html', params: 'p=anc-poltrona-aloe', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):' } },
     '/banqueta-revea': { pagina: 'produto.html', params: 'p=anc-banqueta-revea', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', madeira: 'Escolha a lâmina (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
     '/poltrona-revea-media': { pagina: 'produto.html', params: 'p=anc-poltrona-revea-media', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', madeira: 'Escolha a lâmina (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
-    '/poltrona-assai': { pagina: 'produto.html', params: 'p=anc-poltrona-assai', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
+    '/poltrona-assai': { pagina: 'produto.html', params: 'p=anc-poltrona-assai', derivacao: 208, semPreco: true, sel: { acabamento: 'Escolha o tecido (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
     '/poltrona-hellenia-compacta': { pagina: 'produto.html', params: 'p=anc-poltrona-hellenia-compacta', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', madeira: 'Escolha a lâmina (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
     '/poltrona-moon': { pagina: 'produto.html', params: 'p=anc-poltrona-moon', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', madeira: 'Escolha a lâmina (ANC):' } },
     '/poltrona-franti': { pagina: 'produto.html', params: 'p=anc-poltrona-franti', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', madeira: 'Escolha a madeira (ANC):' } },
@@ -125,7 +125,7 @@
     '/poltrona-guyra-lamina': { pagina: 'produto.html', params: 'p=anc-poltrona-guyra-lamina', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', madeira: 'Escolha a lâmina (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
     '/poltrona-guyra-estofada': { pagina: 'produto.html', params: 'p=anc-poltrona-guyra-estofada', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
     '/poltrona-andorinha': { pagina: 'produto.html', params: 'p=anc-poltrona-andorinha', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
-    '/poltrona-lea': { pagina: 'produto.html', params: 'p=anc-poltrona-lea', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', madeira: 'Escolha a lâmina (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
+    '/poltrona-lea': { pagina: 'produto.html', params: 'p=anc-poltrona-lea', derivacao: 208, semPreco: true, sel: { acabamento: 'Escolha o tecido (ANC):', madeira: 'Escolha a lâmina (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
     '/cadeira-de-escritorio-istmo-ancezki': { pagina: 'produto.html', params: 'p=anc-cadeira-de-escritorio-istmo', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
     '/puff-ginko': { pagina: 'produto.html', params: 'p=anc-puff-ginko', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):' } },
     '/mesa-lateral-ginko': { pagina: 'produto.html', params: 'p=anc-mesa-lateral-ginko', sel: { madeira: 'Escolha a lâmina (ANC):' } },
@@ -147,7 +147,7 @@
     // blocos convertidos do Collada da fábrica (sem GLB no perfil)
     '/poltrona-deva': { pagina: 'produto.html', params: 'p=anc-poltrona-deva', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', madeira: 'Escolha a lâmina (ANC):' } },
     '/poltrona-alix': { pagina: 'produto.html', params: 'p=anc-poltrona-alix', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', madeira: 'Escolha a lâmina (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
-    '/poltrona-ceres': { pagina: 'produto.html', params: 'p=anc-poltrona-ceres', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', madeira: 'Escolha a lâmina (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
+    '/poltrona-ceres': { pagina: 'produto.html', params: 'p=anc-poltrona-ceres', derivacao: 208, semPreco: true, sel: { acabamento: 'Escolha o tecido (ANC):', madeira: 'Escolha a lâmina (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
     '/poltrona-hellenia-media': { pagina: 'produto.html', params: 'p=anc-poltrona-hellenia-media', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', madeira: 'Escolha a lâmina (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
     '/poltrona-verena': { pagina: 'produto.html', params: 'p=anc-poltrona-verena', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', madeira: 'Escolha a lâmina (ANC):' } },
     '/puff-verena': { pagina: 'produto.html', params: 'p=anc-puff-verena', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', madeira: 'Escolha a lâmina (ANC):' } },
@@ -167,20 +167,20 @@
     '/cadeira-raizes-lamina': { pagina: 'produto.html', params: 'p=anc-cadeira-raizes-lamina', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', madeira: 'Escolha a lâmina (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
     '/cadeira-horus-sem-braco': { pagina: 'produto.html', params: 'p=anc-cadeira-horus-sem-braco', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', madeira: 'Escolha a madeira (ANC):' } },
     '/cadeira-horus-com-braco': { pagina: 'produto.html', params: 'p=anc-cadeira-horus-com-braco', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', madeira: 'Escolha a madeira (ANC):' } },
-    '/cadeira-de-escritorio-ammie-ancezki': { pagina: 'produto.html', params: 'p=anc-cadeira-de-escritorio-ammie', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
-    '/cadeira-de-escritorio-liz-ancezki': { pagina: 'produto.html', params: 'p=anc-cadeira-de-escritorio-liz', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
-    '/cadeira-de-escritorio-liv-ancezki': { pagina: 'produto.html', params: 'p=anc-cadeira-de-escritorio-liv', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
+    '/cadeira-de-escritorio-ammie-ancezki': { pagina: 'produto.html', params: 'p=anc-cadeira-de-escritorio-ammie', derivacao: 208, semPreco: true, sel: { acabamento: 'Escolha o tecido (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
+    '/cadeira-de-escritorio-liz-ancezki': { pagina: 'produto.html', params: 'p=anc-cadeira-de-escritorio-liz', derivacao: 208, semPreco: true, sel: { acabamento: 'Escolha o tecido (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
+    '/cadeira-de-escritorio-liv-ancezki': { pagina: 'produto.html', params: 'p=anc-cadeira-de-escritorio-liv', derivacao: 208, semPreco: true, sel: { acabamento: 'Escolha o tecido (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
     '/cadeira-de-escritorio-veneza-presidente-ancezki': { pagina: 'produto.html', params: 'p=anc-cadeira-de-escritorio-veneza-presidente', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):' } },
     '/cadeira-liz': { pagina: 'produto.html', params: 'p=anc-cadeira-liz', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
-    '/cadeira-suzi': { pagina: 'produto.html', params: 'p=anc-cadeira-suzi', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
-    '/cadeira-de-escritorio-bosco-presidente-ancezki': { pagina: 'produto.html', params: 'p=anc-cadeira-de-escritorio-bosco-presidente', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', madeira: 'Escolha a madeira (ANC):' } },
-    '/cadeira-de-escritorio-bosco-diretor-ancezki': { pagina: 'produto.html', params: 'p=anc-cadeira-de-escritorio-bosco-diretor', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', madeira: 'Escolha a madeira (ANC):' } },
-    '/cadeira-de-escritorio-cedrus-ancezki': { pagina: 'produto.html', params: 'p=anc-cadeira-de-escritorio-cedrus', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', madeira: 'Escolha a madeira (ANC):' } },
+    '/cadeira-suzi': { pagina: 'produto.html', params: 'p=anc-cadeira-suzi', derivacao: 208, semPreco: true, sel: { acabamento: 'Escolha o tecido (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
+    '/cadeira-de-escritorio-bosco-presidente-ancezki': { pagina: 'produto.html', params: 'p=anc-cadeira-de-escritorio-bosco-presidente', derivacao: 208, semPreco: true, sel: { acabamento: 'Escolha o tecido (ANC):', madeira: 'Escolha a madeira (ANC):' } },
+    '/cadeira-de-escritorio-bosco-diretor-ancezki': { pagina: 'produto.html', params: 'p=anc-cadeira-de-escritorio-bosco-diretor', derivacao: 208, semPreco: true, sel: { acabamento: 'Escolha o tecido (ANC):', madeira: 'Escolha a madeira (ANC):' } },
+    '/cadeira-de-escritorio-cedrus-ancezki': { pagina: 'produto.html', params: 'p=anc-cadeira-de-escritorio-cedrus', derivacao: 208, semPreco: true, sel: { acabamento: 'Escolha o tecido (ANC):', madeira: 'Escolha a madeira (ANC):' } },
     '/poltrona-bliss': { pagina: 'produto.html', params: 'p=anc-poltrona-bliss', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
     '/poltrona-bliss-plus': { pagina: 'produto.html', params: 'p=anc-poltrona-bliss-plus', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
     '/poltrona-caja': { pagina: 'produto.html', params: 'p=anc-poltrona-caja', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', madeira: 'Escolha a madeira (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
     '/poltrona-carte': { pagina: 'produto.html', params: 'p=anc-poltrona-carte', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', madeira: 'Escolha a lâmina (ANC):' } },
-    '/poltrona-emy': { pagina: 'produto.html', params: 'p=anc-poltrona-emy', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
+    '/poltrona-emy': { pagina: 'produto.html', params: 'p=anc-poltrona-emy', derivacao: 208, semPreco: true, sel: { acabamento: 'Escolha o tecido (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
     '/poltrona-liora': { pagina: 'produto.html', params: 'p=anc-poltrona-liora', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', madeira: 'Escolha a lâmina (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
     '/poltrona-pariisi': { pagina: 'produto.html', params: 'p=anc-poltrona-pariisi', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', madeira: 'Escolha a lâmina (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
     '/poltrona-peg': { pagina: 'produto.html', params: 'p=anc-poltrona-peg', derivacao: 208, sel: { acabamento: 'Escolha o tecido (ANC):', madeira: 'Escolha a lâmina (ANC):', metal: 'Escolha a cor do metal (ANC):' } },
@@ -340,7 +340,7 @@
     ...Object.fromEntries([['sofa-plato', 'plato-sofa'], ['sofa-plato-duplo', 'plato-duplo-sofa'], ['sofa-cama-retilineo', 'retilineo-sofa-cama']].map(([u, p]) => ['/' + u, { pagina: 'produto.html', params: 'p=vel-' + p, derivacao: 208, sel: { acabamento: 'Escolha o tecido (VEL):' } }])),
     // lote 10 (22/12/2026): retrátil, modular de módulos iguais e cadeiras
     ...Object.fromEntries([['sofa-quartzo-retratil', 'quartzo-retratil-sofa'], ['sofa-galeria', 'galeria-sofa']].map(([u, p]) => ['/' + u, { pagina: 'produto.html', params: 'p=vel-' + p, derivacao: 208, tamanho: 2, sel: { acabamento: 'Escolha o tecido (VEL):' } }])),
-    ...Object.fromEntries([['cadeira-nacar', 'nacar-cadeira'], ['cadeira-facetta', 'facetta-cadeira'], ['cadeira-campanula', 'campanula-cadeira']].map(([u, p]) => ['/' + u, { pagina: 'produto.html', params: 'p=vel-' + p, derivacao: 208, sel: { acabamento: 'Escolha o tecido (VEL):' } }])),
+    ...Object.fromEntries([['cadeira-nacar', 'nacar-cadeira'], ['cadeira-facetta', 'facetta-cadeira', { semPreco: true }], ['cadeira-campanula', 'campanula-cadeira', { semPreco: true }]].map(([u, p, c]) => ['/' + u, { pagina: 'produto.html', params: 'p=vel-' + p, derivacao: 208, sel: { acabamento: 'Escolha o tecido (VEL):' }, ...c }])),   // semPreco: a base fica na página e muda o preço
     // Seiva (T-264, 22/12/2026): preço único (sem derivacao); tecido, madeira e metal são personalizações; tamanho em cartões (derivação 187)
     ...Object.fromEntries((() => {
       const T = 'Escolha o tecido (SV):', M3 = 'Escolha a madeira (SV3):', M5 = 'Escolha a madeira (SV):';
@@ -507,7 +507,7 @@
       'banqueta-arcada', 'banqueta-alada', 'banqueta-malha', 'banqueta-enlace', 'banqueta-moldura', 'banqueta-laco', 'banqueta-contorno', 'banqueta-cipo', 'banqueta-seixo',
       'cadeira-alada', 'cadeira-enlace', 'cadeira-sinuosa', 'cadeira-afago', 'cadeira-trelica', 'cadeira-laco', 'cadeira-veleira', 'cadeira-elo', 'cadeira-cipo', 'cadeira-cipo-estofada', 'cadeira-seixo', 'cadeira-plisse', 'cadeira-totem', 'cadeira-arcada',
       'poltrona-repouso', 'poltrona-regaco', 'poltrona-esquadro', 'poltrona-cipo', 'poltrona-orbita', 'poltrona-tora-fixa']
-      .map(u => ['/' + u, { pagina: 'produto.html', params: 'p=ipe-' + u, derivacao: 208, sel: { acabamento: 'Escolha o tecido (IPE):', madeira: 'Escolha a cor da madeira (IPE):' } }])),
+      .map(u => ['/' + u, { pagina: 'produto.html', params: 'p=ipe-' + u, derivacao: 208, sel: { acabamento: 'Escolha o tecido (IPE):', madeira: 'Escolha a cor da madeira (IPE):' }, ...(['banqueta-malha', 'banqueta-moldura', 'banqueta-contorno'].includes(u) && { semPreco: true }) }])),   // semPreco: a altura fica na página e muda o preço
     // Ateliê Ipê, mesas de jantar (T-253, 21/12/2026): 208 = tampo (madeira, combinado, orgânico), tamanho em cartão com nome e cor da madeira
     ...Object.fromEntries('tangram estribo ogiva ilhos garca'.split(' ').map(n => ['/mesa-de-jantar-' + n, { pagina: 'produto.html', params: 'p=ipe-mesa-de-jantar-' + n, derivacao: 208, cartoes: true, sel: { madeira: 'Escolha a cor da madeira (IPE):' } }])),
     // Vindima: tecido e couro em personalizações separadas (a linha de preço diz qual vale), telas, madeira e,
