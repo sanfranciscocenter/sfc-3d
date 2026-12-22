@@ -79,6 +79,24 @@ const ZOM_ORG = {
 const ZOM_SUAVE = Q => Q.flatMap((b, i) => { const n = Q.length, a = Q[(i + n - 1) % n], c = Q[(i + 1) % n], d = Q[(i + 2) % n]; return [0, 1, 2, 3].map(k => { const t = k / 4; return [0, 1].map(m => 0.5 * (2 * b[m] + (c[m] - a[m]) * t + (2 * a[m] - 5 * b[m] + 4 * c[m] - d[m]) * t * t + (3 * b[m] - a[m] - 3 * c[m] + d[m]) * t ** 3)); }); });
 // Jirau: pontas levemente cavadas e cantos redondos, pela foto (cavado de 3 cm e raio de 5 cm supostos)
 const ZOM_CONC = [[1, 1], [-1, 1], [-1, -1], [1, -1]].flatMap(([sx, sz], q) => { const c = Array.from({ length: 9 }, (_, i) => { const t = i * Math.PI / 16; return [sx * (0.479 + 0.021 * Math.cos(t)), sz * (0.458 + 0.042 * Math.sin(t))]; }), l = Array.from({ length: 5 }, (_, i) => { const z = 0.4 - i * 0.1; return [sx * (0.4995 - 0.0125 * (1 - (z / 0.46) ** 2)), sz * z]; }); return q % 2 ? [...c.reverse(), ...l.slice(0, 4)] : [...l.reverse(), ...c]; });
+// ---------- Ateliê Ipê, mesas de jantar (T-253, 21/12/2026) ----------
+// tipos de tampo (derivação "Tampo" do anúncio): m = madeira maciça em réguas, c = combinado (moldura maciça em meia-esquadria e centro em lâmina), o = madeira orgânico.
+// Seção e contorno medidos no bloco (madeira 240 x 120, combinado 220 x 120, orgânico 250 x 105). Altura da grade do anúncio: 76 cm; combinado 79 cm.
+// Suposto, porque o anúncio não informa: a base acompanha o comprimento do tampo em proporção; réguas de 6 a 10 cm (pela foto).
+// contorno suavizado de volta à caixa de 1 x 1 (a curva passa um pouco dos pontos)
+const IPE_CAIXA = Q => { const xs = Q.map(q => q[0]), zs = Q.map(q => q[1]), ax = Math.min(...xs), bx = Math.max(...xs), az = Math.min(...zs), bz = Math.max(...zs); return Q.map(q => [(q[0] - (ax + bx) / 2) / (bx - ax), (q[1] - (az + bz) / 2) / (bz - az)]); };
+const IPE_MESA_T = {
+  nomes: { m: 'Tampo de madeira', c: 'Tampo combinado', o: 'Tampo de madeira orgânico' }, altura: { m: 0.76, c: 0.79, o: 0.76 }, forma: { re: 4.65, rc: 0.067, sl: 0.039 }, moldura: 0.15, cor: 'Noce',
+  // fator de cor por madeira, base e face de cima do tampo, calibrado para o 3D sair na cor média da amostra do anúncio (a luz do estúdio clareia a base e escurece e satura a face de cima)
+  cores: { 'Black Wood': { base: [0.74, 0.68, 0.48], topo: [5.3, 5.2, 5.0] }, 'Nogueira': { base: [0.79, 0.73, 0.53], topo: [3.6, 4.9, 5.0] }, 'Mel': { base: [0.81, 0.79, 0.65], topo: [2.27, 2.90, 3.97] }, 'Noce': { base: [0.81, 0.79, 0.67], topo: [2.36, 2.84, 3.85] }, 'Champagne': { base: [0.81, 0.79, 0.69], topo: [2.24, 2.44, 2.86] }, 'Ébano': { base: [0.79, 0.73, 0.55], topo: [5.4, 5.3, 4.7] } },
+  tampo: { m: { esp: 0.035, perfil: [[0.022, 0.035], [0, 0.030], [0, 0.020], [0.027, 0]] }, c: { esp: 0.065, perfil: [[0.08, 0.065], [0.009, 0.056], [0, 0.043], [0.004, 0.033], [0.145, 0]] }, o: { esp: 0.035, perfil: [[0.06, 0.035], [0, 0.023], [0, 0.012], [0.06, 0]] } },
+  org: IPE_CAIXA(ZOM_SUAVE([[0.481,0.014],[0.468,0.088],[0.452,0.158],[0.412,0.286],[0.398,0.317],[0.364,0.361],[0.251,0.413],[0.156,0.444],[0.061,0.469],[-0.035,0.487],[-0.13,0.497],[-0.226,0.5],[-0.257,0.49],[-0.289,0.465],[-0.321,0.433],[-0.35,0.392],[-0.378,0.344],[-0.427,0.23],[-0.447,0.164],[-0.464,0.094],[-0.478,0.02],[-0.496,-0.137],[-0.5,-0.218],[-0.499,-0.316],[-0.484,-0.375],[-0.372,-0.434],[-0.28,-0.463],[-0.187,-0.483],[-0.093,-0.496],[0,-0.5],[0.093,-0.496],[0.186,-0.484],[0.279,-0.463],[0.372,-0.434],[0.484,-0.375],[0.499,-0.317],[0.5,-0.22],[0.497,-0.141]]))
+};
+const IPE_M8 = 'm180x100 m200x100 m220x105 m240x110 m270x110 c220x120 c260x120 c300x120';
+// tams = tipo + comprimento x profundidade de cada tamanho do anúncio; base = comprimento do tampo sob o qual a base foi desenhada no bloco; o.fundoBase = idem na profundidade (mesa de quatro pés)
+const IPE_MESA = (arq, nome, tams, base, o = {}) => { const t = tams.split(' ').map(s => [s[0], ...s.slice(1).split('x').map(Number)]); return ['ipe-mesa-de-jantar-' + arq, { nome: 'Mesa de Jantar ' + nome, sobre: 'Ateliê Ipê', marca: 'ipe', glb: 'ipe/modelos/mesa-de-jantar-' + arq + '.glb', partes: { MADEIRA: 'madeira', PRETO: 'preto', '*': 'madeira' }, tituloMadeira: 'Cor da madeira', artigoMadeira: 'a cor da madeira',
+  tamanhos: t.map(x => x[1]), fundos: t.map(x => x[2]), tamanhoNomes: t.map(x => x[1] + ' cm x ' + Math.round(IPE_MESA_T.altura[x[0]] * 100) + ' cm x ' + x[2] + ' cm (L x A x P)'), tamanhoRotulos: t.map(x => x[1] + ' × ' + x[2] + ' cm'),
+  estica: { base, braco: 0.02, rigido: o.rigido || 0.3 }, mesa: { ...IPE_MESA_T, tipos: t.map(x => x[0]), ganho: [2.0, 1.95, 1.85], tom: 0.1, abre: Math.max(0, t.findIndex(x => x[0] === 'm' && x[1] === 240)), fundoBase: o.fundoBase || 0, gira: !!o.gira, ...(o.cor ? { cor: o.cor } : {}) } }]; };
 const ZOM_39 = Object.fromEntries([
   ZOM_N(['Terreiro', 'terreiro'], { abre: 'madeira', mad: 'Jequitibá Natural' }, { ...ZOM_M('160x90 180x90 200x90 220x100 240x110 260x110 274x110 300x110'), laminas: ['cj', 'eb', 'la'], tamanhoBloco: 240, partes: { PERNA: 'madeira' }, estica: { base: 2.4, braco: 0.4, rigido: 0.5 }, esticaZ: { base: 1.2, braco: 0.4, rigido: 0.3 }, tampoGerado: { ...ZOM_LAJE, veio: 2 } }),
   ZOM_N(['Casarão', 'casarao'], { abre: 'madeira', mad: 'Jequitibá Natural', bordas: true, canto: true, so: ZOM_NOG, sem: ['vidro|nc', 'marm|nc', 'ts|nc'] }, { ...ZOM_M('220x110 240x120 260x120 274x120 300x120 320x120 350x120 400x120 450x120'), laminas: ZOM_L4, tamanhoBloco: 240, tamanhoAbre: 300, veioEmPe: true, glbTam: [0, 0, 0, 1, 1, 1, 1, 1, 1].map(i => 'zom/modelos/mesa-de-jantar-casarao' + (i ? '-3' : '') + '.glb'), tampoGerado: ZOM_A(0.056) }),
@@ -199,10 +217,6 @@ export const PRODUTOS = {
   'bru-mesa-lateral-rodio': BRU_P('Mesa Lateral Ródio', 'mesa-lateral-rodio', { laminas: ['recouro'] }),
   
 /*BRU-FIM*/
-  // Velluto (T-257): tecido pela personalização "Escolha o tecido (VEL):", linhas na derivação 208, tamanho em cartões. Catálogo em vel/catalogo.js.
-  // Sofá Ônix: bloco de 281 × 75 × 95 cm gravado na medida do anúncio (276 × 77 × 90). TECIDO = corpo; PALHA, COURO e CUPULA = as três almofadas bola
-  // (mesmo revestimento do sofá); PRETO, ACO e INOX = sapatas. 206 e 226 cm acompanham 2 almofadas (a da direita não aparece); 256 e 276 cm, 3.
-  'vel-onix-sofa': { nome: 'Sofá Ônix', sobre: 'Velluto', marca: 'vel', glb: 'vel/modelos/sofa-onix.glb', partes: { TECIDO: 'tecido', PALHA: 'tecido', COURO: 'tecido', CUPULA: 'tecido', PRETO: 'preto', ACO: 'preto', INOX: 'preto' }, tamanhos: [206, 226, 256, 276], tamanhoBloco: 276, estica: { base: 2.76, braco: 0.6, rigido: 0.3, porMalha: true }, ocultaEm: { 206: ['#5'], 226: ['#5'] } },
   // KF Mobiliário (T-118): catálogo próprio em kf/catalogo.js. Piloto: Sofá Portos.
   // O bloco "KF - Sofá Alva" da Warehouse NÃO é o do anúncio (Matheus, 12/11/2026) — não usar.
   'kf-flow-poltrona': { nome: 'Poltrona Flow', sobre: 'KF Mobiliário', marca: 'kf', glb: 'kf/modelos/flow-poltrona.glb',
@@ -633,6 +647,14 @@ export const PRODUTOS = {
     // Banqueta Cipó Estofada, Cadeira Crescente e Cadeira Aragem ficam sem 3D (a fábrica não tem o bloco; modelos montados de outro bloco foram descartados por Matheus em 26/11/2026)
     // PALHA = tela do encosto: nestes blocos a trama é geometria de verdade (fios), por isso recebe a cor lisa de palha ('forro') em vez da textura vazada
     .map(([arq, nome]) => ['ipe-' + arq, { nome, sobre: 'Ateliê Ipê', marca: 'ipe', glb: 'ipe/modelos/' + arq + '.glb', partes: { TECIDO: 'tecido', MADEIRA: 'madeira', PALHA: 'forro', PRETO: 'preto', ACO: 'aco' } }])),
+  // Mesas de jantar (T-253, 21/12/2026): o bloco traz só a base; o tampo é gerado na página no tipo e na medida do anúncio.
+  ...Object.fromEntries([
+    IPE_MESA('tangram', 'Tangram', IPE_M8, 2.2, { cor: 'Champagne' }),
+    IPE_MESA('estribo', 'Estribo', 'm180x100 m200x100 m220x105 m240x110 m270x110', 2.4, { cor: 'Nogueira' }),
+    IPE_MESA('ogiva', 'Ogiva', 'm180x100 m200x100 m220x105 m240x110 o250x105', 2.5, { gira: true }),
+    IPE_MESA('ilhos', 'Ilhós', IPE_M8, 3.0, { rigido: 0.4 }),
+    IPE_MESA('garca', 'Garça', 'm180x100 m200x100 m220x105 m240x110', 2.4, { rigido: 0.5, fundoBase: 1.2 })
+  ]),
   'ipe-poltrona-talhe': { nome: 'Poltrona Talhe', sobre: 'Ateliê Ipê', marca: 'ipe', glb: 'ipe/modelos/talhe.glb', partes: { ...IPE_BASE } },
 
   // ---------- Vindima (catálogo em vnd/catalogo.js; blocos da fábrica reduzidos em vnd/modelos/) ----------
