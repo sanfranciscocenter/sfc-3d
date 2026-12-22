@@ -527,6 +527,34 @@ export const PRODUTOS = {
   'mts-chaise-jumbo': MTS_P('Chaise Jumbo', 'chaise-jumbo'),   // 90 × 182 × 76 cm
   'mts-poltrona-jumbo': MTS_P('Poltrona Jumbo', 'poltrona-jumbo'),   // 90 × 89 × 76 cm
   'mts-cadeira-leme': MTS_P('Cadeira Leme', 'cadeira-leme', MTS_FIB),   // 60 × 63 × 85 cm
+  // lote 12 (5ª rodada): Wana, Ária, Emília, Raízes, Voga, Tab e Soho (blocos .skp da biblioteca da fábrica)
+  'mts-cadeira-wana': MTS_P('Cadeira Wana', 'cadeira-wana'),   // 64 × 58 × 73 cm; corda em cor fixa
+  'mts-mesa-de-centro-wana-g': MTS_P('Mesa de Centro Wana G', 'mesa-de-centro-wana-g'),   // Ø 80 × 25 cm
+  'mts-modulo-puff-aria': MTS_P('Módulo Puff Ária', 'modulo-puff-aria'),   // 90 × 90 × 42 cm
+  'mts-poltrona-emilia': MTS_P('Poltrona Emília', 'poltrona-emilia', MTS_FIB),   // 75 × 71 × 75 cm
+  'mts-banqueta-raizes-corda': MTS_P('Banqueta Raízes em Corda Náutica', 'banqueta-raizes-corda'),   // 56 × 51 × 90 cm; corda em cor fixa
+  'mts-banqueta-raizes-tecido': MTS_P('Banqueta Raízes em Tecido', 'banqueta-raizes-tecido'),
+  'mts-banqueta-raizes-tela': MTS_P('Banqueta Raízes em Tela', 'banqueta-raizes-tela', { partes: { CUPULA: 'cupula' }, corCupula: '#6E7378' }),   // tela em cor fixa
+  'mts-cadeira-raizes-tecido': MTS_P('Cadeira Raízes em Tecido', 'cadeira-raizes-tecido'),   // 48 × 52 × 80 cm
+  'mts-cadeira-voga': MTS_P('Cadeira Voga', 'cadeira-voga', { partes: { CUPULA: 'cupula' }, corCupula: '#5B3B32' }),   // 56 × 65 × 81 cm; fitas do encosto em cor fixa
+  'mts-mesa-de-centro-voga': MTS_P('Mesa de Centro Voga', 'mesa-de-centro-voga'),   // 129 × 36 × 35 cm
+  'mts-espreguicadeira-voga': MTS_P('Espreguiçadeira Voga', 'espreguicadeira-voga', { partes: { CUPULA: 'cupula' }, corCupula: '#5B3B32' }),   // 80 × 191 cm; fitas em cor fixa
+  'mts-mesa-de-centro-tab-quadrada': MTS_P('Mesa de Centro Tab Quadrada', 'mesa-de-centro-tab-quadrada'),   // 53 × 53 × 35 cm
+  'mts-mesa-de-centro-tab-retangular': MTS_P('Mesa de Centro Retangular Tab', 'mesa-de-centro-tab-retangular'),   // 103 × 53 × 25 cm
+  'mts-mesa-de-centro-soho': MTS_P('Mesa de Centro Soho', 'mesa-de-centro-soho'),   // 90 × 90 × 28 cm
+  'mts-modulo-puff-soho': MTS_P('Módulo Pufe Soho', 'modulo-puff-soho'),   // 90 × 90 × 42 cm
+  'mts-modulo-puff-soho-com-madeira': MTS_P('Módulo Puff Soho Com Madeira', 'modulo-puff-soho-com-madeira'),
+  'mts-poltrona-modular-soho': MTS_P('Poltrona Modular Soho', 'poltrona-modular-soho'),   // 90 × 90 × 78 cm
+  'mts-sofa-modular-2-lugares-soho': MTS_P('Sofá Modular 2 Lugares Soho', 'sofa-modular-2-lugares-soho'),   // 180 × 90 × 78 cm
+  'mts-sofa-soho-2-lugares': MTS_P('Sofá Soho 2 Lugares', 'sofa-soho-2-lugares'),   // 220 × 90 × 78 cm
+  'mts-poltrona-wana': MTS_P('Poltrona Wana', 'poltrona-wana'),   // 86 × 81 cm; corda em cor fixa
+  'mts-sofa-wana-2-lugares': MTS_P('Sofá Wana 2 Lugares', 'sofa-wana-2-lugares'),   // 153 × 81 cm
+  'mts-sofa-wana-3-lugares': MTS_P('Sofá Wana 3 Lugares', 'sofa-wana-3-lugares'),   // 230 × 81 cm
+  'mts-poltrona-aria': MTS_P('Poltrona Ária', 'poltrona-aria'),   // 100 × 97 × 85 cm
+  'mts-sofa-2-lugares-aria': MTS_P('Sofá 2 Lugares Ária', 'sofa-2-lugares-aria'),   // 195 × 97 × 85 cm
+  'mts-sofa-2-lugares-aria-sem-braco': MTS_P('Sofá 2 Lugares Ária Sem Braço', 'sofa-2-lugares-aria-sem-braco'),   // 180 × 97 × 85 cm
+  'mts-cadeira-raizes-tela': MTS_P('Cadeira Raízes em Tela', 'cadeira-raizes-tela', { partes: { CUPULA: 'cupula' }, corCupula: '#6E7378' }),   // tela em cor fixa
+  'mts-sofa-modular-sem-braco-tab': MTS_P('Sofá Modular Sem Braço Tab', 'sofa-modular-sem-braco-tab'),   // 172 × 100 cm
   // MTS-FIM
   // AJ-INI marca AJ (T-266, 22/12/2026): um bloco por peça, conferido com a foto do anúncio
   'aj-cadeira-helena': AJ_P('Cadeira Helena', 'cadeira-helena'),
