@@ -387,6 +387,16 @@
       ].map(([url, u, sel]) => ['/' + url, { pagina: 'produto.html', params: 'p=mts-' + u, sel }]);
     })()),
     // MTS-FIM
+    // AJ-INI marca AJ (T-266, 22/12/2026): linha de preço = tecido (derivação 208); tecido, madeira e metal são personalizações
+    ...Object.fromEntries((() => {
+      const T = 'Escolha o tecido (AJ):', M = 'Escolha a madeira (AJ):', X = 'Escolha o metal (AJ):';
+      return [
+        // lote 1
+        ['cadeira-helena', { acabamento: T, metal: X }], ['cadeira-loop', { acabamento: T, metal: X }], ['cadeira-ivone', { acabamento: T, metal: X }], ['banqueta-ivone', { acabamento: T, metal: X }],
+        ['poltrona-vinicius', { acabamento: T, metal: X }], ['poltrona-livia', { acabamento: T, madeira: M }], ['poltrona-syrah', { acabamento: T, madeira: M }],
+      ].map(([url, sel, c]) => ['/' + url, { pagina: 'produto.html', params: 'p=aj-' + url, derivacao: 208, sel, ...c }]);
+    })()),
+    // AJ-FIM
     // Ateliê Ipê: tecido + cor da madeira, linhas de preço na derivação 208
     ...Object.fromEntries(['cadeira-calice', 'cadeira-folhagem', 'poltrona-bruma', 'poltrona-talhe',
       // demais anúncios reativados em 25/11/2026 (T-160); ficam SEM 3D, por decisão de Matheus (a fábrica não tem o bloco): banqueta-cipo-estofada, cadeira-crescente, cadeira-aragem
