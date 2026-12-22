@@ -87,8 +87,8 @@ const ZOM_CONC = [[1, 1], [-1, 1], [-1, -1], [1, -1]].flatMap(([sx, sz], q) => {
 const IPE_CAIXA = Q => { const xs = Q.map(q => q[0]), zs = Q.map(q => q[1]), ax = Math.min(...xs), bx = Math.max(...xs), az = Math.min(...zs), bz = Math.max(...zs); return Q.map(q => [(q[0] - (ax + bx) / 2) / (bx - ax), (q[1] - (az + bz) / 2) / (bz - az)]); };
 const IPE_MESA_T = {
   nomes: { m: 'Tampo de madeira', c: 'Tampo combinado', o: 'Tampo de madeira orgânico' }, altura: { m: 0.76, c: 0.79, o: 0.76 }, forma: { re: 4.65, rc: 0.067, sl: 0.039 }, moldura: 0.15, cor: 'Noce',
-  // fator de cor por madeira, base e face de cima do tampo, calibrado para o 3D sair na cor média da amostra do anúncio (a luz do estúdio clareia a base e escurece e satura a face de cima)
-  cores: { 'Black Wood': { base: [0.74, 0.68, 0.48], topo: [5.3, 5.2, 5.0] }, 'Nogueira': { base: [0.79, 0.73, 0.53], topo: [3.6, 4.9, 5.0] }, 'Mel': { base: [0.81, 0.79, 0.65], topo: [2.27, 2.90, 3.97] }, 'Noce': { base: [0.81, 0.79, 0.67], topo: [2.36, 2.84, 3.85] }, 'Champagne': { base: [0.81, 0.79, 0.69], topo: [2.24, 2.44, 2.86] }, 'Ébano': { base: [0.79, 0.73, 0.55], topo: [5.4, 5.3, 4.7] } },
+  // fator de cor por madeira, base e face de cima do tampo, calibrado para o 3D sair na cor média da amostra do anúncio (a luz do estúdio clareia a base e escurece e satura a face de cima); a base é acertada na vista Geral, pelas faces iluminadas, para o tom do tampo
+  cores: { 'Black Wood': { base: [1.09, 1.10, 0.99], topo: [5.3, 5.2, 5.0] }, 'Nogueira': { base: [0.78, 1.03, 1.03], topo: [3.6, 4.9, 5.0] }, 'Mel': { base: [0.56, 0.68, 0.86], topo: [2.27, 2.90, 3.97] }, 'Noce': { base: [0.56, 0.64, 0.80], topo: [2.36, 2.84, 3.85] }, 'Champagne': { base: [0.55, 0.58, 0.63], topo: [2.24, 2.44, 2.86] }, 'Ébano': { base: [1.11, 1.12, 0.93], topo: [5.4, 5.3, 4.7] } },
   tampo: { m: { esp: 0.035, perfil: [[0.022, 0.035], [0, 0.030], [0, 0.020], [0.027, 0]] }, c: { esp: 0.065, perfil: [[0.08, 0.065], [0.009, 0.056], [0, 0.043], [0.004, 0.033], [0.145, 0]] }, o: { esp: 0.035, perfil: [[0.06, 0.035], [0, 0.023], [0, 0.012], [0.06, 0]] } },
   org: IPE_CAIXA(ZOM_SUAVE([[0.481,0.014],[0.468,0.088],[0.452,0.158],[0.412,0.286],[0.398,0.317],[0.364,0.361],[0.251,0.413],[0.156,0.444],[0.061,0.469],[-0.035,0.487],[-0.13,0.497],[-0.226,0.5],[-0.257,0.49],[-0.289,0.465],[-0.321,0.433],[-0.35,0.392],[-0.378,0.344],[-0.427,0.23],[-0.447,0.164],[-0.464,0.094],[-0.478,0.02],[-0.496,-0.137],[-0.5,-0.218],[-0.499,-0.316],[-0.484,-0.375],[-0.372,-0.434],[-0.28,-0.463],[-0.187,-0.483],[-0.093,-0.496],[0,-0.5],[0.093,-0.496],[0.186,-0.484],[0.279,-0.463],[0.372,-0.434],[0.484,-0.375],[0.499,-0.317],[0.5,-0.22],[0.497,-0.141]]))
 };
@@ -657,7 +657,7 @@ export const PRODUTOS = {
   // Mesas de jantar (T-253, 21/12/2026): o bloco traz só a base; o tampo é gerado na página no tipo e na medida do anúncio.
   ...Object.fromEntries([
     IPE_MESA('tangram', 'Tangram', IPE_M8, 2.2, { cor: 'Champagne' }),
-    IPE_MESA('estribo', 'Estribo', 'm180x100 m200x100 m220x105 m240x110 m270x110', 2.4, { cor: 'Nogueira' }),
+    IPE_MESA('estribo', 'Estribo', 'm180x100 m200x100 m220x105 m240x110 m270x110', 2.4),
     IPE_MESA('ogiva', 'Ogiva', 'm180x100 m200x100 m220x105 m240x110 o250x105', 2.5, { gira: true }),
     IPE_MESA('ilhos', 'Ilhós', IPE_M8, 3.0, { rigido: 0.4 }),
     IPE_MESA('garca', 'Garça', 'm180x100 m200x100 m220x105 m240x110', 2.4, { rigido: 0.5, fundoBase: 1.2 })
