@@ -314,6 +314,8 @@
     '/poltrona-onix': { pagina: 'produto.html', params: 'p=vel-onix-poltrona', derivacao: 208, semPreco: true, sel: { acabamento: 'Escolha o tecido (VEL):' } },   // o Modelo (fixa ou giratória) fica na página e muda o preço: o pop-up não mostra preço
     ...Object.fromEntries(['plano', 'ondina', 'metropole', 'petala'].map(u => ['/poltrona-' + u, { pagina: 'produto.html', params: 'p=vel-' + u + '-poltrona', derivacao: 208, sel: { acabamento: 'Escolha o tecido (VEL):' } }])),   // lote 2 (22/12/2026)
     ...Object.fromEntries(['novelo', 'nacar', 'argila', 'luar'].map(u => ['/poltrona-' + u, { pagina: 'produto.html', params: 'p=vel-' + u + '-poltrona', derivacao: 208, semPreco: true, sel: { acabamento: 'Escolha o tecido (VEL):' } }])),   // com Modelo na página
+    '/poltrona-abside': { pagina: 'produto.html', params: 'p=vel-abside-poltrona', derivacao: 208, sel: { acabamento: 'Escolha o tecido (VEL):' } },   // lote 3 (22/12/2026)
+    ...Object.fromEntries(['girassol', 'espiral', 'recanto'].map(u => ['/poltrona-' + u, { pagina: 'produto.html', params: 'p=vel-' + u + '-poltrona', derivacao: 208, semPreco: true, sel: { acabamento: 'Escolha o tecido (VEL):' } }])),   // lote 3, com Modelo na página
     // Ateliê Ipê: tecido + cor da madeira, linhas de preço na derivação 208
     ...Object.fromEntries(['cadeira-calice', 'cadeira-folhagem', 'poltrona-bruma', 'poltrona-talhe',
       // demais anúncios reativados em 25/11/2026 (T-160); ficam SEM 3D, por decisão de Matheus (a fábrica não tem o bloco): banqueta-cipo-estofada, cadeira-crescente, cadeira-aragem
