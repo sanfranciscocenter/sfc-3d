@@ -11,7 +11,8 @@ export const VEL = {
   selTecido: 'Escolha o tecido (VEL):',
   cod: v => { const i = COUROS.indexOf(v); return i >= 0 ? String(501 + i) : (/(\d{3})\s*$/.exec(v) || [])[1]; },
   tipo: k => /^Boucl/.test(k) ? 'boucle' : /^(Veludo|Camur|Toque)/.test(k) ? 'camurca' : /^Couro/.test(k) ? 'couroFosco' : 'linhoKF',
-  tile: 0.12, tileCouro: 0.12,   // lado real da textura, em metros (estimado; a amostra não traz escala)
+  tile: 0.12, tileCouro: 0.12, fator: 0.64,   // fator: escurece a cor do tecido para o 3D sair no tom da amostra (a luz do estúdio clareia)
+    // lado real da textura, em metros (estimado; a amostra não traz escala)
   linhas: [
     ['Essencial', lista('Linho 101;Linho 102;Veludo 103;Veludo 104;Linho 105;Linho 106;Linho 107;Linho 108;Veludo 109;Veludo 110;Veludo 111;Linho 112;Linho 113;Linho 114;Linho 115;Linho 116')],
     ['Standard', lista('Linho 201;Linho 202;Linho 203;Couro ecológico 204;Couro ecológico 205;Couro ecológico 206;Couro ecológico 207;Couro ecológico 208;Couro ecológico 209;Texturizado 210;Texturizado 211;Texturizado 212;Bouclê 213;Bouclê 214;Linho 215;Bouclê 216;Bouclê 217;Bouclê 218;Bouclê 219;Bouclê 220;Bouclê 221;Bouclê 222;Bouclê 223;Toque pêssego 224;Toque pêssego 225;Toque pêssego 226;Toque pêssego 227')],
