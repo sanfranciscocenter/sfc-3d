@@ -633,6 +633,10 @@ export const PRODUTOS = {
   'mts-mesa-boston-retangular-8-lugares-aluminio': MTS_P('Mesa Boston Retangular 8 Lugares Alumínio', 'mesa-boston-retangular-8-lugares-aluminio'),   // 220 × 90 × 75 cm
   'mts-mesa-boston-retangular-8-lugares-madeira': MTS_P('Mesa Boston Retangular 8 Lugares Madeira', 'mesa-boston-retangular-8-lugares-madeira'),   // 220 × 90 × 75 cm
   'mts-cadeira-raizes-corda': MTS_P('Cadeira Raízes em Corda Náutica', 'cadeira-raizes-corda'),   // 48 × 52 × 80 cm; corda em cor fixa
+  // lote 17 (8ª rodada): Poltrona Veredas (blocos .skp da 7ª rodada). Fitas do encosto em cor fixa; na de tela, a tela em preto fixo (lista "tela (MTS)" fora do catálogo)
+  'mts-poltrona-veredas-corda': MTS_P('Poltrona Veredas em Corda Náutica', 'poltrona-veredas-corda', { partes: { CUPULA: 'cupula' }, corCupula: '#4A362E' }),   // 65 × 107 × 77 cm
+  'mts-poltrona-veredas-tecido': MTS_P('Poltrona Veredas em Tecido', 'poltrona-veredas-tecido', { partes: { CUPULA: 'cupula' }, corCupula: '#4A362E' }),   // 65 × 107 × 77 cm
+  'mts-poltrona-veredas-tela': MTS_P('Poltrona Veredas em Tela', 'poltrona-veredas-tela', { partes: { CUPULA: 'cupula' }, corCupula: '#3A3A3C' }),   // 65 × 107 × 77 cm; tela em preto fixo
   // MTS-FIM
   // AJ-INI marca AJ (T-266, 22/12/2026): um bloco por peça, conferido com a foto do anúncio
   'aj-cadeira-helena': AJ_P('Cadeira Helena', 'cadeira-helena'),
