@@ -247,6 +247,13 @@ export const PRODUTOS = {
   'vel-recanto-poltrona': { nome: 'Poltrona Recanto', sobre: '', marca: 'vel', glb: 'vel/modelos/poltrona-recanto.glb', partes: { TECIDO: 'tecido', PRETO: 'preto', CUPULA: 'cupula' }, corCupula: '#8A6A4A' },   // CUPULA = pés de madeira, cor fixa
   'vel-abside-poltrona': { nome: 'Poltrona Abside', sobre: '', marca: 'vel', glb: 'vel/modelos/poltrona-abside.glb', partes: { TECIDO: 'tecido', PRETO: 'preto' } },
   'vel-girassol-poltrona': { nome: 'Poltrona Girassol', sobre: '', marca: 'vel', glb: 'vel/modelos/poltrona-girassol.glb', partes: { TECIDO: 'tecido', PRETO: 'preto', CUPULA: 'cupula' }, corCupula: '#4A3426' },   // CUPULA = pés de madeira, cor fixa
+  // Ilha Bela, lote 4 (T-257, 22/12/2026): pufes e Recosto (modelo refeito pelas fotos do anúncio). Pufes com tamanho: um GLB por medida (glbTam) ou diâmetro (redonda).
+  'vel-recosto-poltrona': { nome: 'Poltrona Recosto', sobre: '', marca: 'vel', glb: 'vel/modelos/poltrona-recosto.glb', partes: { TECIDO: 'tecido', MADEIRA: 'costura', CUPULA: 'cupula' }, corCupula: '#8A5A33' },   // modelo gerado pelas fotos (o bloco da fábrica simplifica o encosto); CUPULA = pés de madeira, cor fixa
+  'vel-arena-pufe': { nome: 'Pufe Arena', sobre: '', marca: 'vel', glb: 'vel/modelos/pufe-arena.glb', partes: { TECIDO: 'tecido', PRETO: 'preto' } },
+  'vel-meandro-pufe': { nome: 'Pufe Meandro', sobre: '', marca: 'vel', glb: 'vel/modelos/pufe-meandro.glb', partes: { TECIDO: 'tecido' }, tamanhos: [80, 90, 100, 110, 120], tamanhoRotulos: [80, 90, 100, 110, 120].map(d => 'Ø ' + d + ' cm'), tamanhoBloco: 120, redonda: true },
+  'vel-girassol-pufe': { nome: 'Pufe Girassol', sobre: '', marca: 'vel', glb: 'vel/modelos/pufe-girassol.glb', partes: { TECIDO: 'tecido', CUPULA: 'cupula' }, corCupula: '#4A3426' },   // CUPULA = pés de madeira, cor fixa
+  'vel-casulo-pufe': { nome: 'Pufe Casulo', sobre: '', marca: 'vel', partes: { TECIDO: 'tecido', PRETO: 'preto' }, tamanhos: [74, 105, 135, 155], tamanhoBloco: 74, glbTam: [74, 105, 135, 155].map(w => 'vel/modelos/pufe-casulo-' + w + '.glb') },   // 74 = redondo; os demais = oval
+  'vel-recanto-pufe': { nome: 'Pufe Recanto', sobre: '', marca: 'vel', partes: { TECIDO: 'tecido' }, tamanhos: [80, 90, 100, 110, 120], tamanhoBloco: 120, glbTam: [80, 90, 100, 110, 120].map(w => 'vel/modelos/pufe-recanto-' + w + '.glb') },
   // KF Mobiliário (T-118): catálogo próprio em kf/catalogo.js. Piloto: Sofá Portos.
   // O bloco "KF - Sofá Alva" da Warehouse NÃO é o do anúncio (Matheus, 12/11/2026) — não usar.
   'kf-flow-poltrona': { nome: 'Poltrona Flow', sobre: 'KF Mobiliário', marca: 'kf', glb: 'kf/modelos/flow-poltrona.glb',
