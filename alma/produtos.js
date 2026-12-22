@@ -468,6 +468,24 @@ export const PRODUTOS = {
   'mts-cadeira-lira': MTS_P('Cadeira Lira', 'cadeira-lira'),   // 49 × 51 × 79 cm
   'mts-luminaria-fava': MTS_P('Luminária Fava', 'luminaria-fava'),   // Ø 40 × 140 cm
   'mts-modulo-puff-bossa': MTS_P('Módulo Puff Bossa', 'modulo-puff-bossa'),   // 90 × 98 × 42 cm
+  // lote 9 (3ª rodada): Poltrona Maré Baixa e Mesa Lateral Bossa
+  'mts-poltrona-mare-baixa': MTS_P('Poltrona Maré Baixa', 'poltrona-mare-baixa'),   // 64 × 79 × 77 cm
+  'mts-mesa-lateral-bossa': MTS_P('Mesa Lateral Bossa', 'mesa-lateral-bossa', MTS_FIB),   // 80 × 65 × 38 cm
+  // Pilotis: mesas de centro (um bloco por formato, alta e baixa por escala; tampo em alumínio = mesmo bloco) e módulos puff G e M
+  'mts-mesa-de-centro-pilotis-quadrada-madeira-alta': MTS_P('Mesa de Centro Pilotis Quadrada Madeira Alta', 'mesa-de-centro-pilotis-quadrada-madeira-alta'),   // 90 × 90 × 35 cm
+  'mts-mesa-de-centro-pilotis-quadrada-madeira-baixa': MTS_P('Mesa de Centro Pilotis Quadrada Madeira Baixa', 'mesa-de-centro-pilotis-quadrada-madeira-baixa'),   // 90 × 90 × 25 cm
+  'mts-mesa-de-centro-pilotis-quadrada-aluminio-alta': MTS_P('Mesa de Centro Pilotis Quadrada Alumínio Alta', 'mesa-de-centro-pilotis-quadrada-aluminio-alta'),   // 90 × 90 × 35 cm
+  'mts-mesa-de-centro-pilotis-quadrada-aluminio-baixa': MTS_P('Mesa de Centro Pilotis Quadrada Alumínio Baixa', 'mesa-de-centro-pilotis-quadrada-aluminio-baixa'),   // 90 × 90 × 25 cm
+  'mts-mesa-de-centro-pilotis-retangular-madeira-alta': MTS_P('Mesa de Centro Pilotis Retangular Madeira Alta', 'mesa-de-centro-pilotis-retangular-madeira-alta'),   // 120 × 60 × 35 cm
+  'mts-mesa-de-centro-pilotis-retangular-madeira-baixa': MTS_P('Mesa de Centro Pilotis Retangular Madeira Baixa', 'mesa-de-centro-pilotis-retangular-madeira-baixa'),   // 120 × 60 × 25 cm
+  'mts-mesa-de-centro-pilotis-retangular-aluminio-alta': MTS_P('Mesa de Centro Pilotis Retangular Alumínio Alta', 'mesa-de-centro-pilotis-retangular-aluminio-alta'),   // 120 × 60 × 35 cm
+  'mts-mesa-de-centro-pilotis-retangular-aluminio-baixa': MTS_P('Mesa de Centro Pilotis Retangular Alumínio Baixa', 'mesa-de-centro-pilotis-retangular-aluminio-baixa'),   // 120 × 60 × 25 cm
+  'mts-mesa-de-centro-pilotis-redonda-madeira-alta': MTS_P('Mesa de Centro Pilotis Redonda Madeira Alta', 'mesa-de-centro-pilotis-redonda-madeira-alta'),   // Ø 90 × 35 cm
+  'mts-mesa-de-centro-pilotis-redonda-madeira-baixa': MTS_P('Mesa de Centro Pilotis Redonda Madeira Baixa', 'mesa-de-centro-pilotis-redonda-madeira-baixa'),   // Ø 90 × 25 cm
+  'mts-mesa-de-centro-pilotis-redonda-aluminio-alta': MTS_P('Mesa de Centro Pilotis Redonda Alumínio Alta', 'mesa-de-centro-pilotis-redonda-aluminio-alta'),   // Ø 90 × 35 cm
+  'mts-mesa-de-centro-pilotis-redonda-aluminio-baixa': MTS_P('Mesa de Centro Pilotis Redonda Alumínio Baixa', 'mesa-de-centro-pilotis-redonda-aluminio-baixa'),   // Ø 90 × 25 cm
+  'mts-modulo-puff-pilotis-g': MTS_P('Módulo Puff Pilotis G', 'modulo-puff-pilotis-g'),   // 121 × 61 × 45 cm
+  'mts-modulo-puff-pilotis-m': MTS_P('Módulo Puff Pilotis M', 'modulo-puff-pilotis-m'),   // 91 × 61 × 45 cm
   // MTS-FIM
   // AJ-INI marca AJ (T-266, 22/12/2026): um bloco por peça, conferido com a foto do anúncio
   'aj-cadeira-helena': AJ_P('Cadeira Helena', 'cadeira-helena'),
