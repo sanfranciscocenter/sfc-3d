@@ -312,6 +312,8 @@
       'cadeira-alada', 'cadeira-enlace', 'cadeira-sinuosa', 'cadeira-afago', 'cadeira-trelica', 'cadeira-laco', 'cadeira-veleira', 'cadeira-elo', 'cadeira-cipo', 'cadeira-cipo-estofada', 'cadeira-seixo', 'cadeira-plisse', 'cadeira-totem', 'cadeira-arcada',
       'poltrona-repouso', 'poltrona-regaco', 'poltrona-esquadro', 'poltrona-cipo', 'poltrona-orbita', 'poltrona-tora-fixa']
       .map(u => ['/' + u, { pagina: 'produto.html', params: 'p=ipe-' + u, derivacao: 208, sel: { acabamento: 'Escolha o tecido (IPE):', madeira: 'Escolha a cor da madeira (IPE):' } }])),
+    // Ateliê Ipê, mesas de jantar (T-253, 21/12/2026): 208 = tampo (madeira, combinado, orgânico), tamanho em cartão com nome e cor da madeira
+    ...Object.fromEntries('tangram estribo ogiva ilhos garca'.split(' ').map(n => ['/mesa-de-jantar-' + n, { pagina: 'produto.html', params: 'p=ipe-mesa-de-jantar-' + n, derivacao: 208, cartoes: true, sel: { madeira: 'Escolha a cor da madeira (IPE):' } }])),
     // Vindima: tecido e couro em personalizações separadas (a linha de preço diz qual vale), telas, madeira e,
     // nas camas, tamanho em cartões com nome (Solteiro, Casal, Queen, King); "cartoes" = outras escolhas em cartão
     ...Object.fromEntries((() => {
