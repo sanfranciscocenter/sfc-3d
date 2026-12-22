@@ -341,6 +341,19 @@
     // lote 10 (22/12/2026): retrátil, modular de módulos iguais e cadeiras
     ...Object.fromEntries([['sofa-quartzo-retratil', 'quartzo-retratil-sofa'], ['sofa-galeria', 'galeria-sofa']].map(([u, p]) => ['/' + u, { pagina: 'produto.html', params: 'p=vel-' + p, derivacao: 208, tamanho: 2, sel: { acabamento: 'Escolha o tecido (VEL):' } }])),
     ...Object.fromEntries([['cadeira-nacar', 'nacar-cadeira'], ['cadeira-facetta', 'facetta-cadeira'], ['cadeira-campanula', 'campanula-cadeira']].map(([u, p]) => ['/' + u, { pagina: 'produto.html', params: 'p=vel-' + p, derivacao: 208, sel: { acabamento: 'Escolha o tecido (VEL):' } }])),
+    // Seiva (T-264, 22/12/2026): preço único (sem derivacao); tecido, madeira e metal são personalizações; tamanho em cartões (derivação 187)
+    ...Object.fromEntries((() => {
+      const T = 'Escolha o tecido (SV):', M3 = 'Escolha a madeira (SV3):', M5 = 'Escolha a madeira (SV):';
+      return [
+        ['cadeira-cavalet-SV-202309u', 'cadeira-cavalet', { sel: { acabamento: T, madeira: M3 } }],
+        ['cadeira-veronica-SV-CVRu', 'cadeira-veronica', { sel: { acabamento: T, madeira: M3 } }],
+        ['luminaria-de-chao-argonne-seiva', 'luminaria-argonne', { sel: { madeira: M3 } }],
+        ['luminaria-de-chao-dubai-seiva', 'luminaria-dubai', { sel: { madeira: M3 } }],
+        ['aparador-san-marino-laminado', 'aparador-san-marino-laminado', { sel: { madeira: M5 } }],
+        ['mesa-de-jantar-columbia-laminada', 'mesa-columbia-laminada', { tamanho: 187, sel: { madeira: M5 } }],
+        ['mesa-jantar-columbia-vidro', 'mesa-columbia-vidro', { sel: { madeira: M5 } }]
+      ].map(([url, u, c]) => ['/' + url, { pagina: 'produto.html', params: 'p=sv-' + u, ...c }]);
+    })()),
     // Ateliê Ipê: tecido + cor da madeira, linhas de preço na derivação 208
     ...Object.fromEntries(['cadeira-calice', 'cadeira-folhagem', 'poltrona-bruma', 'poltrona-talhe',
       // demais anúncios reativados em 25/11/2026 (T-160); ficam SEM 3D, por decisão de Matheus (a fábrica não tem o bloco): banqueta-cipo-estofada, cadeira-crescente, cadeira-aragem
