@@ -1073,6 +1073,17 @@ export const PRODUTOS = {
   'cmb-pufe-lunara': CMB_P('Pufe Luna', 'pufe-luna', { mais: [[/^PRETO$/, 'preto']] }),
   'cmb-pufe-serrana': CMB_P('Pufe Serra', 'pufe-serra'),
   'cmb-pufe-classena': CMB_P('Pufe Class', 'pufe-class', { mais: [[/^PRETO$/, 'preto']] }),
+  // fase D (22/12/2026): poltronas novas, mesmos blocos públicos
+  'cmb-poltrona-embrace': CMB_P('Poltrona Embrace', 'poltrona-embrace', { mais: [[/^PRETO$/, 'preto']] }),
+  'cmb-poltrona-serena': CMB_P('Poltrona Serena', 'poltrona-serena', { metal: true, mais: [[/^ACO$/, 'metal']] }),
+  'cmb-poltrona-soul': CMB_P('Poltrona Soul', 'poltrona-soul'),
+  'cmb-poltrona-soft': CMB_P('Poltrona Soft', 'poltrona-soft', { metal: true, mais: [[/^ACO$/, 'metal'], [/^PRETO$/, 'preto']] }),
+  'cmb-poltrona-xilo': CMB_P('Poltrona Xiló', 'poltrona-xilo'),
+  'cmb-poltrona-delicata': CMB_P('Poltrona Delicata', 'poltrona-delicata'),
+  'cmb-poltrona-belinha': CMB_P('Poltrona Belinha', 'poltrona-belinha'),
+  'cmb-poltrona-bela': CMB_P('Poltrona Bela', 'poltrona-bela'),
+  'cmb-poltrona-luna': CMB_P('Poltrona Luna', 'poltrona-luna'),
+  'cmb-poltrona-ivy': CMB_P('Poltrona Ivy', 'poltrona-ivy', { metal: true, mais: [[/^ACO$/, 'metal'], [/^PRETO$/, 'preto']] }),
   // CMB-T269-FIM
   // ---------- Buriti, sofás cujo bloco da fábrica é a mesma configuração do anúncio. Largura: o miolo estica entre os
   // braços (peças com menos de 50 cm, como almofadas e pés, só se deslocam). BUR_REGRAS classifica os materiais. ----------
