@@ -370,7 +370,11 @@
         ['modulo-poltrona-zuri-mestre-artesao', 'modulo-poltrona-zuri', { acabamento: T, metal: A }], ['modulo-sofa-2-lugares-zuri-mestre-artesao', 'modulo-sofa-2-lugares-zuri', { acabamento: T, metal: A }],
         // lote 3: linha Bangkok
         ['namoradeira-bangkok-mestre-artesao', 'namoradeira-bangkok', { acabamento: T, metal: A }], ['poltrona-bangkok-mestre-artesao', 'poltrona-bangkok', { acabamento: T, metal: A }], ['cachepot-bangkok-mestre-artesao', 'cachepot-bangkok', { tela: F, metal: A }],
-        ['mesa-de-centro-bangkok-p-mestre-artesao', 'mesa-de-centro-bangkok-p', { tela: F, metal: A }], ['mesa-de-centro-bangkok-m-mestre-artesao', 'mesa-de-centro-bangkok-m', { tela: F, metal: A }], ['mesa-de-centro-bangkok-g-mestre-artesao', 'mesa-de-centro-bangkok-g', { tela: F, metal: A }]
+        ['mesa-de-centro-bangkok-p-mestre-artesao', 'mesa-de-centro-bangkok-p', { tela: F, metal: A }], ['mesa-de-centro-bangkok-m-mestre-artesao', 'mesa-de-centro-bangkok-m', { tela: F, metal: A }], ['mesa-de-centro-bangkok-g-mestre-artesao', 'mesa-de-centro-bangkok-g', { tela: F, metal: A }],
+        // lote 4: Suri corda náutica, Balanço Protéa e Cadeira Emília
+        ['poltrona-suri-corda-nautica-mestre-artesao', 'poltrona-suri-corda', { acabamento: T, tela: C, metal: A }], ['namoradeira-suri-corda-nautica-mestre-artesao', 'namoradeira-suri-corda', { acabamento: T, tela: C, metal: A }], ['cadeira-suri-unico', 'cadeira-suri-corda', { acabamento: T, tela: C, metal: A }],
+        ['balanco-protea-unico', 'balanco-protea', { acabamento: T, metal: A }], ['base-balanco-protea-unico', 'base-balanco-protea', { metal: A }],
+        ['cadeira-emilia', 'cadeira-emilia', { tela: F, metal: A }]
       ].map(([url, u, sel]) => ['/' + url, { pagina: 'produto.html', params: 'p=mts-' + u, sel }]);
     })()),
     // MTS-FIM
