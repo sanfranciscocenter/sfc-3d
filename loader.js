@@ -491,7 +491,7 @@
       const T = 'Escolha o tecido (SUP):', M = 'Escolha a madeira (SUP):', E = 'Escolha a pintura epóxi (SUP):', R = 'Escolha o recouro (SUP):';
       const base = { acabamento: T, madeira: M, metal: E };
       return [
-        ...'poltrona-avana poltrona-bethara poltrona-cloara poltrona-flexara poltrona-florena poltrona-gavena poltrona-jasvara poltrona-kairona-com-mesa-lateral poltrona-lorana poltrona-lucara poltrona-maisara poltrona-manira poltrona-marvella poltrona-melora poltrona-oxfel poltrona-perlina poltrona-unora poltrona-windara pufe-florena pufe-parina pufe-belara sofa-mondara-reto-1-50-m'.split(' ').map(u => [u, { sel: base }]),
+        ...'poltrona-avana poltrona-bethara poltrona-cloara poltrona-flexara poltrona-florena poltrona-gavena poltrona-jasvara poltrona-kairona-com-mesa-lateral poltrona-lorana poltrona-lucara poltrona-maisara poltrona-manira poltrona-marvella poltrona-melora poltrona-oxfel poltrona-perlina poltrona-unora poltrona-windara pufe-florena pufe-parina pufe-belara sofa-mondara-reto-1-50-m poltrona-giuliara poltrona-senzia poltrona-drevia pufe-lunara pufe-serrana pufe-classena'.split(' ').map(u => [u, { sel: base }]),
         ...'poltrona-galena poltrona-lizara poltrona-parina pufe-framera'.split(' ').map(u => [u, { sel: { ...base, tela: R } }]),
         ...'pufe-clubia-055cm pufe-hapera-048cm sofa-avana-reto-1-50-m sofa-mattea-reto-1-50-m sofa-mezzara-reto-1-50-m sofa-olvera-reto-1-50-m sofa-tamara-reto-1-50-m'.split(' ').map(u => [u, { tamanho: 2, sel: base }])
       ].map(([u, c]) => ['/' + u + '-essencial', { pagina: 'produto.html', params: 'p=cmb-' + u, derivacao: 208, ...c }]);
