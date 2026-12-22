@@ -330,6 +330,16 @@ export const PRODUTOS = {
   'mts-espreguicadeira-evora-estofada': MTS_P('Espreguiçadeira Évora Estofada', 'espreguicadeira-evora-estofada'),
   'mts-cadeira-doha-com-braco': MTS_P('Cadeira Doha Com Braço', 'cadeira-doha-com-braco', MTS_FIB),
   'mts-cadeira-doha-sem-braco': MTS_P('Cadeira Doha Sem Braço', 'cadeira-doha-sem-braco', MTS_FIB),   // 47 × 59 × 80 cm
+  // lote 2: linha Agave (mesas em alumínio; módulos em tecido e alumínio) e módulos Zuri
+  'mts-mesa-de-centro-agave-g': MTS_P('Mesa de Centro Agave G', 'mesa-de-centro-agave-g'),
+  'mts-mesa-de-centro-agave-m': MTS_P('Mesa de Centro Agave M', 'mesa-de-centro-agave-m'),
+  'mts-mesa-de-centro-agave-p': MTS_P('Mesa de Centro Agave P', 'mesa-de-centro-agave-p'),
+  'mts-modulo-pufe-agave': MTS_P('Módulo Pufe Agave', 'modulo-pufe-agave'),   // 90 × 90 × 42 cm
+  'mts-sofa-modular-agave-sem-braco': MTS_P('Sofá Modular Agave Sem Braço', 'sofa-modular-agave-sem-braco'),   // 180 × 90 × 65 cm
+  'mts-modulo-poltrona-agave': MTS_P('Módulo Poltrona Agave', 'modulo-poltrona-agave'),   // 90 × 90 × 65 cm
+  'mts-modulo-pufe-canto-agave': MTS_P('Módulo Pufe Canto Agave', 'modulo-pufe-canto-agave'),
+  'mts-modulo-poltrona-zuri': MTS_P('Módulo Poltrona Zuri', 'modulo-poltrona-zuri'),   // 110 × 110 × 72 cm
+  'mts-modulo-sofa-2-lugares-zuri': MTS_P('Módulo Sofá 2 Lugares Zuri', 'modulo-sofa-2-lugares-zuri'),
   // MTS-FIM
   // KF Mobiliário (T-118): catálogo próprio em kf/catalogo.js. Piloto: Sofá Portos.
   // O bloco "KF - Sofá Alva" da Warehouse NÃO é o do anúncio (Matheus, 12/11/2026) — não usar.
