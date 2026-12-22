@@ -141,6 +141,10 @@ const ZOM_39 = Object.fromEntries([
 // ZOMM-39 fim
 // Ilha Bela: os 8 tecidos de capa (texto exato das opções de "Escolha o tecido de capa (VEL):"); texturas em vel/tecidos/c501 a c508
 const VEL_CAPA = [['Tecido de capa', ['Sarja 501', 'Sarja 502', 'Linho 503', 'Sarja 504', 'Sarja 505', 'Linho 506', 'Lona 507', 'Lona 508']]];
+// Seiva (T-264, 22/12/2026): papéis gravados no GLB. `madeiras` = a lista do seletor de madeira do anúncio:
+// SV3 = "Escolha a madeira (SV3):"; SV5 = "Escolha a madeira (SV):" (lâminas e lacas, com "Lam."/"Laca" no nome). Preço único: sem linha de tecido.
+const SV3 = ['Champagne', 'Castanho', 'Preto'], SV5 = ['Lam. Champagne', 'Lam. Castanho', 'Lam. Preto', 'Laca Branco', 'Laca Offwhite'];
+const SV_P = (nome, arq, o = {}) => ({ nome, sobre: 'Seiva', marca: 'sv', glb: 'sv/modelos/' + arq + '.glb', semLinha: true, madeiras: SV3, ...o, partes: { TECIDO: 'tecido', MADEIRA: 'madeira', PALHA: 'palha', CUPULA: 'cupula', PRETO: 'preto', ACO: 'aco', VIDRO: 'vidro', ...(o.partes || {}) } });
 export const PRODUTOS = {
   /*BRU-INI*/
   'bru-cadeira-alianca': BRU_P('Cadeira Aliança', 'cadeira-alianca', { semTecido: /^Couro natural/ }),
@@ -301,6 +305,14 @@ export const PRODUTOS = {
   'vel-nacar-cadeira': { nome: 'Cadeira Nácar', sobre: '', marca: 'vel', glb: 'vel/modelos/cadeira-nacar.glb', partes: { TECIDO: 'tecido', CUPULA: 'cupula' }, corCupula: '#8A5A34' },
   'vel-facetta-cadeira': { nome: 'Cadeira Facetta', sobre: '', marca: 'vel', glb: 'vel/modelos/cadeira-facetta.glb', partes: { TECIDO: 'tecido', CUPULA: 'cupula' }, corCupula: '#C9A06E' },
   'vel-campanula-cadeira': { nome: 'Cadeira Campânula', sobre: '', marca: 'vel', glb: 'vel/modelos/cadeira-campanula.glb', partes: { TECIDO: 'tecido', CUPULA: 'cupula' }, corCupula: '#C9A06E' },
+  // Seiva, lote 1 (T-264, 22/12/2026): blocos do perfil da fábrica na 3D Warehouse. Cúpula das luminárias e tampo de vidro em cor fixa (CUPULA)
+  'sv-cadeira-cavalet': SV_P('Cadeira Cavalet', 'cadeira-cavalet'),
+  'sv-cadeira-veronica': SV_P('Cadeira Verônica', 'cadeira-veronica'),
+  'sv-luminaria-argonne': SV_P('Luminária de Chão Argonne', 'luminaria-argonne'),
+  'sv-luminaria-dubai': SV_P('Luminária de Chão Dubai', 'luminaria-dubai'),
+  'sv-aparador-san-marino-laminado': SV_P('Aparador San Marino Laminado', 'aparador-san-marino-laminado', { madeiras: SV5 }),
+  'sv-mesa-columbia-laminada': SV_P('Mesa de Jantar Colúmbia Laminada', 'mesa-columbia-laminada-210', { madeiras: SV5, tamanhos: [140, 160, 180, 210], tamanhoBloco: 210, glbTam: [140, 160, 180, 210].map(w => 'sv/modelos/mesa-columbia-laminada-' + w + '.glb') }),
+  'sv-mesa-columbia-vidro': SV_P('Mesa de Jantar Colúmbia Vidro', 'mesa-columbia-vidro', { madeiras: SV5, corCupula: '#ECE9E1' }),
   // KF Mobiliário (T-118): catálogo próprio em kf/catalogo.js. Piloto: Sofá Portos.
   // O bloco "KF - Sofá Alva" da Warehouse NÃO é o do anúncio (Matheus, 12/11/2026) — não usar.
   'kf-flow-poltrona': { nome: 'Poltrona Flow', sobre: 'KF Mobiliário', marca: 'kf', glb: 'kf/modelos/flow-poltrona.glb',
