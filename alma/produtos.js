@@ -495,6 +495,38 @@ export const PRODUTOS = {
   'mts-mesa-lateral-lira-oval': MTS_P('Mesa Lateral Lira Oval', 'mesa-lateral-lira-oval'),   // 49 × 34 × 52 cm
   'mts-mesa-de-centro-bossa-p': MTS_P('Mesa de Centro Bossa P', 'mesa-de-centro-bossa-p', MTS_FIB),   // 90 × 96 × 20 cm
   'mts-mesa-de-centro-bossa-m': MTS_P('Mesa de Centro Bossa M', 'mesa-de-centro-bossa-m', MTS_FIB),   // 90 × 96 × 27 cm
+  // lote 11 (5ª rodada): Brava, Dália, Leme, Doha, Manhatan e Jumbo (blocos .skp da biblioteca da fábrica)
+  'mts-mesa-brava-retangular-180': MTS_P('Mesa Brava Retangular 180cm', 'mesa-brava-retangular-180'),   // 180 × 110 × 75 cm
+  'mts-mesa-brava-retangular-200': MTS_P('Mesa Brava Retangular 200cm', 'mesa-brava-retangular-200'),   // 200 × 110 × 75 cm
+  'mts-banqueta-brava': MTS_P('Banqueta Brava', 'banqueta-brava'),   // 46 × 51 × 106 cm
+  'mts-mesa-de-apoio-dalia': MTS_P('Mesa de Apoio Dália', 'mesa-de-apoio-dalia'),   // 30 × 40 × 58 cm
+  'mts-mesa-dalia-6-lugares': MTS_P('Mesa Dália 6 Lugares', 'mesa-dalia-6-lugares'),   // Ø 130 × 75 cm
+  'mts-mesa-dalia-8-lugares': MTS_P('Mesa Dália 8 Lugares', 'mesa-dalia-8-lugares'),   // Ø 150 × 75 cm
+  'mts-mesa-leme-4-lugares': MTS_P('Mesa Leme 4 Lugares', 'mesa-leme-4-lugares'),   // Ø 110 × 75 cm
+  'mts-mesa-leme-6-lugares': MTS_P('Mesa Leme 6 Lugares', 'mesa-leme-6-lugares'),   // Ø 130 × 75 cm
+  'mts-mesa-leme-8-lugares': MTS_P('Mesa Leme 8 Lugares', 'mesa-leme-8-lugares'),   // Ø 150 × 75 cm
+  'mts-mesa-leme-10-lugares': MTS_P('Mesa Leme 10 Lugares', 'mesa-leme-10-lugares'),   // Ø 180 × 75 cm
+  'mts-mesa-de-jantar-doha': MTS_P('Mesa de Jantar Doha', 'mesa-de-jantar-doha'),   // Ø 110 × 75 cm
+  'mts-base-de-mesa-doha-aluminio-80': MTS_P('Base de Mesa Doha Alumínio 80', 'base-de-mesa-doha-aluminio-80'),   // Ø 80 × 75 cm
+  'mts-base-de-mesa-doha-aluminio-100': MTS_P('Base de Mesa Doha Alumínio 100', 'base-de-mesa-doha-aluminio-100'),   // Ø 100 × 75 cm
+  'mts-base-de-mesa-doha-aluminio-130': MTS_P('Base de Mesa Doha Alumínio 130', 'base-de-mesa-doha-aluminio-130'),   // Ø 130 × 75 cm
+  'mts-banqueta-doha': MTS_P('Banqueta Doha', 'banqueta-doha', MTS_FIB),   // 43 × 59 × 107 cm
+  'mts-banqueta-doha-cordao': MTS_P('Banqueta Doha Cordão Torcido', 'banqueta-doha', MTS_CDO),
+  'mts-modulo-manhatan-canto': MTS_P('Módulo Manhatan Canto', 'modulo-manhatan-canto'),   // 90 × 90 × 78 cm
+  'mts-modulo-manhatan-intermediario': MTS_P('Módulo Manhatan Intermediário', 'modulo-manhatan-intermediario'),   // 90 × 90 × 78 cm
+  'mts-poltrona-manhatan': MTS_P('Poltrona Manhatan', 'poltrona-manhatan'),   // 90 × 90 × 78 cm
+  'mts-cadeira-jumbo': MTS_P('Cadeira Jumbo', 'cadeira-jumbo'),   // 58 × 68 × 81 cm
+  'mts-banqueta-jumbo': MTS_P('Banqueta Jumbo', 'banqueta-jumbo'),   // 54 × 62 × 100 cm
+  'mts-mesa-dalia-4-lugares': MTS_P('Mesa Dália 4 Lugares', 'mesa-dalia-4-lugares'),   // Ø 110 × 75 cm
+  'mts-mesa-brava-6-lugares': MTS_P('Mesa Brava 6 Lugares', 'mesa-brava-6-lugares'),   // Ø 130 × 75 cm
+  'mts-modulo-manhatan-mesa-de-centro': MTS_P('Módulo Manhatan Mesa de Centro', 'modulo-manhatan-mesa-de-centro'),   // 90 × 90 × 28 cm
+  'mts-modulo-manhatan-sem-braco': MTS_P('Módulo Manhatan Sem Braço', 'modulo-manhatan-sem-braco'),   // 180 × 90 × 78 cm
+  'mts-sofa-manhatan-2-lugares': MTS_P('Sofá Manhatan 2 Lugares', 'sofa-manhatan-2-lugares'),   // 220 × 90 × 78 cm
+  'mts-espreguicadeira-doha': MTS_P('Espreguiçadeira Doha', 'espreguicadeira-doha', MTS_CDO),   // 80 × 215 × 86 cm
+  'mts-espreguicadeira-doha-cordao-liso': MTS_P('Espreguiçadeira Doha Cordão Liso', 'espreguicadeira-doha', MTS_FIB),
+  'mts-chaise-jumbo': MTS_P('Chaise Jumbo', 'chaise-jumbo'),   // 90 × 182 × 76 cm
+  'mts-poltrona-jumbo': MTS_P('Poltrona Jumbo', 'poltrona-jumbo'),   // 90 × 89 × 76 cm
+  'mts-cadeira-leme': MTS_P('Cadeira Leme', 'cadeira-leme', MTS_FIB),   // 60 × 63 × 85 cm
   // MTS-FIM
   // AJ-INI marca AJ (T-266, 22/12/2026): um bloco por peça, conferido com a foto do anúncio
   'aj-cadeira-helena': AJ_P('Cadeira Helena', 'cadeira-helena'),
