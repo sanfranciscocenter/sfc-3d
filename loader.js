@@ -497,7 +497,10 @@
         ['mesa-boston-redonda-4-lugares-tampo-aluminio-ripado-mestre-artesao', 'mesa-boston-redonda-4-lugares-aluminio', { metal: A }], ['mesa-boston-redonda-8-lugares-tampo-aluminio-ripado-mestre-artesao', 'mesa-boston-redonda-8-lugares-aluminio', { metal: A }],
         ['mesa-bostom-tampo-ripado-4-lugares-unico', 'mesa-boston-redonda-4-lugares-madeira', { metal: A }], ['mesa-boston-redonda-8-lugares-tampo-madeira-mestre-artesao', 'mesa-boston-redonda-8-lugares-madeira', { metal: A }],
         ['mesa-boston-retangular-8-lugares-tampo-aluminio-ripado-mestre-artesao', 'mesa-boston-retangular-8-lugares-aluminio', { metal: A }], ['mesa-boston-retangular-8-lugares-tampo-madeira-mestre-artesao', 'mesa-boston-retangular-8-lugares-madeira', { metal: A }],
-        ['cadeira-raizes-em-corda-nautica-mestre-artesao', 'cadeira-raizes-corda', { metal: A }]
+        ['cadeira-raizes-em-corda-nautica-mestre-artesao', 'cadeira-raizes-corda', { metal: A }],
+        // lote 17
+        ['poltrona-veredas-em-corda-nautica-mestre-artesao', 'poltrona-veredas-corda', { acabamento: T, tela: C, metal: A }], ['poltrona-veredas-em-tecido-mestre-artesao', 'poltrona-veredas-tecido', { acabamento: T, metal: A }],
+        ['poltrona-veredas-em-tela-mestre-artesao', 'poltrona-veredas-tela', { acabamento: T, metal: A }]
       ].map(([url, u, sel]) => ['/' + url, { pagina: 'produto.html', params: 'p=mts-' + u, sel }]);
     })()),
     // MTS-FIM
