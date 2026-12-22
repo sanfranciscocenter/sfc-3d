@@ -196,6 +196,7 @@ import { VND } from './vnd/catalogo.js';
 import { CMB as CMB0 } from './cmb/catalogo.js';
 import { MCB } from './mcb/catalogo.js';
 import { SV } from './sv/catalogo.js';
+import { MTS } from './mts/catalogo.js';
 import { LIT } from './lit/catalogo.js';
 import { SOL } from './sol/catalogo.js';
 import { ANC } from './anc/catalogo.js';
@@ -247,7 +248,7 @@ const par = new URLSearchParams(location.search);
 const CHAVE = par.get('p') || '', P = PRODUTOS[CHAVE];
 if (P && par.get('nome')) P.nome = par.get('nome'); if (P && par.get('sobre')) P.sobre = par.get('sobre');   // vitrine fora da loja: nome e marca vêm do endereço
 const DEBUG = par.get('debug') === '1';
-const EH_CMB = !!P && (P.marca === 'cmb' || P.marca === 'mcb' || P.marca === 'lit' || P.marca === 'sol' || P.marca === 'sv'), CMB = P && P.marca === 'mcb' ? MCB : P && P.marca === 'sv' ? SV : P && P.marca === 'lit' ? LIT : P && P.marca === 'sol' ? SOL : CMB0, EH_VND = !!P && (P.marca === 'vnd' || EH_CMB);   // marcas com 'telas' próprias no catálogo (Combinare: recouro)   // Vindima: telas próprias (foto opaca), madeiras por produto, tamanhos com nome
+const EH_CMB = !!P && (P.marca === 'cmb' || P.marca === 'mcb' || P.marca === 'lit' || P.marca === 'sol' || P.marca === 'sv' || P.marca === 'mts'), CMB = P && P.marca === 'mcb' ? MCB : P && P.marca === 'mts' ? MTS : P && P.marca === 'sv' ? SV : P && P.marca === 'lit' ? LIT : P && P.marca === 'sol' ? SOL : CMB0, EH_VND = !!P && (P.marca === 'vnd' || EH_CMB);   // marcas com 'telas' próprias no catálogo (Combinare: recouro)   // Vindima: telas próprias (foto opaca), madeiras por produto, tamanhos com nome
 const PALHAS0 = EH_VND ? (EH_CMB ? CMB : VND).telas : PALHAS_ALMA;
 // catálogo com mais de uma lista de tela (Solenne: corda, tela sling, fibra): o 3º item de cada tela é o grupo e o produto diz qual usa (grupoTela)
 // grupoTela em lista (['corda', 'fibra']): anúncio em que a trama é a linha de preço (P.tramas = { grupo: nome da linha no site }). Entram as duas listas;
@@ -913,7 +914,7 @@ const urlTecido = c => CDN + `tecidos-v2/tc${c}.jpg`;
 const tem = papel => papeis.has(papel);
 
 // Catálogo de tecidos conforme a marca do produto (Alma: códigos TC; KF: texto da opção do site)
-const EH_KF = !!P && ['kf', 'ser', 'bur', 'vel', 'ipe', 'vnd', 'cmb', 'mcb', 'lit', 'anc', 'sol', 'bru', 'zom', 'sv'].includes(P.marca);   // marcas com catálogo próprio no formato da KF
+const EH_KF = !!P && ['kf', 'ser', 'bur', 'vel', 'ipe', 'vnd', 'cmb', 'mcb', 'lit', 'anc', 'sol', 'bru', 'zom', 'sv', 'mts'].includes(P.marca);   // marcas com catálogo próprio no formato da KF
 const KF = P && P.marca === 'zom' ? ZOM : P && P.marca === 'bru' ? BRU : P && P.marca === 'anc' ? ANC : P && P.marca === 'ser' ? SER : P && P.marca === 'bur' ? BUR : P && P.marca === 'vel' ? VEL : P && P.marca === 'ipe' ? IPE : EH_CMB ? CMB : EH_VND ? VND : KF0, PASTA = KF.pasta || 'kf';
 const codKF = v => P.prefixoTecido ? P.prefixoTecido + KF.sem(v) : KF.cod ? KF.cod(v) : (/(C?\d{2,4})\s*$/.exec(v) || [])[1];
 const LINHAS0 = P && P.linhas === 'tecidos+telas' ? [...KF.linhas, ...KF.linhasTela] : (P && P.linhas) || KF.linhas;
@@ -1109,7 +1110,7 @@ async function aplica() {
   if (t && tc) { const e = CAT.escala(estado.t); for (const info of [t.pbrMetallicRoughness.baseColorTexture, t.normalTexture]) { const s = info && info.texture && info.texture.sampler; if (s && s.setScale) s.setScale({ u: e, v: e }); } }
   if (t && corT) { t.pbrMetallicRoughness.baseColorTexture.setTexture(null); t.normalTexture.setTexture(null); t.pbrMetallicRoughness.setBaseColorFactor(corT); t.pbrMetallicRoughness.setRoughnessFactor(rough); }
   const cs = mat('costura'); if (cs && tc) { const k = (KF.fator || 1) * (/couro/i.test(CAT.tipo(estado.t)) ? 0.5 : 0.82), pb = cs.pbrMetallicRoughness, e = CAT.escala(estado.t); pb.setBaseColorFactor([k, k, k, 1]); pb.baseColorTexture.setTexture(tc); pb.setRoughnessFactor(1); const s = pb.baseColorTexture.texture && pb.baseColorTexture.texture.sampler; if (s && s.setScale) s.setScale({ u: e, v: e }); }   // costura: mais marcada no couro, quase sumida nos tecidos de pelo
-  const mt = mat('metal'); if (mt && METAIS.length) { mt.pbrMetallicRoughness.setBaseColorFactor(METAIS[estado.x][1]); mt.pbrMetallicRoughness.setMetallicFactor(0.55); mt.pbrMetallicRoughness.setRoughnessFactor(0.45); }
+  const mt = mat('metal'); if (mt && METAIS.length) { mt.pbrMetallicRoughness.setBaseColorFactor(METAIS[estado.x][1]); mt.pbrMetallicRoughness.setMetallicFactor(P.pintado ? 0.05 : 0.55); mt.pbrMetallicRoughness.setRoughnessFactor(P.pintado ? 0.62 : 0.45); }   // pintado (Mestre Artesão): alumínio com pintura fosca, sem brilho de metal
   if (p && pc) { p.pbrMetallicRoughness.baseColorTexture.setTexture(pc); p.setAlphaMode('MASK'); p.setAlphaCutoff(0.5); p.setDoubleSided(true); }
   const f = mat('forro'); if (f) f.pbrMetallicRoughness.setBaseColorFactor(PALHAS[estado.e][3]);
   const v = mat('vivo'); if (v) v.pbrMetallicRoughness.setBaseColorFactor(PALHAS[estado.e][4]);
