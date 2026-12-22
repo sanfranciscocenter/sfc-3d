@@ -282,6 +282,11 @@ export const PRODUTOS = {
   'vel-franzido-sofa': { nome: 'Sofá Meia-Lua Franzido', sobre: '', marca: 'vel', glb: 'vel/modelos/sofa-meia-lua-franzido.glb', partes: { TECIDO: 'tecido', CUPULA: 'cupula' }, corCupula: '#6B4A36' },
   'vel-ravello-sofa': { nome: 'Sofá Ravello', sobre: '', marca: 'vel', linhas: VEL_CAPA, semLinha: true, partes: { TECIDO: 'tecido', PRETO: 'preto' }, tamanhos: [195, 225, 250], tamanhoBloco: 250, glbTam: [195, 225, 250].map(w => 'vel/modelos/sofa-ravello-' + w + '.glb') },
   'vel-portofino-sofa': { nome: 'Sofá Portofino', sobre: '', marca: 'vel', linhas: VEL_CAPA, semLinha: true, partes: { TECIDO: 'tecido', PRETO: 'preto' }, tamanhos: [220, 250, 270], tamanhoBloco: 250, glbTam: [220, 250, 270].map(w => 'vel/modelos/sofa-portofino-' + w + '.glb') },
+  // Ilha Bela, lote 8 (T-257, 22/12/2026): modulares de composição fixa (2 braços + N módulos); um GLB por largura, só os módulos esticam
+  'vel-metropole-sofa': { nome: 'Sofá Metrópole', sobre: '', marca: 'vel', partes: { TECIDO: 'tecido' }, tamanhos: [300, 330, 360, 390, 420], tamanhoBloco: 420, glbTam: [300, 330, 360, 390, 420].map(w => 'vel/modelos/sofa-metropole-' + w + '.glb') },
+  'vel-capri-sofa': { nome: 'Sofá Capri', sobre: '', marca: 'vel', linhas: VEL_CAPA, semLinha: true, partes: { TECIDO: 'tecido' }, tamanhos: [190, 210, 230, 250, 270], tamanhoBloco: 270, glbTam: [190, 210, 230, 250, 270].map(w => 'vel/modelos/sofa-capri-' + w + '.glb') },
+  'vel-alcova-sofa': { nome: 'Sofá Alcova', sobre: '', marca: 'vel', partes: { TECIDO: 'tecido', PRETO: 'preto' }, tamanhos: [200, 220, 240, 260, 280], tamanhoBloco: 280, glbTam: [200, 220, 240, 260, 280].map(w => 'vel/modelos/sofa-alcova-' + w + '.glb') },
+  'vel-cumulo-retratil-sofa': { nome: 'Sofá Cúmulo Retrátil', sobre: '', marca: 'vel', partes: { TECIDO: 'tecido', PRETO: 'preto' }, tamanhos: [200, 220, 240, 260, 280], tamanhoBloco: 280, glbTam: [200, 220, 240, 260, 280].map(w => 'vel/modelos/sofa-cumulo-retratil-' + w + '.glb') },   // o 3D mostra o sofá fechado, como a foto de capa
   // KF Mobiliário (T-118): catálogo próprio em kf/catalogo.js. Piloto: Sofá Portos.
   // O bloco "KF - Sofá Alva" da Warehouse NÃO é o do anúncio (Matheus, 12/11/2026) — não usar.
   'kf-flow-poltrona': { nome: 'Poltrona Flow', sobre: 'KF Mobiliário', marca: 'kf', glb: 'kf/modelos/flow-poltrona.glb',
