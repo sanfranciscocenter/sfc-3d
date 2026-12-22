@@ -1202,9 +1202,11 @@ export const PRODUTOS = {
   'cmb-cadeira-jasmin': CMB_P('Cadeira Jasmin', 'cadeira-jasmin'),
   'cmb-namoradeira-jasmin': CMB_P('Namoradeira Jasmin', 'namoradeira-jasmin', { metal: true, mais: [[/^ACO$/, 'metal']] }),
   'cmb-poltrona-frame': CMB_P('Poltrona Frame', 'poltrona-frame-puff', { metal: true, recouro: true, recorta: { z: [-1.2, 0.13] } }),   // mesmo bloco do Pufe Frame (poltrona + pufe), recortado na poltrona
-  // 4ª rodada (22/12/2026): .skp do Casoca convertido pela Warehouse da loja; bloco de 230 cm, sem troca por tamanho
-  'cmb-sofa-sharena-2-bracos-1-80-m': CMB_P('Sofá Sharpei 2 Braços', 'sofa-sharpei-2b', { mais: [[/^PRETO$/, 'preto']] }),
-  'cmb-sofa-belora-2-bracos-1-80-m': CMB_P('Sofá Blend 2 Braços', 'sofa-blend-2b'),   // bloco de 180 cm
+  // 4ª e 5ª rodadas (22/12/2026): .skp do Casoca convertidos pela Warehouse da loja; um bloco por tamanho (glbTam). Todos os tamanhos do anúncio ficam em `tamanhos`, para "Usar esta configuração" não trocar a medida escolhida na página.
+  // Tamanho sem bloco (arquivo da fábrica acima de 50 MB) mostra o bloco vizinho de mesma composição, sem esticar: Sharpei 320 e 340 = bloco de 300 (bipartido); Blend 210, 230 e 260 = bloco de 180 (inteiro).
+  'cmb-sofa-sharena-2-bracos-1-80-m': CMB_P('Sofá Sharpei 2 Braços', 'sofa-sharpei-2b', { mais: [[/^PRETO$/, 'preto']], tamanhos: [180, 210, 230, 260, 280, 300, 320, 340], tamanhoBloco: 180, glbTam: [180, 210, 230, 260, 280, 300, 300, 300].map(w => 'cmb/modelos/sofa-sharpei-2b' + (w === 230 ? '' : '-' + w) + '.glb') }),   // 280 em diante: bipartido
+  'cmb-sofa-belora-2-bracos-1-80-m': CMB_P('Sofá Blend 2 Braços', 'sofa-blend-2b', { tamanhos: [180, 210, 230, 260, 280, 300, 320, 340], tamanhoBloco: 180, glbTam: [180, 180, 180, 180, 280, 300, 320, 340].map(w => 'cmb/modelos/sofa-blend-2b' + (w === 180 ? '' : '-' + w) + '.glb') }),   // 280 em diante: bipartido
+  'cmb-sofa-confera-1-80-m': CMB_P('Sofá Confy', 'sofa-confy-180', { mais: [[/^PRETO$/, 'preto']], tamanhos: [180, 210, 230, 260, 280, 300, 320, 340], tamanhoBloco: 180, glbTam: [180, 210, 230, 260, 280, 300, 320, 340].map(w => 'cmb/modelos/sofa-confy-' + w + '.glb') }),   // 280 em diante: bipartido; bloco 5 cm mais largo que o nominal, reduzido na conversão
   // CMB-T269-FIM
   // ---------- Buriti, sofás cujo bloco da fábrica é a mesma configuração do anúncio. Largura: o miolo estica entre os
   // braços (peças com menos de 50 cm, como almofadas e pés, só se deslocam). BUR_REGRAS classifica os materiais. ----------
