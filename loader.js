@@ -305,6 +305,9 @@
       'sofa-madri-2-modulos', 'sofa-madri-com-chaise', 'sofa-madri-com-chaise-4-modulos', 'sofa-duomo-2-modulos', 'sofa-milano-3-modulos', 'sofa-antares-com-chaise', 'sofa-empireo-2-modulos', 'sofa-new-audax-2-modulos', 'sofa-freedom-2-modulos', 'sofa-freedom-2-modulos-com-chaise', 'sofa-pluma-bipartido', 'sofa-vigore-2-modulos']
       .map(u => ['/' + u, { pagina: 'produto.html', params: 'p=bur-' + u, derivacao: 208, tamanho: 186, sel: { acabamento: 'Escolha o tecido: (BUR)' } }])),
     '/sofa-madri-de-canto': { pagina: 'produto.html', params: 'p=bur-sofa-madri-de-canto', derivacao: 208, sel: { acabamento: 'Escolha o tecido: (BUR)' } },
+    // Velluto (T-257): tecido + tamanho em cartões (derivação 2), linhas de preço na derivação 208
+    '/sofa-onix': { pagina: 'produto.html', params: 'p=vel-onix-sofa', derivacao: 208, tamanho: 2, sel: { acabamento: 'Escolha o tecido (VEL):' } },
+    '/sofa-onix-angular': { pagina: 'produto.html', params: 'p=vel-onix-angular-sofa', derivacao: 208, tamanho: 2, sel: { acabamento: 'Escolha o tecido (VEL):' } },
     // Ateliê Ipê: tecido + cor da madeira, linhas de preço na derivação 208
     ...Object.fromEntries(['cadeira-calice', 'cadeira-folhagem', 'poltrona-bruma', 'poltrona-talhe',
       // demais anúncios reativados em 25/11/2026 (T-160); ficam SEM 3D, por decisão de Matheus (a fábrica não tem o bloco): banqueta-cipo-estofada, cadeira-crescente, cadeira-aragem
