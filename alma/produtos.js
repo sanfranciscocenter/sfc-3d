@@ -242,6 +242,11 @@ export const PRODUTOS = {
   'vel-argila-poltrona': { nome: 'Poltrona Argila', sobre: '', marca: 'vel', glb: 'vel/modelos/poltrona-argila.glb', partes: { TECIDO: 'tecido', PRETO: 'preto' } },   // sem o pufe do Modelo "com pufe"
   'vel-petala-poltrona': { nome: 'Poltrona Pétala', sobre: '', marca: 'vel', glb: 'vel/modelos/poltrona-petala.glb', partes: { TECIDO: 'tecido', PRETO: 'preto' } },
   'vel-luar-poltrona': { nome: 'Poltrona Luar', sobre: '', marca: 'vel', glb: 'vel/modelos/poltrona-luar.glb', partes: { TECIDO: 'tecido', PRETO: 'preto' } },
+  // Ilha Bela, lote 3 (T-257, 22/12/2026): poltronas. Modelo (base, pés, com pufe) fica na página.
+  'vel-espiral-poltrona': { nome: 'Poltrona Espiral', sobre: '', marca: 'vel', glb: 'vel/modelos/poltrona-espiral.glb', partes: { TECIDO: 'tecido', PRETO: 'preto' } },
+  'vel-recanto-poltrona': { nome: 'Poltrona Recanto', sobre: '', marca: 'vel', glb: 'vel/modelos/poltrona-recanto.glb', partes: { TECIDO: 'tecido', PRETO: 'preto', CUPULA: 'cupula' }, corCupula: '#8A6A4A' },   // CUPULA = pés de madeira, cor fixa
+  'vel-abside-poltrona': { nome: 'Poltrona Abside', sobre: '', marca: 'vel', glb: 'vel/modelos/poltrona-abside.glb', partes: { TECIDO: 'tecido', PRETO: 'preto' } },
+  'vel-girassol-poltrona': { nome: 'Poltrona Girassol', sobre: '', marca: 'vel', glb: 'vel/modelos/poltrona-girassol.glb', partes: { TECIDO: 'tecido', PRETO: 'preto', CUPULA: 'cupula' }, corCupula: '#4A3426' },   // CUPULA = pés de madeira, cor fixa
   // KF Mobiliário (T-118): catálogo próprio em kf/catalogo.js. Piloto: Sofá Portos.
   // O bloco "KF - Sofá Alva" da Warehouse NÃO é o do anúncio (Matheus, 12/11/2026) — não usar.
   'kf-flow-poltrona': { nome: 'Poltrona Flow', sobre: 'KF Mobiliário', marca: 'kf', glb: 'kf/modelos/flow-poltrona.glb',
