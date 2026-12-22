@@ -308,6 +308,10 @@
     // Velluto (T-257): tecido + tamanho em cartões (derivação 2), linhas de preço na derivação 208
     '/sofa-onix': { pagina: 'produto.html', params: 'p=vel-onix-sofa', derivacao: 208, tamanho: 2, sel: { acabamento: 'Escolha o tecido (VEL):' } },
     '/sofa-onix-angular': { pagina: 'produto.html', params: 'p=vel-onix-angular-sofa', derivacao: 208, tamanho: 2, sel: { acabamento: 'Escolha o tecido (VEL):' } },
+    ...Object.fromEntries([['poltrona-abraco', 'vel-abraco-poltrona'], ['poltrona-bloco', 'vel-bloco-poltrona'], ['poltrona-orbe', 'vel-orbe-poltrona'], ['poltrona-rotunda', 'vel-rotunda-poltrona'], ['poltrona-faia', 'vel-faia-poltrona'],
+      ['poltrona-casulo', 'vel-casulo-poltrona'], ['chaise-onix', 'vel-onix-chaise']]   // lote 1 (22/12/2026): medida única, só tecido
+      .map(([u, p]) => ['/' + u, { pagina: 'produto.html', params: 'p=' + p, derivacao: 208, sel: { acabamento: 'Escolha o tecido (VEL):' } }])),
+    '/poltrona-onix': { pagina: 'produto.html', params: 'p=vel-onix-poltrona', derivacao: 208, semPreco: true, sel: { acabamento: 'Escolha o tecido (VEL):' } },   // o Modelo (fixa ou giratória) fica na página e muda o preço: o pop-up não mostra preço
     // Ateliê Ipê: tecido + cor da madeira, linhas de preço na derivação 208
     ...Object.fromEntries(['cadeira-calice', 'cadeira-folhagem', 'poltrona-bruma', 'poltrona-talhe',
       // demais anúncios reativados em 25/11/2026 (T-160); ficam SEM 3D, por decisão de Matheus (a fábrica não tem o bloco): banqueta-cipo-estofada, cadeira-crescente, cadeira-aragem
@@ -566,7 +570,7 @@
     const out = {};
     // produto com "Preço sob consulta": o pop-up não mostra preço nenhum
     // com tamanho o preço depende de duas escolhas (linha × tamanho): o pop-up não mostra preço para não errar
-    if (!cfg.derivacao || cfg.tamanho || cfg.cartoes || document.querySelector('.sfc-sc-oculto, .sfc-sc-box')) return out;
+    if (!cfg.derivacao || cfg.tamanho || cfg.cartoes || cfg.semPreco || document.querySelector('.sfc-sc-oculto, .sfc-sc-box')) return out;   // semPreco: outra escolha da página (ex.: modelo fixo ou giratório) muda o preço
     try {
       const txt = [...document.scripts].map(s => s.textContent).find(t => t.includes('derivacoes_produto') && t.includes('"deri_id":' + cfg.derivacao)) || '';
       // [^{}] mantém a leitura dentro do mesmo item (sem isso pega o preço de um produto sugerido)
