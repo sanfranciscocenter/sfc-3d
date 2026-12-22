@@ -446,7 +446,21 @@
         ['mesa-dalia-4-lugares-unico', 'mesa-dalia-4-lugares', { metal: A }], ['mesa-brava-quadrada-unico', 'mesa-brava-6-lugares', { tela: C, metal: A }],
         ['modulo-manhatan-mesa-de-centro-unico', 'modulo-manhatan-mesa-de-centro', { metal: A }], ['modulo-manhatan-sem-braco-unico', 'modulo-manhatan-sem-braco', { acabamento: T, metal: A }], ['sofa-manhatan-2-lugares-mestre-artesao', 'sofa-manhatan-2-lugares', { acabamento: T, metal: A }],
         ['espreguicadeira-doha-unico', 'espreguicadeira-doha', { tela: D, metal: A }], ['espreguicadeira-doha-cordao-liso-mestre-artesao', 'espreguicadeira-doha-cordao-liso', { tela: F, metal: A }],
-        ['chaise-jumbo-unico', 'chaise-jumbo', { acabamento: T, tela: C, metal: A }], ['poltrona-jumbo-unico', 'poltrona-jumbo', { acabamento: T, tela: C, metal: A }], ['cadeira-leme-unico', 'cadeira-leme', { tela: F, metal: A }]
+        ['chaise-jumbo-unico', 'chaise-jumbo', { acabamento: T, tela: C, metal: A }], ['poltrona-jumbo-unico', 'poltrona-jumbo', { acabamento: T, tela: C, metal: A }], ['cadeira-leme-unico', 'cadeira-leme', { tela: F, metal: A }],
+        // lote 12
+        ['cadeira-wana-unico', 'cadeira-wana', { acabamento: T, metal: A }], ['mesa-de-centro-wana-g-unico', 'mesa-de-centro-wana-g', { metal: A }], ['poltrona-wana-mestre-artesao', 'poltrona-wana', { acabamento: T, metal: A }],
+        ['sofa-wana-2-lugares-unico', 'sofa-wana-2-lugares', { acabamento: T, metal: A }], ['sofa-wana-3-lugares-unico', 'sofa-wana-3-lugares', { acabamento: T, metal: A }],
+        ['modulo-puff-aria-unico', 'modulo-puff-aria', { acabamento: T, metal: A }], ['poltrona-aria-unico', 'poltrona-aria', { acabamento: T, tela: C, metal: A }],
+        ['sofa-2-lugares-aria-unico', 'sofa-2-lugares-aria', { acabamento: T, tela: C, metal: A }], ['sofa-2-lugares-aria-sem-braco-unico', 'sofa-2-lugares-aria-sem-braco', { acabamento: T, tela: C, metal: A }],
+        ['poltrona-emilia-mestre-artesao', 'poltrona-emilia', { acabamento: T, tela: F, metal: A }], ['banqueta-raizes-em-corda-nautica-mestre-artesao', 'banqueta-raizes-corda', { metal: A }],
+        ['banqueta-raizes-em-tecido-mestre-artesao', 'banqueta-raizes-tecido', { acabamento: T, metal: A }], ['banqueta-raizes-em-tela-mestre-artesao', 'banqueta-raizes-tela', { metal: A }],
+        ['cadeira-raizes-em-tecido-mestre-artesao', 'cadeira-raizes-tecido', { acabamento: T, metal: A }], ['cadeira-raizes-em-tela-mestre-artesao', 'cadeira-raizes-tela', { metal: A }],
+        ['cadeira-voga-mestre-artesao', 'cadeira-voga', { acabamento: T, metal: A }], ['mesa-de-centro-voga-mestre-artesao', 'mesa-de-centro-voga', { metal: A }],
+        ['mesa-de-centro-tab-quadrada-unico', 'mesa-de-centro-tab-quadrada', { metal: A }], ['mesa-de-cento-retangular-tab-unico', 'mesa-de-centro-tab-retangular', { metal: A }],
+        ['sofa-modular-sem-braco-tab-unico', 'sofa-modular-sem-braco-tab', { acabamento: T, metal: A }], ['mesa-de-centro-soho', 'mesa-de-centro-soho', { metal: A }],
+        ['modulo-pufe-soho-unico', 'modulo-puff-soho', { acabamento: T, metal: A }], ['modulo-puff-soho-com-madeira-mestre-artesao', 'modulo-puff-soho-com-madeira', { acabamento: T, metal: A }],
+        ['poltrona-modular-soho-unico', 'poltrona-modular-soho', { acabamento: T, metal: A }], ['sofa-modular-2-lugares-soho-unico', 'sofa-modular-2-lugares-soho', { acabamento: T, metal: A }],
+        ['sofa-soho-2-lugares-unico', 'sofa-soho-2-lugares', { acabamento: T, metal: A }], ['espreguicadeira-voga-mestre-artesao', 'espreguicadeira-voga', { acabamento: T, metal: A }]
       ].map(([url, u, sel]) => ['/' + url, { pagina: 'produto.html', params: 'p=mts-' + u, sel }]);
     })()),
     // MTS-FIM
