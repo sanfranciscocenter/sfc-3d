@@ -295,6 +295,12 @@ export const PRODUTOS = {
   'vel-retilineo-sofa-cama': { nome: 'Sofá-cama Retilíneo', sobre: '', marca: 'vel', glb: 'vel/modelos/sofa-cama-retilineo.glb', partes: { TECIDO: 'tecido', PRETO: 'preto' } },
   'vel-pousada-sofa-cama': { nome: 'Sofá-cama Pousada', sobre: '', marca: 'vel', partes: { TECIDO: 'tecido' }, tamanhos: [94, 154, 172, 214], tamanhoBloco: 214, glbTam: [94, 154, 172, 214].map(w => 'vel/modelos/sofa-cama-pousada-' + w + '.glb') },
   'vel-visconde-sofa': { nome: 'Sofá Visconde', sobre: '', marca: 'vel', partes: { TECIDO: 'tecido', CUPULA: 'cupula' }, corCupula: '#B8813F', tamanhos: [168, 248], tamanhoBloco: 248, glbTam: [168, 248].map(w => 'vel/modelos/sofa-visconde-' + w + '.glb') },
+  // Ilha Bela, lote 10 (T-257, 22/12/2026): Quartzo Retrátil, Galeria (2 módulos + 2 braços, metade direita espelhada) e 3 cadeiras
+  'vel-quartzo-retratil-sofa': { nome: 'Sofá Quartzo Retrátil', sobre: '', marca: 'vel', partes: { TECIDO: 'tecido' }, tamanhos: [210, 230, 250, 270, 290], tamanhoBloco: 290, glbTam: [210, 230, 250, 270, 290].map(w => 'vel/modelos/sofa-quartzo-retratil-' + w + '.glb') },
+  'vel-galeria-sofa': { nome: 'Sofá Galeria', sobre: '', marca: 'vel', partes: { TECIDO: 'tecido' }, tamanhos: [210, 230, 250, 270, 330], tamanhoBloco: 330, glbTam: [210, 230, 250, 270, 330].map(w => 'vel/modelos/sofa-galeria-' + w + '.glb') },
+  'vel-nacar-cadeira': { nome: 'Cadeira Nácar', sobre: '', marca: 'vel', glb: 'vel/modelos/cadeira-nacar.glb', partes: { TECIDO: 'tecido', CUPULA: 'cupula' }, corCupula: '#8A5A34' },
+  'vel-facetta-cadeira': { nome: 'Cadeira Facetta', sobre: '', marca: 'vel', glb: 'vel/modelos/cadeira-facetta.glb', partes: { TECIDO: 'tecido', CUPULA: 'cupula' }, corCupula: '#C9A06E' },
+  'vel-campanula-cadeira': { nome: 'Cadeira Campânula', sobre: '', marca: 'vel', glb: 'vel/modelos/cadeira-campanula.glb', partes: { TECIDO: 'tecido', CUPULA: 'cupula' }, corCupula: '#C9A06E' },
   // KF Mobiliário (T-118): catálogo próprio em kf/catalogo.js. Piloto: Sofá Portos.
   // O bloco "KF - Sofá Alva" da Warehouse NÃO é o do anúncio (Matheus, 12/11/2026) — não usar.
   'kf-flow-poltrona': { nome: 'Poltrona Flow', sobre: 'KF Mobiliário', marca: 'kf', glb: 'kf/modelos/flow-poltrona.glb',
