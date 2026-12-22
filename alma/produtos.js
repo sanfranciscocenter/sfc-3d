@@ -595,6 +595,27 @@ export const PRODUTOS = {
   'mts-poltrona-nexo': MTS_P('Poltrona Nexo', 'poltrona-nexo'),   // 90 × 74 × 70 cm
   'mts-sofa-nexo-2-lugares': MTS_P('Sofá Nexo 2 Lugares', 'sofa-nexo-2-lugares'),   // 180 × 74 × 70 cm
   'mts-sofa-nexo-3-lugares': MTS_P('Sofá Nexo 3 Lugares', 'sofa-nexo-3-lugares'),   // 240 × 74 × 70 cm
+  // lote 15 (7ª rodada): Wave, Zig, Bangkok, Vaivém, Diamante, Menduim, Trama, Zuri, Balaio, Aruá, Lev, Tulip, Lina, Jack e Pietra (blocos .skp da biblioteca da fábrica)
+  'mts-cadeira-wave': MTS_P('Cadeira Wave', 'cadeira-wave', { partes: { CUPULA: 'cupula' }, corCupula: '#2B2C2E' }),   // 57 × 58 × 90 cm; tela em cor fixa
+  'mts-espreguicadeira-wave': MTS_P('Espreguiçadeira Wave', 'espreguicadeira-wave', { partes: { CUPULA: 'cupula' }, corCupula: '#2B2C2E' }),   // 70 × 190 cm; tela em cor fixa
+  'mts-cadeira-zig': MTS_P('Cadeira Zig', 'cadeira-zig'),   // 55 × 65 × 79 cm
+  'mts-puff-bangkok': MTS_P('Puff Bangkok', 'puff-bangkok', MTS_FIB),
+  'mts-poltrona-vaivem': MTS_P('Poltrona Vaivêm', 'poltrona-vaivem', MTS_FIB),   // 90 × 80 × 79 cm
+  'mts-espreguicadeira-diamante': MTS_P('Espreguiçadeira Diamante', 'espreguicadeira-diamante', MTS_FIB),
+  'mts-modulo-menduim-lounge-intermediario': MTS_P('Módulo Menduim Lounge Intermediário', 'modulo-menduim-lounge-intermediario', MTS_FIB),   // 217 × 177 × 80 cm
+  'mts-cadeira-trama': MTS_P('Cadeira Trama', 'cadeira-trama', MTS_FIB),   // 60 × 58 × 80 cm
+  'mts-modulo-puff-zuri': MTS_P('Módulo Puff Zuri', 'modulo-puff-zuri'),   // 96 × 96 × 45 cm
+  'mts-modulo-puff-2-lugares-zuri': MTS_P('Módulo Puff 2 Lugares Zuri', 'modulo-puff-2-lugares-zuri'),   // 185 × 96 × 45 cm
+  'mts-cadeira-balaio': MTS_P('Cadeira Balaio', 'cadeira-balaio'),   // 66 × 65 × 69 cm
+  'mts-poltrona-balaio': MTS_P('Poltrona Balaio', 'poltrona-balaio'),   // 80 × 65 × 69 cm
+  'mts-banqueta-arua': MTS_P('Banqueta Aruá', 'banqueta-arua', { partes: { CUPULA: 'cupula' }, corCupula: '#D8BE95' }),   // palhinha do encosto em cor fixa
+  'mts-poltrona-arua': MTS_P('Poltrona Aruá', 'poltrona-arua', { partes: { CUPULA: 'cupula' }, corCupula: '#D8BE95' }),
+  'mts-poltrona-lev': MTS_P('Poltrona Lev', 'poltrona-lev'),   // 64 × 80 × 70 cm
+  'mts-sofa-chaise-tulip': MTS_P('Sofá Chaise Tulip', 'sofa-chaise-tulip', MTS_FIB),   // 180 × 172 × 75 cm
+  'mts-sofa-chaise-tulip-com-cobertura': MTS_P('Sofá Chaise Tulip Com Cobertura', 'sofa-chaise-tulip-com-cobertura', MTS_FIB),   // 180 × 172 × 150 cm
+  'mts-banqueta-lina-corda-nautica': MTS_P('Banqueta Lina Corda Náutica', 'banqueta-lina-corda-nautica'),   // 45 × 52 × 105 cm
+  'mts-cadeira-jack': MTS_P('Cadeira Jack', 'cadeira-jack', { partes: { CUPULA: 'cupula' }, corCupula: '#B5935A' }),   // 57 × 68 × 108 cm; cabide em latão (cor fixa)
+  'mts-poltrona-giratoria-pietra': MTS_P('Poltrona Giratória Pietra', 'poltrona-giratoria-pietra', { partes: { CUPULA: 'cupula' }, corCupula: '#8C8375' }),   // 78 × 78 × 77 cm; encosto de metal em cor fixa
   // MTS-FIM
   // AJ-INI marca AJ (T-266, 22/12/2026): um bloco por peça, conferido com a foto do anúncio
   'aj-cadeira-helena': AJ_P('Cadeira Helena', 'cadeira-helena'),
