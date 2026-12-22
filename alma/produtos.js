@@ -224,6 +224,15 @@ export const PRODUTOS = {
   // Sofá Ônix Angular: bloco de 260 × 81 × 93 cm gravado em 260 × 77 × 90. TECIDO = base e encosto; PALHA = almofada meia-lua; COURO e CUPULA = as duas
   // almofadas bola; PRETO, ACO e INOX = sapatas. Só a faixa do meio estica (zona); a ponta sem encosto e a curva do braço não deformam.
   'vel-onix-angular-sofa': { nome: 'Sofá Ônix Angular', sobre: '', marca: 'vel', glb: 'vel/modelos/sofa-onix-angular.glb?v=2', partes: { TECIDO: 'tecido', PALHA: 'tecido', CUPULA: 'tecido', INOX: 'costura', PRETO: 'preto', ACO: 'preto', VIDRO: 'preto' }, tamanhos: [240, 260, 300, 330, 360], tamanhoBloco: 260, estica: { base: 2.60, zona: [-0.2, 0.5], rigido: 0.55, porMalha: true } },
+  // Ilha Bela, lote 1 (T-257, 22/12/2026): poltronas e chaise de medida única, blocos da fábrica gravados na medida do anúncio. Só tecido (PRETO = base, pés e sapatas).
+  'vel-abraco-poltrona': { nome: 'Poltrona Abraço', sobre: '', marca: 'vel', glb: 'vel/modelos/poltrona-abraco.glb', partes: { TECIDO: 'tecido', PRETO: 'preto' }, semTecido: /^Couro natural/ },   // o anúncio não tem a linha de couro legítimo
+  'vel-bloco-poltrona': { nome: 'Poltrona Bloco', sobre: '', marca: 'vel', glb: 'vel/modelos/poltrona-bloco.glb', partes: { TECIDO: 'tecido', PRETO: 'preto' } },
+  'vel-orbe-poltrona': { nome: 'Poltrona Orbe', sobre: '', marca: 'vel', glb: 'vel/modelos/poltrona-orbe.glb', partes: { TECIDO: 'tecido', PRETO: 'preto' } },
+  'vel-rotunda-poltrona': { nome: 'Poltrona Rotunda', sobre: '', marca: 'vel', glb: 'vel/modelos/poltrona-rotunda.glb', partes: { TECIDO: 'tecido', PRETO: 'preto' } },   // as duas almofadas soltas saem no tecido do corpo
+  'vel-faia-poltrona': { nome: 'Poltrona Faia', sobre: '', marca: 'vel', glb: 'vel/modelos/poltrona-faia.glb', partes: { TECIDO: 'tecido', PRETO: 'preto', CUPULA: 'cupula' }, corCupula: '#B98D5E' },   // CUPULA = base em lâmina, cor fixa (o anúncio não tem lista de lâmina)
+  'vel-casulo-poltrona': { nome: 'Poltrona Casulo', sobre: '', marca: 'vel', glb: 'vel/modelos/poltrona-casulo.glb', partes: { TECIDO: 'tecido', PRETO: 'preto' } },
+  'vel-onix-poltrona': { nome: 'Poltrona Ônix', sobre: '', marca: 'vel', glb: 'vel/modelos/poltrona-onix.glb', partes: { TECIDO: 'tecido', PRETO: 'preto' } },   // o Modelo (fixa ou giratória) não muda o desenho: fica na página
+  'vel-onix-chaise': { nome: 'Chaise Ônix', sobre: '', marca: 'vel', glb: 'vel/modelos/chaise-onix.glb', partes: { TECIDO: 'tecido', PRETO: 'preto' } },
   // KF Mobiliário (T-118): catálogo próprio em kf/catalogo.js. Piloto: Sofá Portos.
   // O bloco "KF - Sofá Alva" da Warehouse NÃO é o do anúncio (Matheus, 12/11/2026) — não usar.
   'kf-flow-poltrona': { nome: 'Poltrona Flow', sobre: 'KF Mobiliário', marca: 'kf', glb: 'kf/modelos/flow-poltrona.glb',
