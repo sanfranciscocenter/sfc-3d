@@ -367,7 +367,10 @@
         ['mesa-de-centro-agave-g-unico', 'mesa-de-centro-agave-g', { metal: A }], ['mesa-de-centro-agave-m-unico', 'mesa-de-centro-agave-m', { metal: A }], ['mesa-de-centro-agave-p-unico', 'mesa-de-centro-agave-p', { metal: A }],
         ['modulo-pufe-agave-unico', 'modulo-pufe-agave', { acabamento: T, metal: A }], ['sofa-modular-agave-sem-braco-unico', 'sofa-modular-agave-sem-braco', { acabamento: T, metal: A }],
         ['modulo-poltrona-agave-unico', 'modulo-poltrona-agave', { acabamento: T, metal: A }], ['modulo-pufe-canto-agave', 'modulo-pufe-canto-agave', { acabamento: T, metal: A }],
-        ['modulo-poltrona-zuri-mestre-artesao', 'modulo-poltrona-zuri', { acabamento: T, metal: A }], ['modulo-sofa-2-lugares-zuri-mestre-artesao', 'modulo-sofa-2-lugares-zuri', { acabamento: T, metal: A }]
+        ['modulo-poltrona-zuri-mestre-artesao', 'modulo-poltrona-zuri', { acabamento: T, metal: A }], ['modulo-sofa-2-lugares-zuri-mestre-artesao', 'modulo-sofa-2-lugares-zuri', { acabamento: T, metal: A }],
+        // lote 3: linha Bangkok
+        ['namoradeira-bangkok-mestre-artesao', 'namoradeira-bangkok', { acabamento: T, metal: A }], ['poltrona-bangkok-mestre-artesao', 'poltrona-bangkok', { acabamento: T, metal: A }], ['cachepot-bangkok-mestre-artesao', 'cachepot-bangkok', { tela: F, metal: A }],
+        ['mesa-de-centro-bangkok-p-mestre-artesao', 'mesa-de-centro-bangkok-p', { tela: F, metal: A }], ['mesa-de-centro-bangkok-m-mestre-artesao', 'mesa-de-centro-bangkok-m', { tela: F, metal: A }], ['mesa-de-centro-bangkok-g-mestre-artesao', 'mesa-de-centro-bangkok-g', { tela: F, metal: A }]
       ].map(([url, u, sel]) => ['/' + url, { pagina: 'produto.html', params: 'p=mts-' + u, sel }]);
     })()),
     // MTS-FIM
