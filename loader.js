@@ -354,6 +354,36 @@
         ['mesa-jantar-columbia-vidro', 'mesa-columbia-vidro', { sel: { madeira: M5 } }]
       ].map(([url, u, c]) => ['/' + url, { pagina: 'produto.html', params: 'p=sv-' + u, ...c }]);
     })()),
+    // Seiva, 2ª rodada (T-264, 22/12/2026): blocos da biblioteca da fábrica. M2 = "Escolha a madeira (SV2):"; X = "Escolha o metal (SV):"
+    ...Object.fromEntries((() => {
+      const T = 'Escolha o tecido (SV):', M3 = 'Escolha a madeira (SV3):', M5 = 'Escolha a madeira (SV):', M2 = 'Escolha a madeira (SV2):', X = 'Escolha o metal (SV):';
+      const tm = { sel: { acabamento: T, madeira: M3 } }, m3 = { sel: { madeira: M3 } }, m2 = { sel: { madeira: M2 } }, m3x = { sel: { madeira: M3, metal: X } }, m5x = { sel: { madeira: M5, metal: X } };
+      return [
+        ['aparador-priori-seiva', 'aparador-priori', m3], ['buffet-priori-seiva', 'buffet-priori', m2], ['comoda-charmat-seiva', 'comoda-charmat', m2],
+        ['escrivaninha-console-office-seiva', 'escrivaninha-console-office', m2], ['mesa-de-cabeceira-charmat-seiva', 'mesa-de-cabeceira-charmat', m2],
+        ['cabideiro-charmat-com-led-seiva', 'cabideiro-charmat', m3x], ['cristaleira-vitro-seiva', 'cristaleira-vitro', m2], ['buffet-vitro-seiva', 'buffet-vitro', m2],
+        ['espelho-de-chao-priori-seiva', 'espelho-priori', m2], ['buffet-radiato-seiva-167', 'buffet-radiato', { tamanho: 187, sel: { madeira: M3, metal: X } }],
+        ['banqueta-astom-seiva', 'banqueta-astom', tm], ['cadeira-priori-seiva', 'cadeira-priori', tm], ['cadeira-catarina', 'cadeira-catarina', tm],
+        ['cadeira-sotille-seiva', 'cadeira-sotille', { sel: { acabamento: T, metal: X } }], ['cadeira-astom-SV-202406u', 'cadeira-astom', tm],
+        ['cadeira-olivia', 'cadeira-olivia', tm], ['cadeira-olivia-estofada', 'cadeira-olivia-estofada', tm],
+        ['poltrona-merlot-seiva', 'poltrona-merlot', tm], ['poltrona-lusso-seiva', 'poltrona-lusso', tm],
+        ['puff-charmat-seiva-72', 'puff-charmat', { tamanho: 187, sel: { acabamento: T, madeira: M3 } }], ['puff-redondo-charmat-seiva', 'puff-redondo-charmat', tm],
+        ['mesa-auxiliar-haltere-alta-seiva', 'mesa-auxiliar-haltere-alta', m3], ['mesa-auxiliar-haltere-baixa-seiva', 'mesa-auxiliar-haltere-baixa', m3],
+        ['mesa-auxiliar-mahal-alta', 'mesa-auxiliar-mahal-alta', m3], ['mesa-auxiliar-mahal-media', 'mesa-auxiliar-mahal-media', m3],
+        ['mesa-auxiliar-teka-alta', 'mesa-auxiliar-teka-alta', m3], ['mesa-auxiliar-teka-media', 'mesa-auxiliar-teka-media', m3],
+        ['mesa-auxiliar-loft-alta', 'mesa-auxiliar-loft-alta', m3], ['mesa-auxiliar-loft-media', 'mesa-auxiliar-loft-media', m3],
+        ['mesa-auxiliar-hill-alta', 'mesa-auxiliar-hill-alta', m3], ['mesa-auxiliar-hill-media', 'mesa-auxiliar-hill-media', m3],
+        ['mesa-auxiliar-duna-alta', 'mesa-auxiliar-duna-alta', m5x], ['mesa-auxiliar-duna-media', 'mesa-auxiliar-duna-media', m5x],
+        ['mesa-de-cabeceira-kairos-direita-seiva', 'mesa-de-cabeceira-kairos-direita', m3], ['mesa-de-cabeceira-kairos-esquerda-seiva', 'mesa-de-cabeceira-kairos-esquerda', m3],
+        ['mesa-de-cabeceira-agatha-com-luminaria-seiva', 'mesa-de-cabeceira-agatha', m3x], ['luminaria-de-chao-agatha-com-mesa-auxiliar-seiva', 'luminaria-agatha', m3x],
+        ['luminaria-de-chao-mahal-seiva', 'luminaria-mahal', m3], ['pe-mesa-dubai-somente-base', 'pe-mesa-dubai', m3],
+        ['mesa-de-jantar-priori-seiva-210', 'mesa-priori', { tamanho: 187, sel: { madeira: M3 } }], ['mesa-de-jantar-redonda-dubai-laminada', 'mesa-redonda-dubai', { tamanho: 187, sel: { madeira: M3 } }],
+        ['mesa-de-jantar-redonda-mahal', 'mesa-redonda-mahal', { tamanho: 187, sel: { madeira: M3 } }], ['mesa-de-jantar-oval-dubai-laminada', 'mesa-oval-dubai', { tamanho: 187, sel: { madeira: M3 } }],
+        ['mesa-de-jantar-retangular-dubai-laminada', 'mesa-retangular-dubai', { tamanho: 187, sel: { madeira: M3 } }], ['aparador-new-columbis', 'aparador-new-columbis', { tamanho: 187, sel: { madeira: M5 } }],
+        ['mesa-de-jantar-panamera-laminada', 'mesa-panamera', { tamanho: 187, sel: { madeira: M5 } }], ['mesa-de-jantar-redonda-macan', 'mesa-redonda-macan', { sel: { madeira: M5 } }],
+        ['mesa-de-jantar-wave-laminada', 'mesa-wave', { tamanho: 187, sel: { madeira: M5 } }]
+      ].map(([url, u, c]) => ['/' + url, { pagina: 'produto.html', params: 'p=sv-' + u, ...c }]);
+    })()),
     // MTS-INI Mestre Artesão (T-265, 22/12/2026): preço único (sem derivacao); tecido, trama (fibra, corda ou cordão, entra como "tela") e alumínio são personalizações
     ...Object.fromEntries((() => {
       const T = 'Escolha o Tecido (MTS):', A = 'Escolha a cor do alumínio (MTS):', F = 'Escolha a Fibra Sintética (MTS):', C = 'Escolha a Corda Náutica (MTS):', D = 'Escolha o Cordão Torcido (MTS):';
