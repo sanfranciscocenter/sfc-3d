@@ -347,6 +347,13 @@ export const PRODUTOS = {
   'mts-mesa-de-centro-bangkok-p': MTS_P('Mesa de Centro Bangkok P', 'mesa-de-centro-bangkok-p', MTS_FIB),
   'mts-mesa-de-centro-bangkok-m': MTS_P('Mesa de Centro Bangkok M', 'mesa-de-centro-bangkok-m', MTS_FIB),
   'mts-mesa-de-centro-bangkok-g': MTS_P('Mesa de Centro Bangkok G', 'mesa-de-centro-bangkok-g', MTS_FIB),
+  // lote 4: linha Suri em corda náutica (o painel de corda do bloco vira cordas verticais), Balanço Protéa e Cadeira Emília
+  'mts-poltrona-suri-corda': MTS_P('Poltrona Suri Corda Náutica', 'poltrona-suri-corda'),   // 94 × 78 × 84 cm
+  'mts-namoradeira-suri-corda': MTS_P('Namoradeira Suri Corda Náutica', 'namoradeira-suri-corda'),   // 154 × 78 × 84 cm
+  'mts-cadeira-suri-corda': MTS_P('Cadeira Suri', 'cadeira-suri-corda'),   // 55 × 61 × 80 cm
+  'mts-balanco-protea': MTS_P('Balanço Protéa', 'balanco-protea'),   // cesto 112 × 119 cm, sem a base
+  'mts-base-balanco-protea': MTS_P('Base Balanço Protéa', 'base-balanco-protea'),   // 209 cm de altura
+  'mts-cadeira-emilia': MTS_P('Cadeira Emília', 'cadeira-emilia', MTS_FIB),   // 51 × 54 × 78 cm
   // MTS-FIM
   // KF Mobiliário (T-118): catálogo próprio em kf/catalogo.js. Piloto: Sofá Portos.
   // O bloco "KF - Sofá Alva" da Warehouse NÃO é o do anúncio (Matheus, 12/11/2026) — não usar.
