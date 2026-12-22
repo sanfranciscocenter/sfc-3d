@@ -354,6 +354,18 @@
         ['mesa-jantar-columbia-vidro', 'mesa-columbia-vidro', { sel: { madeira: M5 } }]
       ].map(([url, u, c]) => ['/' + url, { pagina: 'produto.html', params: 'p=sv-' + u, ...c }]);
     })()),
+    // MTS-INI Mestre Artesão (T-265, 22/12/2026): preço único (sem derivacao); tecido, trama (fibra, corda ou cordão, entra como "tela") e alumínio são personalizações
+    ...Object.fromEntries((() => {
+      const T = 'Escolha o Tecido (MTS):', A = 'Escolha a cor do alumínio (MTS):', F = 'Escolha a Fibra Sintética (MTS):', C = 'Escolha a Corda Náutica (MTS):', D = 'Escolha o Cordão Torcido (MTS):';
+      return [
+        // lote 1: linha Évora e cadeiras Doha
+        ['mesa-lateral-evora-unico', 'mesa-lateral-evora', { metal: A }], ['aparador-evora-unico', 'aparador-evora', { metal: A }], ['mesa-de-centro-evora-unico', 'mesa-de-centro-evora', { metal: A }],
+        ['banco-evora-unico', 'banco-evora', { metal: A }], ['polterona-evora-unico', 'poltrona-evora', { metal: A }], ['banco-namoradeira-evora-unico', 'namoradeira-evora', { metal: A }],
+        ['espreguicadeira-evora-ripada-unico', 'espreguicadeira-evora-ripada', { metal: A }], ['espreguicadeira-evora-estofada-unico', 'espreguicadeira-evora-estofada', { acabamento: T, metal: A }],
+        ['cadeira-doha-com-braco-unico', 'cadeira-doha-com-braco', { tela: F, metal: A }], ['cadeira-doha-sem-braco-unico', 'cadeira-doha-sem-braco', { tela: F, metal: A }]
+      ].map(([url, u, sel]) => ['/' + url, { pagina: 'produto.html', params: 'p=mts-' + u, sel }]);
+    })()),
+    // MTS-FIM
     // Ateliê Ipê: tecido + cor da madeira, linhas de preço na derivação 208
     ...Object.fromEntries(['cadeira-calice', 'cadeira-folhagem', 'poltrona-bruma', 'poltrona-talhe',
       // demais anúncios reativados em 25/11/2026 (T-160); ficam SEM 3D, por decisão de Matheus (a fábrica não tem o bloco): banqueta-cipo-estofada, cadeira-crescente, cadeira-aragem
