@@ -426,6 +426,48 @@ export const PRODUTOS = {
   'mts-sofa-chaise-diva-160': MTS_P('Sofá Chaise Diva 160', 'sofa-chaise-diva-160', MTS_FIB),   // Ø 160 × 81 cm
   // lote 7: Poltrona Piatã (GLB de 1 milhão de triângulos, sem materiais: almofada separada pela caixa, o resto é corda; alumínio fica na página)
   'mts-poltrona-piata': MTS_P('Poltrona Piatã', 'poltrona-piata'),   // 93 × 78 × 101 cm
+  // lote 8 (3ª rodada): blocos .skp da biblioteca da fábrica. Linha Maré: pernas e tampo em cumaru fixo; mesas de jantar por escala do bloco (110, 130 e 150)
+  'mts-mesa-de-centro-mare-g': MTS_P('Mesa de Centro Maré G', 'mesa-de-centro-mare-g'),   // Ø 86 × 30 cm
+  'mts-mesa-de-centro-mare-m': MTS_P('Mesa de Centro Maré M', 'mesa-de-centro-mare-m'),   // Ø 67 × 35 cm
+  'mts-mesa-de-centro-mare-p': MTS_P('Mesa de Centro Maré P', 'mesa-de-centro-mare-p'),   // Ø 48 × 40 cm
+  'mts-mesa-mare-redonda-110': MTS_P('Mesa Maré Redonda 110', 'mesa-mare-redonda-110'),   // Ø 110 × 75 cm
+  'mts-mesa-mare-redonda-130': MTS_P('Mesa Maré Redonda', 'mesa-mare-redonda-130'),   // Ø 130 × 75 cm
+  'mts-mesa-mare-redonda-150': MTS_P('Mesa Maré Redonda 150', 'mesa-mare-redonda-150'),   // Ø 150 × 75 cm
+  'mts-mesa-mare-retangular': MTS_P('Mesa Maré Retangular', 'mesa-mare-retangular'),   // 211 × 94 × 75 cm
+  'mts-carro-bar-mare': MTS_P('Carro Bar Maré', 'carro-bar-mare'),   // 49 × 49 × 74 cm
+  // Linha Fava, mesas de apoio: pedra sabão e granito em cor fixa
+  'mts-mesa-de-apoio-fava-tampo-aluminio': MTS_P('Mesa de Apoio Fava Tampo Alumínio', 'mesa-de-apoio-fava-tampo-aluminio'),   // Ø 35 × 59 cm
+  'mts-mesa-de-apoio-fava-base-granito': MTS_P('Mesa de Apoio Fava Base Granito Escovado', 'mesa-de-apoio-fava-base-granito', { partes: { CUPULA: 'cupula' }, corCupula: '#C9C6BE' }),   // Ø 37 × 83 cm
+  'mts-mesa-de-apoio-fava-tampo-pedra-sabao': MTS_P('Mesa de Apoio Fava Tampo Pedra Sabão', 'mesa-de-apoio-fava-tampo-pedra-sabao', { partes: { CUPULA: 'cupula' }, corCupula: '#8F9A9E' }),   // Ø 28 × 60 cm
+  // Linha Bossa, mesas de jantar (por escala do bloco)
+  'mts-mesa-redonda-bossa-130': MTS_P('Mesa Redonda Bossa 130', 'mesa-redonda-bossa-130'),   // Ø 130 × 75 cm
+  'mts-mesa-redonda-bossa-150': MTS_P('Mesa Redonda Bossa 150', 'mesa-redonda-bossa-150'),   // Ø 150 × 75 cm
+  'mts-mesa-retangular-bossa-240': MTS_P('Mesa Retangular Bossa 240', 'mesa-retangular-bossa-240'),   // 240 × 120 × 75 cm
+  'mts-mesa-retangular-bossa-280': MTS_P('Mesa Retangular Bossa 280', 'mesa-retangular-bossa-280'),   // 280 × 120 × 75 cm
+  // Linha Lira: carrinho bar (tampo em cumaru ou em porcelanato de cor fixa) e banqueta
+  'mts-carrinho-bar-lira-porcelanato': MTS_P('Carrinho Bar Lira Tampo Porcelanato', 'carrinho-bar-lira-porcelanato', { partes: { CUPULA: 'cupula' }, corCupula: '#55575A' }),   // 41 × 80 × 88 cm; porcelanato escuro em cor fixa
+  'mts-banqueta-lira-com-braco': MTS_P('Banqueta Lira Com Braço', 'banqueta-lira-com-braco'),   // 50 × 55 × 110 cm
+  // Linha Palermo, mesa retangular (bloco de 180 × 80 levado a 100 de profundidade e a 180, 220 e 260 por escala)
+  'mts-mesa-palermo-6-lugares': MTS_P('Mesa Palermo 6 Lugares', 'mesa-palermo-6-lugares'),   // 180 × 100 × 75 cm
+  'mts-mesa-palermo-8-lugares': MTS_P('Mesa Palermo 8 Lugares', 'mesa-palermo-8-lugares'),   // 260 × 100 × 75 cm
+  'mts-mesa-palermo-180-madeira': MTS_P('Mesa Palermo Tampo Cumaru', 'mesa-palermo-180-madeira'),
+  'mts-mesa-palermo-220-madeira': MTS_P('Mesa Palermo Retangular 220 Tampo Madeira', 'mesa-palermo-220-madeira'),
+  'mts-mesa-palermo-260-madeira': MTS_P('Mesa Palermo Retangular 260 Tampo Madeira', 'mesa-palermo-260-madeira'),
+  // Linha Azaléa, mesas de jantar (bloco da redonda de 110 e da quadrada de 150; as outras medidas por escala), tampo em cumaru fixo ou em alumínio
+  'mts-mesa-azalea-redonda-110-madeira': MTS_P('Mesa Azaléa Redonda 4 Lugares Madeira', 'mesa-azalea-redonda-110-madeira'),   // Ø 110 × 75 cm
+  'mts-mesa-azalea-redonda-110-aluminio': MTS_P('Mesa Azaléa Redonda 4 Lugares Alumínio', 'mesa-azalea-redonda-110-aluminio'),
+  'mts-mesa-azalea-redonda-130-madeira': MTS_P('Mesa Azaléa Redonda 6 Lugares Madeira', 'mesa-azalea-redonda-130-madeira'),   // Ø 130 × 75 cm
+  'mts-mesa-azalea-redonda-130-aluminio': MTS_P('Mesa Azaléa Redonda 6 Lugares Alumínio', 'mesa-azalea-redonda-130-aluminio'),
+  'mts-mesa-azalea-redonda-150-madeira': MTS_P('Mesa Azaléa Redonda 8 Lugares Madeira', 'mesa-azalea-redonda-150-madeira'),   // Ø 150 × 75 cm
+  'mts-mesa-azalea-redonda-150-aluminio': MTS_P('Mesa Azaléa Redonda 8 Lugares Alumínio', 'mesa-azalea-redonda-150-aluminio'),
+  'mts-mesa-azalea-quadrada-120-madeira': MTS_P('Mesa Azaléa Quadrada 4 Lugares Madeira', 'mesa-azalea-quadrada-120-madeira'),   // 120 × 120 × 75 cm
+  'mts-mesa-azalea-quadrada-120-aluminio': MTS_P('Mesa Azaléa Quadrada 4 Lugares Alumínio', 'mesa-azalea-quadrada-120-aluminio'),
+  'mts-mesa-azalea-quadrada-150-madeira': MTS_P('Mesa Azaléa Quadrada 8 Lugares Madeira', 'mesa-azalea-quadrada-150-madeira'),   // 150 × 150 × 75 cm
+  'mts-mesa-azalea-quadrada-150-aluminio': MTS_P('Mesa Azaléa Quadrada 8 Lugares Alumínio', 'mesa-azalea-quadrada-150-aluminio'),
+  'mts-espreguicadeira-azalea-fibra': MTS_P('Espreguiçadeira Azaléa Fibra Sintética', 'espreguicadeira-azalea', MTS_FIB),   // 195 × 74 × 76 cm (encosto levantado)
+  'mts-cadeira-lira': MTS_P('Cadeira Lira', 'cadeira-lira'),   // 49 × 51 × 79 cm
+  'mts-luminaria-fava': MTS_P('Luminária Fava', 'luminaria-fava'),   // Ø 40 × 140 cm
+  'mts-modulo-puff-bossa': MTS_P('Módulo Puff Bossa', 'modulo-puff-bossa'),   // 90 × 98 × 42 cm
   // MTS-FIM
   // AJ-INI marca AJ (T-266, 22/12/2026): um bloco por peça, conferido com a foto do anúncio
   'aj-cadeira-helena': AJ_P('Cadeira Helena', 'cadeira-helena'),
