@@ -478,7 +478,17 @@
         ['poltrona-salsa-unico', 'poltrona-salsa', { acabamento: T, tela: C, metal: A }], ['sofa-salsa-2-lugares-unico', 'sofa-salsa-2-lugares', { acabamento: T, tela: C, metal: A }], ['chaise-salsa-unico', 'chaise-salsa', { acabamento: T, tela: C, metal: A }],
         ['modulo-puff-amara', 'modulo-puff-amara', { acabamento: T }], ['modulo-puff-curvo-amara', 'modulo-puff-curvo-amara', { acabamento: T }], ['modulo-encosto-amara-l', 'modulo-encosto-amara-l', { acabamento: T }], ['modulo-encosto-amara-reto', 'modulo-encosto-amara-reto', { acabamento: T }],
         ['cadeira-pipe-unico', 'cadeira-pipe', { tela: C, metal: A }], ['cadeira-aura-mestre-artesao', 'cadeira-aura', { acabamento: T, metal: A }], ['poltrona-flecheira-unico', 'poltrona-flecheira', { acabamento: T, tela: F, metal: A }],
-        ['poltrona-nexo-mestre-artesao', 'poltrona-nexo', { acabamento: T, metal: A }], ['sofa-nexo-2-lugares-mestre-artesao', 'sofa-nexo-2-lugares', { acabamento: T, metal: A }], ['sofa-nexo-3-lugares-mestre-artesao', 'sofa-nexo-3-lugares', { acabamento: T, metal: A }]
+        ['poltrona-nexo-mestre-artesao', 'poltrona-nexo', { acabamento: T, metal: A }], ['sofa-nexo-2-lugares-mestre-artesao', 'sofa-nexo-2-lugares', { acabamento: T, metal: A }], ['sofa-nexo-3-lugares-mestre-artesao', 'sofa-nexo-3-lugares', { acabamento: T, metal: A }],
+        // lote 15
+        ['cadeira-wave-mestre-artesao', 'cadeira-wave', { metal: A }], ['espreguicadeira-wave-mestre-artesao', 'espreguicadeira-wave', { metal: A }], ['cadeira-zig-mestre-artesao', 'cadeira-zig', { acabamento: T, metal: A }],
+        ['puff-bangkok-mestre-artesao', 'puff-bangkok', { tela: F, metal: A }], ['poltrona-vaivem-unico', 'poltrona-vaivem', { acabamento: T, tela: F, metal: A }], ['espreguicadeira-diamante-unico', 'espreguicadeira-diamante', { tela: F, metal: A }],
+        ['modulo-menduim-lounge-intermediario-mestre-artesao', 'modulo-menduim-lounge-intermediario', { acabamento: T, tela: F }], ['cadeira-trama-mestre-artesao', 'cadeira-trama', { tela: F, metal: A }],
+        ['modulo-puff-zuri-mestre-artesao', 'modulo-puff-zuri', { acabamento: T }], ['modulo-puff-2-lugares-zuri-mestre-artesao', 'modulo-puff-2-lugares-zuri', { acabamento: T }],
+        ['cadeira-balaio-mestre-artesao', 'cadeira-balaio', { acabamento: T, metal: A }], ['poltrona-balaio-mestre-artesao', 'poltrona-balaio', { acabamento: T, metal: A }],
+        ['banqueta-arua-mestre-artesao', 'banqueta-arua', { acabamento: T }], ['poltrona-arua-mestre-artesao', 'poltrona-arua', { acabamento: T }], ['poltrona-lev-mestre-artesao', 'poltrona-lev', { acabamento: T, metal: A }],
+        ['sofa-chaise-tulip-sem-cobertura-unico', 'sofa-chaise-tulip', { acabamento: T, tela: F }], ['sofa-chaise-tulip-com-cobertura-unico', 'sofa-chaise-tulip-com-cobertura', { acabamento: T, tela: F }],
+        ['banqueta-lina-corda-nautica-mestre-artesao', 'banqueta-lina-corda-nautica', { tela: C, metal: A }], ['cadeira-jack-mestre-artesao', 'cadeira-jack', { acabamento: T, metal: A }],
+        ['poltrona-giratoria-pietra-mestre-artesao', 'poltrona-giratoria-pietra', { acabamento: T }]
       ].map(([url, u, sel]) => ['/' + url, { pagina: 'produto.html', params: 'p=mts-' + u, sel }]);
     })()),
     // MTS-FIM
