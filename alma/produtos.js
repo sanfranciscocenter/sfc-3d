@@ -150,6 +150,10 @@ const SV_P = (nome, arq, o = {}) => ({ nome, sobre: 'Seiva', marca: 'sv', glb: '
 const MTS_P = (nome, arq, o = {}) => ({ nome, sobre: 'Mestre Artesão', marca: 'mts', glb: 'mts/modelos/' + arq + '.glb', tituloMetal: 'Alumínio', artigoMetal: 'o alumínio', semLinha: true, pintado: true, ...o, partes: { TECIDO: 'tecido', PALHA: 'palha', ACO: 'metal', MADEIRA: 'madeira', PRETO: 'preto', VIDRO: 'vidro', ...(o.partes || {}) } });
 const MTS_FIB = { grupoTela: 'fibra', tituloTela: 'Fibra sintética ', artigoTela: 'a fibra' }, MTS_CDO = { grupoTela: 'cordao', tituloTela: 'Cordão torcido ', artigoTela: 'o cordão' };
 // MTS-FIM-C
+// AJ-INI-C marca AJ (T-266, 22/12/2026): papéis gravados no GLB. Linha de preço = tecido (derivação 208). `madeiras` = os tons que o anúncio oferece.
+const AJ5 = ['Natural', 'Mel', 'Castanho', 'Preto', 'Concreto'], AJ6 = [...AJ5, 'Off White'];
+const AJ_P = (nome, arq, o = {}) => ({ nome, sobre: '', marca: 'aj', glb: 'aj/modelos/' + arq + '.glb', madeiras: AJ6, ...o, partes: { TECIDO: 'tecido', MADEIRA: 'madeira', ACO: 'metal', PRETO: 'preto', CUPULA: 'cupula', VIDRO: 'vidro', ...(o.partes || {}) } });
+// AJ-FIM-C
 export const PRODUTOS = {
   /*BRU-INI*/
   'bru-cadeira-alianca': BRU_P('Cadeira Aliança', 'cadeira-alianca', { semTecido: /^Couro natural/ }),
@@ -374,6 +378,15 @@ export const PRODUTOS = {
   // lote 7: Poltrona Piatã (GLB de 1 milhão de triângulos, sem materiais: almofada separada pela caixa, o resto é corda; alumínio fica na página)
   'mts-poltrona-piata': MTS_P('Poltrona Piatã', 'poltrona-piata'),   // 93 × 78 × 101 cm
   // MTS-FIM
+  // AJ-INI marca AJ (T-266, 22/12/2026): um bloco por peça, conferido com a foto do anúncio
+  'aj-cadeira-helena': AJ_P('Cadeira Helena', 'cadeira-helena'),
+  'aj-cadeira-loop': AJ_P('Cadeira Loop', 'cadeira-loop'),
+  'aj-cadeira-ivone': AJ_P('Cadeira Ivone', 'cadeira-ivone'),
+  'aj-banqueta-ivone': AJ_P('Banqueta Ivone', 'banqueta-ivone'),
+  'aj-poltrona-vinicius': AJ_P('Poltrona Vinícius', 'poltrona-vinicius', { corCupula: '#5B4534' }),
+  'aj-poltrona-livia': AJ_P('Poltrona Lívia', 'poltrona-livia'),
+  'aj-poltrona-syrah': AJ_P('Poltrona Syrah', 'poltrona-syrah', { madeiras: AJ5 }),
+  // AJ-FIM
   // KF Mobiliário (T-118): catálogo próprio em kf/catalogo.js. Piloto: Sofá Portos.
   // O bloco "KF - Sofá Alva" da Warehouse NÃO é o do anúncio (Matheus, 12/11/2026) — não usar.
   'kf-flow-poltrona': { nome: 'Poltrona Flow', sobre: 'KF Mobiliário', marca: 'kf', glb: 'kf/modelos/flow-poltrona.glb',
