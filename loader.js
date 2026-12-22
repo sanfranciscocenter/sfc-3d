@@ -469,6 +469,9 @@
     '/banco-manchete-120-cm': { pagina: 'produto.html', params: 'p=bru-banco-manchete-120-cm', derivacao: 208, cartoes: true, bru: true, sel: { acabamento: 'Escolha o tecido (BRU):', metal: 'Escolha a cor do aço pintado (BRU):', laca: 'Escolha o banho do inox (BRU):' } },
     '/banco-manchete-140-cm': { pagina: 'produto.html', params: 'p=bru-banco-manchete-140-cm', derivacao: 208, cartoes: true, bru: true, sel: { acabamento: 'Escolha o tecido (BRU):', metal: 'Escolha a cor do aço pintado (BRU):', laca: 'Escolha o banho do inox (BRU):' } },
     '/banco-manchete-160-cm': { pagina: 'produto.html', params: 'p=bru-banco-manchete-160-cm', derivacao: 208, cartoes: true, bru: true, sel: { acabamento: 'Escolha o tecido (BRU):', metal: 'Escolha a cor do aço pintado (BRU):', laca: 'Escolha o banho do inox (BRU):' } },
+    // T-263: anúncio único com 208 composta 'Linha · Estrutura' (o widget separa em Linha + Estrutura); comp liga a leitura e a marcação pelos botões sfc-esc
+    '/banco-manchete': { pagina: 'produto.html', params: 'p=bru-banco-manchete', derivacao: 208, tamanho: 225, cartoes: true, bru: true, comp: true, sel: { acabamento: 'Escolha o tecido (BRU):', metal: 'Escolha a cor do aço pintado (BRU):', laca: 'Escolha o banho do inox (BRU):' } },
+    '/banco-argola': { pagina: 'produto.html', params: 'p=bru-banco-argola', derivacao: 208, tamanho: 225, cartoes: true, bru: true, comp: true, sel: { acabamento: 'Escolha o tecido (BRU):', metal: 'Escolha a cor do aço pintado (BRU):', laca: 'Escolha o banho do inox (BRU):' } },
     '/banco-tiara': { pagina: 'produto.html', params: 'p=bru-banco-tiara', derivacao: 208, tamanho: 225, cartoes: true, bru: true, sel: { acabamento: 'Escolha o tecido (BRU):', metal: 'Escolha a cor do aço pintado (BRU):', laca: 'Escolha o banho do inox (BRU):' } },
     '/banco-trilogia': { pagina: 'produto.html', params: 'p=bru-banco-trilogia', derivacao: 208, cartoes: true, bru: true, sel: { acabamento: 'Escolha o tecido (BRU):', metal: 'Escolha a cor do aço pintado (BRU):', laca: 'Escolha o banho do inox (BRU):' } },
     '/aparador-argola': { pagina: 'produto.html', params: 'p=bru-aparador-argola', tamanho: 225, cartoes: true, bru: true, tampo: true, sel: { madeira: 'tampo', metal: 'Escolha a cor do aço pintado (BRU):', laca: 'Escolha o banho do inox (BRU):' } },
@@ -549,6 +552,8 @@
 
   const zz = ms => new Promise(r => setTimeout(r, ms));
   const sel = nome => document.querySelector('select.select-personaliza[name="' + nome.replace(/"/g, '\\"') + '"]');
+  // Ateliê Brunido, bancos com 208 composta (cfg.comp): a escolha de cada passo do widget (208 linha, 223 estrutura, 225 tamanho); sem botão marcado, lê a composta
+  const compEsc = d => { const b = document.querySelector('.sfc-esc-c[data-d="' + d + '"][aria-pressed="true"]'); if (b) return b.dataset.i || ''; if (d === 225) return ''; const t = (document.querySelector('[class*="variacao-area-id-208"] button')?.innerText || '').split(' · '); return t.length === 2 ? t[d === 208 ? 0 : 1].trim() : ''; };
   const evento = (nome, dados) => { try { (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: nome }, dados || {})); if (typeof window.gtag === 'function') window.gtag('event', nome, dados || {}); } catch (e) {} };
 
   /* ---------- estilo ---------- */
@@ -648,7 +653,7 @@
   };
   const estadoBase = precos => ({
     zomx: cfg.zomx ? zomxEstado() : undefined,
-    sfc3d: 'estado', precos: precos || precosPorLinha(), cartoes: cfg.cartoes ? cartoesAtuais() : [], todos: Object.fromEntries([...document.querySelectorAll('select.select-personaliza')].map(s => [s.name, s.value])),
+    sfc3d: 'estado', precos: precos || precosPorLinha(), cartoes: cfg.cartoes ? cartoesAtuais().concat(cfg.comp && compEsc(223) ? [compEsc(223)] : []) : [], todos: Object.fromEntries([...document.querySelectorAll('select.select-personaliza')].map(s => [s.name, s.value])),
     madeira: (cfg.sel.madeira && sel(cfg.sel.madeira)?.value) || '', tela: (cfg.sel.tela && sel(selTela(linhaAtual()))?.value) || '', acabamento: (cfg.sel.acabamento && sel(selAcab(linhaAtual()))?.value) || '',
     metal: (cfg.sel.metal && sel(cfg.sel.metal)?.value) || '', laca: (cfg.sel.laca && sel(cfg.sel.laca)?.value) || '', linha: cfg.derivacao ? linhaAtual() : '', tamanho: tamanhoAtual()
   });
@@ -749,7 +754,7 @@
     if (g) { g.querySelectorAll('.sfc-sw').forEach(x => x.classList.toggle('is-on', x.dataset.valor === valor)); const lb = g.querySelector('.sfc-group-label b'); if (lb) lb.textContent = valor; }
     return sel(nome)?.value === valor;
   }
-  const linhaAtual = () => document.querySelector('.sfc-linha.is-on')?.dataset.linha || document.querySelector('[class*="variacao-area-id-' + cfg.derivacao + '"] button')?.innerText.trim() || '';
+  const linhaAtual = () => cfg.comp ? compEsc(208) : document.querySelector('.sfc-linha.is-on')?.dataset.linha || document.querySelector('[class*="variacao-area-id-' + cfg.derivacao + '"] button')?.innerText.trim() || '';
   async function trocaLinha(linha) {
     if (!linha || linhaAtual() === linha) return true;
     const cartao = [...document.querySelectorAll('.sfc-linha')].find(b => b.dataset.linha === linha);
@@ -788,7 +793,26 @@
     const alvo = document.querySelector('.sfc-zomx'); if (alvo && alvo.scrollIntoView) alvo.scrollIntoView({ behavior: 'smooth', block: 'center' });
     evento('sfc3d_usar', { produto: location.pathname, madeira: z.m, tela: '', acabamento: z.t + (z.c ? ' ' + z.c : ''), linha: '', aplicado: ok });
   }
+  // Ateliê Brunido, bancos com 208 composta (cfg.comp): toca nos botões do widget na ordem da página (linha, estrutura, tamanho) e grava as cores
+  async function aplicaComp(d) {
+    const btns = k => [...document.querySelectorAll('.sfc-esc-c[data-d="' + k + '"]')];
+    const toca = async (k, nome) => { if (!nome) return false; if (compEsc(k) === nome) return true; const b = btns(k).find(x => x.dataset.i === nome); if (!b) return false; b.click(); for (let i = 0; i < 25 && compEsc(k) !== nome; i++) await zz(200); await zz(300); return compEsc(k) === nome; };
+    const cs = [].concat(d.cartoes || []), est = cs.find(c => btns(223).some(b => b.dataset.i === c)) || '', tam = cs.find(c => btns(225).some(b => b.dataset.i === c)) || (btns(225).find(b => parseFloat(String(b.dataset.i).replace(',', '.')) === +d.tamanho) || {}).dataset?.i || '';
+    let okP = false;
+    for (let volta = 0; volta < 2 && !okP; volta++) { okP = (await toca(208, d.linha)) && (await toca(223, est)) && (await toca(225, tam)); }
+    const pares = ['acabamento', 'metal', 'laca'].filter(k => cfg.sel[k] && d[k]).map(k => [k === 'acabamento' ? selAcab(d.linha) : cfg.sel[k], d[k]]);
+    let ok = 0;
+    for (let tentativa = 0; tentativa < 3 && ok < pares.length; tentativa++) { ok = pares.filter(([n, v]) => grava(n, v)).length; if (ok < pares.length) await zz(600); }
+    await zz(700);
+    const firmes = pares.filter(([n, v]) => sel(n)?.value === v || grava(n, v)).length;
+    const tudo = okP && compEsc(208) === d.linha && compEsc(223) === est && compEsc(225) === tam && firmes === pares.length;
+    const resumo = [tam ? tam.split(' x ')[0] : '', d.linha, est, d.acabamento, d.metal ? 'aço ' + d.metal : '', d.laca ? 'banho ' + d.laca : ''].filter(Boolean).join(', ');
+    avisa(tudo ? 'Configuração aplicada: ' + resumo : 'Não consegui marcar todas as opções. Confira a seleção abaixo.');
+    const alvo = document.querySelector('.sfc-esc-et[data-et="d208"]') || document.querySelector('.sfc-esc'); if (alvo && alvo.scrollIntoView) alvo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    evento('sfc3d_usar', { produto: location.pathname, madeira: '', tela: '', acabamento: d.acabamento, linha: d.linha, aplicado: tudo });
+  }
   async function aplica(d) {
+    if (cfg.comp) return aplicaComp(d);
     // trocar a linha desmarca o tamanho (visto nas camas Vindima e nos sofás Buriti): primeiro a linha, depois tamanho
     // e cartões; confere e repete uma vez
     const tamAntes = [...document.querySelectorAll('.sfc-tamc.is-on')].map(nomeCartao);   // escolhas em cartão que o 3D não muda (tamanho, vidro…)
