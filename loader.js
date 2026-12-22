@@ -413,7 +413,20 @@
         // lote 6: linha Diva (sem alumínio no modelo)
         ['sofa-chaise-diva-100-unico', 'sofa-chaise-diva-100', { acabamento: T, tela: F }], ['chaise-diva-120-mestre-artesao', 'chaise-diva-120', { acabamento: T, tela: F }], ['sofa-chaise-diva-160-unico', 'sofa-chaise-diva-160', { acabamento: T, tela: F }],
         // lote 7: Poltrona Piatã (sem alumínio no modelo)
-        ['poltrona-piata-unico', 'poltrona-piata', { acabamento: T, tela: C }]
+        ['poltrona-piata-unico', 'poltrona-piata', { acabamento: T, tela: C }],
+        // lote 8 (3ª rodada, blocos da biblioteca da fábrica): Maré, mesas de apoio Fava, mesas Bossa, Lira e mesas Palermo
+        ['mesa-de-centro-mare-g-unico', 'mesa-de-centro-mare-g', { metal: A }], ['mesa-de-centro-mare-m-unico', 'mesa-de-centro-mare-m', { metal: A }], ['mesa-de-centro-mare-p-unico', 'mesa-de-centro-mare-p', { metal: A }],
+        ['mesa-mare-redonda-110-mestre-artesao', 'mesa-mare-redonda-110', { metal: A }], ['mesa-mare-redonda-unico', 'mesa-mare-redonda-130', { metal: A }], ['mesa-mare-redonda-150-mestre-artesao', 'mesa-mare-redonda-150', { metal: A }],
+        ['mesa-mare-retangular-unico', 'mesa-mare-retangular', { metal: A }], ['carro-bar-mare-mestre-artesao', 'carro-bar-mare', { tela: C, metal: A }],
+        ['mesa-de-apoio-fava-tampo-aluminio-mestre-artesao', 'mesa-de-apoio-fava-tampo-aluminio', { metal: A }], ['mesa-de-apoio-fava-base-granito-escovado-mestre-artesao', 'mesa-de-apoio-fava-base-granito', { metal: A }], ['mesa-de-apoio-fava-tampo-pedra-sabao-mestre-artesao', 'mesa-de-apoio-fava-tampo-pedra-sabao', { metal: A }],
+        ['mesa-redonda-bossa-130-mestre-artesao', 'mesa-redonda-bossa-130', { metal: A }], ['mesa-redonda-bossa-150-mestre-artesao', 'mesa-redonda-bossa-150', { metal: A }], ['mesa-retangular-bossa-240-mestre-artesao', 'mesa-retangular-bossa-240', { metal: A }], ['mesa-retangular-bossa-280-mestre-artesao', 'mesa-retangular-bossa-280', { metal: A }],
+        ['carrinho-bar-lira-tampo-porcelanato-unico', 'carrinho-bar-lira-porcelanato', { metal: A }], ['banqueta-lira-com-braco-unico', 'banqueta-lira-com-braco', { metal: A }],
+        ['mesa-palermo-6-lugares-unico', 'mesa-palermo-6-lugares', { metal: A }], ['mesa-palermo-8-lugares-unico', 'mesa-palermo-8-lugares', { metal: A }], ['mesa-palermo-tampo-cumaru-unico', 'mesa-palermo-180-madeira', { metal: A }],
+        ['mesa-palermo-retangular-220-tampo-madeira-mestre-artesao', 'mesa-palermo-220-madeira', { metal: A }], ['mesa-palermo-retangular-260-tampo-madeira-mestre-artesao', 'mesa-palermo-260-madeira', { metal: A }],
+        ['mesa-azaleia-redonda-4Lmadeira', 'mesa-azalea-redonda-110-madeira', { metal: A }], ['mesa-azalea-redonda-4Laluminio-', 'mesa-azalea-redonda-110-aluminio', { metal: A }], ['mesa-azalea-redonda-6-lugares-madeira', 'mesa-azalea-redonda-130-madeira', { metal: A }],
+        ['mesa-azalea-redonda-6-lugares-aluminio', 'mesa-azalea-redonda-130-aluminio', { metal: A }], ['mesa-azalea-redonda-8-lugares-madeira', 'mesa-azalea-redonda-150-madeira', { metal: A }], ['mesa-azalea-redonda-8-lugares-aluminio', 'mesa-azalea-redonda-150-aluminio', { metal: A }],
+        ['mesa-azaleia-quadrada-4lmadeira', 'mesa-azalea-quadrada-120-madeira', { metal: A }], ['mesa-azaleia-quadrada-4laluminio', 'mesa-azalea-quadrada-120-aluminio', { metal: A }], ['mesa-azalea-quadrada-8-lugares-madeira', 'mesa-azalea-quadrada-150-madeira', { metal: A }], ['mesa-azalea-quadrada-8-lugares-aluminio', 'mesa-azalea-quadrada-150-aluminio', { metal: A }],
+        ['espreguicadeira-azalea-fibra-sintetica-mestre-artesao', 'espreguicadeira-azalea-fibra', { tela: F, metal: A }], ['cadeira-lira-unico', 'cadeira-lira', { metal: A }], ['luminaria-fava-mestre-artesao', 'luminaria-fava', { tela: C, metal: A }], ['modulo-puff-bossa-mestre-artesao', 'modulo-puff-bossa', { acabamento: T, metal: A }]
       ].map(([url, u, sel]) => ['/' + url, { pagina: 'produto.html', params: 'p=mts-' + u, sel }]);
     })()),
     // MTS-FIM
