@@ -434,7 +434,19 @@
         // lote 10
         ['mesa-lira-4-lugares-tampo-aluminio-mestre-artesao', 'mesa-lira-4-lugares-aluminio', { metal: A }], ['mesa-lira-6-lugares-aluminio-unico', 'mesa-lira-6-lugares-aluminio', { metal: A }], ['mesa-lira-8-lugares-tampo-aluminio-mestre-artesao', 'mesa-lira-8-lugares-aluminio', { metal: A }],
         ['mesa-lateral-lira-p-unico', 'mesa-lateral-lira-p', { tela: C, metal: A }], ['mesa-lateral-lira-m-unico', 'mesa-lateral-lira-m', { tela: C, metal: A }], ['mesa-lateral-lira-oval-unico', 'mesa-lateral-lira-oval', { metal: A }],
-        ['mesa-de-centro-bossa-p-mestre-artesao', 'mesa-de-centro-bossa-p', { tela: F, metal: A }], ['mesa-de-centro-bossa-m-mestre-artesao', 'mesa-de-centro-bossa-m', { tela: F, metal: A }]
+        ['mesa-de-centro-bossa-p-mestre-artesao', 'mesa-de-centro-bossa-p', { tela: F, metal: A }], ['mesa-de-centro-bossa-m-mestre-artesao', 'mesa-de-centro-bossa-m', { tela: F, metal: A }],
+        // lote 11
+        ['mesa-brava-retangular-unico', 'mesa-brava-retangular-180', { tela: C, metal: A }], ['mesa-brava-retangular-200cm', 'mesa-brava-retangular-200', { tela: C, metal: A }], ['banqueta-brava-unico', 'banqueta-brava', { tela: C, metal: A }],
+        ['mesa-de-apoio-dalia-mestre-artesao', 'mesa-de-apoio-dalia', { metal: A }], ['mesa-dalia-6-lugares', 'mesa-dalia-6-lugares', { metal: A }], ['mesa-dalia-8-lugares', 'mesa-dalia-8-lugares', { metal: A }],
+        ['mesa-leme-4-lugares-mestre-artesao', 'mesa-leme-4-lugares', { metal: A }], ['mesa-leme-6-lugares-mestre-artesao', 'mesa-leme-6-lugares', { metal: A }], ['mesa-leme-8-lugares-mestre-artesao', 'mesa-leme-8-lugares', { metal: A }], ['mesa-leme-10-lugares-mestre-artesao', 'mesa-leme-10-lugares', { metal: A }],
+        ['mesa-de-jantar-doha-unico', 'mesa-de-jantar-doha', { metal: A }], ['base-de-mesa-doha-aluminio-80-mestre-artesao', 'base-de-mesa-doha-aluminio-80', { metal: A }], ['base-de-mesa-doha-aluminio-100-mestre-artesao', 'base-de-mesa-doha-aluminio-100', { metal: A }], ['base-de-mesa-doha-aluminio-130-mestre-artesao', 'base-de-mesa-doha-aluminio-130', { metal: A }],
+        ['banqueta-doha-unico', 'banqueta-doha', { tela: F, metal: A }], ['banqueta-doha-cordao-torcido-mestre-artesao', 'banqueta-doha-cordao', { tela: D, metal: A }],
+        ['modulo-manhatan-canto-mestre-artesao', 'modulo-manhatan-canto', { acabamento: T, metal: A }], ['modulo-manhatan-intermediario-unico', 'modulo-manhatan-intermediario', { acabamento: T, metal: A }], ['poltrona-manhatan-unico', 'poltrona-manhatan', { acabamento: T, metal: A }],
+        ['cadeira-jumbo-unico', 'cadeira-jumbo', { acabamento: T, tela: C, metal: A }], ['banquetas-jumbo-unico', 'banqueta-jumbo', { acabamento: T, tela: C, metal: A }],
+        ['mesa-dalia-4-lugares-unico', 'mesa-dalia-4-lugares', { metal: A }], ['mesa-brava-quadrada-unico', 'mesa-brava-6-lugares', { tela: C, metal: A }],
+        ['modulo-manhatan-mesa-de-centro-unico', 'modulo-manhatan-mesa-de-centro', { metal: A }], ['modulo-manhatan-sem-braco-unico', 'modulo-manhatan-sem-braco', { acabamento: T, metal: A }], ['sofa-manhatan-2-lugares-mestre-artesao', 'sofa-manhatan-2-lugares', { acabamento: T, metal: A }],
+        ['espreguicadeira-doha-unico', 'espreguicadeira-doha', { tela: D, metal: A }], ['espreguicadeira-doha-cordao-liso-mestre-artesao', 'espreguicadeira-doha-cordao-liso', { tela: F, metal: A }],
+        ['chaise-jumbo-unico', 'chaise-jumbo', { acabamento: T, tela: C, metal: A }], ['poltrona-jumbo-unico', 'poltrona-jumbo', { acabamento: T, tela: C, metal: A }], ['cadeira-leme-unico', 'cadeira-leme', { tela: F, metal: A }]
       ].map(([url, u, sel]) => ['/' + url, { pagina: 'produto.html', params: 'p=mts-' + u, sel }]);
     })()),
     // MTS-FIM
