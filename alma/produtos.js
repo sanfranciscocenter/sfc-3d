@@ -354,6 +354,19 @@ export const PRODUTOS = {
   'mts-balanco-protea': MTS_P('Balanço Protéa', 'balanco-protea'),   // cesto 112 × 119 cm, sem a base
   'mts-base-balanco-protea': MTS_P('Base Balanço Protéa', 'base-balanco-protea'),   // 209 cm de altura
   'mts-cadeira-emilia': MTS_P('Cadeira Emília', 'cadeira-emilia', MTS_FIB),   // 51 × 54 × 78 cm
+  // lote 5: linha Boston (medidas da tabela da fábrica, 2º sem. 2026)
+  'mts-modulo-boston-sem-braco': MTS_P('Módulo Boston Sem Braço', 'modulo-boston-sem-braco'),   // 150 × 80 × 70 cm
+  'mts-modulo-boston-chaise': MTS_P('Módulo Boston Chaise', 'modulo-boston-chaise'),   // 150 × 80 × 44 cm
+  'mts-modulo-boston-pufe': MTS_P('Módulo Boston Pufe', 'modulo-boston-pufe'),   // 150 × 80 × 44 cm (o chaise sem o rolo)
+  'mts-modulo-boston-mesa-centro': MTS_P('Módulo Boston Mesa Centro', 'modulo-boston-mesa-centro'),   // 150 × 80 × 30 cm
+  'mts-mesa-de-centro-boston-g': MTS_P('Mesa de Centro Boston G', 'mesa-de-centro-boston-g'),   // Ø 70 × 55 cm
+  'mts-mesa-de-centro-boston-m': MTS_P('Mesa de Centro Boston M', 'mesa-de-centro-boston-m'),   // Ø 60 × 45 cm
+  'mts-mesa-de-centro-boston-p': MTS_P('Mesa de Centro Boston P', 'mesa-de-centro-boston-p'),   // Ø 44 × 37 cm
+  'mts-mesa-boston-redonda-6-lugares-aluminio': MTS_P('Mesa Boston Redonda 6 Lugares Alumínio', 'mesa-boston-redonda-6-lugares-aluminio'),   // Ø 130 × 75 cm
+  'mts-mesa-boston-retangular-6-lugares-aluminio': MTS_P('Mesa Boston Retangular 6 Lugares Alumínio', 'mesa-boston-retangular-6-lugares-aluminio'),   // 180 × 90 × 75 cm
+  // tampo de madeira (cumaru fixo): mesma peça do bloco de alumínio ripado, com o tampo (retangular) ou as ripas (redonda) em madeira
+  'mts-mesa-boston-redonda-6-lugares-madeira': MTS_P('Mesa Boston Tampo Ripado 6 Lugares', 'mesa-boston-redonda-6-lugares-madeira'),   // Ø 130 × 75 cm
+  'mts-mesa-boston-retangular-6-lugares-madeira': MTS_P('Mesa Boston Retangular 6 Lugares Madeira', 'mesa-boston-retangular-6-lugares-madeira'),   // 180 × 90 × 75 cm
   // MTS-FIM
   // KF Mobiliário (T-118): catálogo próprio em kf/catalogo.js. Piloto: Sofá Portos.
   // O bloco "KF - Sofá Alva" da Warehouse NÃO é o do anúncio (Matheus, 12/11/2026) — não usar.
