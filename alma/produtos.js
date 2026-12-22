@@ -221,6 +221,9 @@ export const PRODUTOS = {
   // Sofá Ônix: bloco de 281 × 75 × 95 cm gravado na medida do anúncio (276 × 77 × 90). TECIDO = corpo; PALHA, COURO e CUPULA = as três almofadas bola
   // (mesmo revestimento do sofá); PRETO, ACO e INOX = sapatas. 206 e 226 cm acompanham 2 almofadas (a da direita não aparece); 256 e 276 cm, 3.
   'vel-onix-sofa': { nome: 'Sofá Ônix', sobre: 'Velluto', marca: 'vel', glb: 'vel/modelos/sofa-onix.glb', partes: { TECIDO: 'tecido', PALHA: 'tecido', COURO: 'tecido', CUPULA: 'tecido', PRETO: 'preto', ACO: 'preto', INOX: 'preto' }, tamanhos: [206, 226, 256, 276], tamanhoBloco: 276, estica: { base: 2.76, braco: 0.6, rigido: 0.3, porMalha: true }, ocultaEm: { 206: ['#5'], 226: ['#5'] } },
+  // Sofá Ônix Angular: bloco de 260 × 81 × 93 cm gravado em 260 × 77 × 90. TECIDO = base e encosto; PALHA = almofada meia-lua; COURO e CUPULA = as duas
+  // almofadas bola; PRETO, ACO e INOX = sapatas. Só a faixa do meio estica (zona); a ponta sem encosto e a curva do braço não deformam.
+  'vel-onix-angular-sofa': { nome: 'Sofá Ônix Angular', sobre: 'Velluto', marca: 'vel', glb: 'vel/modelos/sofa-onix-angular.glb', partes: { TECIDO: 'tecido', PALHA: 'tecido', COURO: 'tecido', CUPULA: 'tecido', PRETO: 'preto', ACO: 'preto', INOX: 'preto' }, tamanhos: [240, 260, 300, 330, 360], tamanhoBloco: 260, estica: { base: 2.60, zona: [-0.2, 0.5], rigido: 0.55, porMalha: true } },
   // KF Mobiliário (T-118): catálogo próprio em kf/catalogo.js. Piloto: Sofá Portos.
   // O bloco "KF - Sofá Alva" da Warehouse NÃO é o do anúncio (Matheus, 12/11/2026) — não usar.
   'kf-flow-poltrona': { nome: 'Poltrona Flow', sobre: 'KF Mobiliário', marca: 'kf', glb: 'kf/modelos/flow-poltrona.glb',
