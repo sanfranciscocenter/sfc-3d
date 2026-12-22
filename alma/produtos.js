@@ -616,8 +616,10 @@ export const PRODUTOS = {
   'aj-puff-brioche': AJ_P('Puff Brioche', 'puff-brioche'),
   'aj-poltrona-tonia': AJ_P('Poltrona Tônia', 'poltrona-tonia'),
   'aj-banco-belmonte': { ...AJ_P('Banco Belmonte', 'banco-belmonte-160'), tamanhos: [140, 160, 180], tamanhoBloco: 160, glbTam: [140, 160, 180].map(w => 'aj/modelos/banco-belmonte-' + w + '.glb') },
-  // lote 3: o 3D mostra o tampo orgânico (o da foto); o formato continua sendo escolhido na página
-  'aj-mesa-avela': AJ_P('Mesa Avelã Orgânica', 'mesa-avela', { veioEmPe: true }),
+  // lote 3 + ajustes de 22/12: os três tampos do anúncio (um modelo por tampo; os redondos são um disco com a borda do orgânico sobre a mesma base); o nome é o do cartão do site
+  'aj-mesa-avela': AJ_P('Mesa Avelã', 'mesa-avela', { veioEmPe: true, tamanhos: [90, 100, 110], tamanhoBloco: 110, tamanhoNomes: ['Redonda – 90 cm de diâmetro', 'Redonda – 100 cm de diâmetro', 'Orgânica 110 cm x 90 cm'], tamanhoRotulos: ['Redonda 90 cm', 'Redonda 100 cm', 'Orgânica 110 × 90 cm'], glbTam: ['mesa-avela-redonda-90', 'mesa-avela-redonda-100', 'mesa-avela'].map(a => 'aj/modelos/' + a + '.glb') }),
+  // ajustes de 22/12: cama montada (colchão, colcha, travesseiros e almofadas em cor fixa; o tecido escolhido veste cabeceira e base), um modelo por tamanho do anúncio
+  'aj-cama-serafim': AJ_P('Cama Serafim', 'cama-serafim-king', { corCupula: '#CDC1AF', partes: { BRANCO: 'branco', ROUPA: 'roupa' }, tamanhos: [138, 158, 198], tamanhoBloco: 198, tamanhoNomes: ['Casal (colchão 138 x 188 cm)', 'Queen Size (colchão 158 x 198 cm)', 'King Size (colchão 198 x 203 cm)'], tamanhoRotulos: ['Casal', 'Queen Size', 'King Size'], glbTam: ['casal', 'queen', 'king'].map(a => 'aj/modelos/cama-serafim-' + a + '.glb') }),
   // AJ-FIM
   // KF Mobiliário (T-118): catálogo próprio em kf/catalogo.js. Piloto: Sofá Portos.
   // O bloco "KF - Sofá Alva" da Warehouse NÃO é o do anúncio (Matheus, 12/11/2026) — não usar.
