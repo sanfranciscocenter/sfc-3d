@@ -533,6 +533,20 @@
       ].map(([url, p, sel, c]) => ['/' + url, { pagina: 'produto.html', params: 'p=shd-' + p, derivacao: 208, sel, ...c }]);
     })()),
     // SHD-FIM
+    // T271-INI Litoral e Ancezki (T-271, 22/12/2026). semPreco: outra escolha da página (modelo, rodízios) muda o preço
+    ...Object.fromEntries((() => {
+      const T = 'Escolha o tecido (ANC):', LA = 'Escolha a lâmina (ANC):', MA = 'Escolha a madeira (ANC):', ME = 'Escolha a cor do metal (ANC):', LT = 'Escolha o tecido (LG):', LM = 'Escolha a madeira (LG):';
+      return [
+        ['abajur-ramos', 'anc-luminaria-ramos', { madeira: LA, metal: ME }], ['mesa-centro-ybira-alta', 'anc-mesa-de-centro-ybira-alta', { madeira: MA }],
+        ['mesa-lateral-folha', 'anc-mesa-lateral-folha', { madeira: LA, metal: ME }], ['mesa-lateral-ybira', 'anc-mesa-lateral-ybira', { madeira: LA }],
+        ['mesa-centro-yacy-com-puf', 'anc-mesa-de-centro-yacy-com-puf', { acabamento: T, madeira: LA }, { derivacao: 208, semPreco: true }],
+        ['cadeira-de-escritorio-luf-ancezki', 'anc-cadeira-de-escritorio-luf', { acabamento: T, madeira: LA }, { derivacao: 208 }],
+        ['cadeira-itamambuca-estofada-essencial', 'lit-cadeira-itamambuca-estofada', { acabamento: LT, madeira: LM }, { derivacao: 208 }],
+        ['banquetaarpoadorestofada-essencial', 'lit-banqueta-arpoador-estofada', { acabamento: LT, madeira: LM }, { derivacao: 208 }],
+        ['mesa-lateral-maragogi-laminado-cinamomo-carvalho', 'lit-mesa-lateral-maragogi', { madeira: 'Escolha a lâmina (LG):' }, { cartoes: true }],
+      ].map(([url, p, sel, c]) => ['/' + url, { pagina: 'produto.html', params: 'p=' + p, sel, ...c }]);
+    })()),
+    // T271-FIM
     // Ateliê Ipê: tecido + cor da madeira, linhas de preço na derivação 208
     ...Object.fromEntries(['cadeira-calice', 'cadeira-folhagem', 'poltrona-bruma', 'poltrona-talhe',
       // demais anúncios reativados em 25/11/2026 (T-160); ficam SEM 3D, por decisão de Matheus (a fábrica não tem o bloco): banqueta-cipo-estofada, cadeira-crescente, cadeira-aragem
