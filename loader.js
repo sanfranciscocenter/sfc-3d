@@ -544,6 +544,12 @@
         ['cadeira-itamambuca-estofada-essencial', 'lit-cadeira-itamambuca-estofada', { acabamento: LT, madeira: LM }, { derivacao: 208 }],
         ['banquetaarpoadorestofada-essencial', 'lit-banqueta-arpoador-estofada', { acabamento: LT, madeira: LM }, { derivacao: 208 }],
         ['mesa-lateral-maragogi-laminado-cinamomo-carvalho', 'lit-mesa-lateral-maragogi', { madeira: 'Escolha a lâmina (LG):' }, { cartoes: true }],
+        // 2ª rodada: tamanho em cartão (derivação 205) com um GLB por tamanho; Arraial e Itaguá pelo nome do cartão
+        ['mesa-de-jantar-arraial-base-laminada-laminado-cinamomo-carvalho-200', 'lit-mesa-de-jantar-arraial', { madeira: 'Escolha a lâmina (LG):' }, { cartoes: true }],
+        ['buffet-itacare-laminado-cinamomo-carvalho-120', 'lit-buffet-itacare', { madeira: 'Escolha a lâmina (LG):' }, { tamanho: 205, cartoes: true }],
+        ['mesa-de-centro-iguape-laminado-cinamomo-carvalho-baixa', 'lit-mesa-de-centro-iguape', { madeira: 'Escolha a lâmina (LG):' }, { tamanho: 205, cartoes: true }],
+        ['mesa-de-centro-maranduba-laminado-cinamomo-carvalho-baixa', 'lit-mesa-de-centro-maranduba', { madeira: 'Escolha a lâmina (LG):' }, { tamanho: 205, cartoes: true }],
+        ['mesa-lateral-itagua-base-madeira-43', 'lit-mesa-lateral-itagua', { madeira: LM }, { cartoes: true }],
       ].map(([url, p, sel, c]) => ['/' + url, { pagina: 'produto.html', params: 'p=' + p, sel, ...c }]);
     })()),
     // T271-FIM
