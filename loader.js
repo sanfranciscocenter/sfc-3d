@@ -523,6 +523,16 @@
       ].map(([url, sel, c]) => ['/' + url, { pagina: 'produto.html', params: 'p=aj-' + url, derivacao: 208, sel, ...c }]);
     })()),
     // AJ-FIM
+    // SHD-INI Sheldon (T-270, 22/12/2026): assentos com linha de preço = tecido (derivação 208). Mesas sem linha de preço no 3D: o cartão de acabamento (derivação 211) e a cor dele saem da "madeira" do 3D; o tamanho é a derivação 205 (cartões)
+    ...Object.fromEntries((() => {
+      const T = 'Escolha o tecido (SH):', M = 'Escolha a madeira (SH):', X = 'Escolha o metal (SH):', LM = { madeira: 'Escolha a lâmina (SH):' }, MESA = { derivacao: undefined, tamanho: 205, cartoes: true };
+      return [
+        ['cadeira-chronos', 'cadeira-chronos', { acabamento: T, madeira: M }], ['poltrona-tube', 'poltrona-tube', { acabamento: T, metal: X }],
+        ['mesa-de-jantar-cone', 'mesa-cone', LM, MESA], ['mesa-de-jantar-adesso', 'mesa-adesso', LM, MESA], ['mesa-de-jantar-rest', 'mesa-rest', LM, MESA], ['mesa-de-jantar-org', 'mesa-org', LM, MESA],
+        ['mesa-de-jantar-vivir', 'mesa-vivir', LM, MESA], ['mesa-de-jantar-chronos', 'mesa-chronos', LM, MESA], ['mesa-de-jantar-curve', 'mesa-curve', LM, MESA], ['mesa-de-centro-aramada', 'mesa-de-centro-aramada', LM, MESA],
+      ].map(([url, p, sel, c]) => ['/' + url, { pagina: 'produto.html', params: 'p=shd-' + p, derivacao: 208, sel, ...c }]);
+    })()),
+    // SHD-FIM
     // Ateliê Ipê: tecido + cor da madeira, linhas de preço na derivação 208
     ...Object.fromEntries(['cadeira-calice', 'cadeira-folhagem', 'poltrona-bruma', 'poltrona-talhe',
       // demais anúncios reativados em 25/11/2026 (T-160); ficam SEM 3D, por decisão de Matheus (a fábrica não tem o bloco): banqueta-cipo-estofada, cadeira-crescente, cadeira-aragem
