@@ -154,6 +154,12 @@ const MTS_FIB = { grupoTela: 'fibra', tituloTela: 'Fibra sintética ', artigoTel
 const AJ5 = ['Natural', 'Mel', 'Castanho', 'Preto', 'Concreto'], AJ6 = [...AJ5, 'Off White'];
 const AJ_P = (nome, arq, o = {}) => ({ nome, sobre: '', marca: 'aj', glb: 'aj/modelos/' + arq + '.glb', madeiras: AJ6, ...o, partes: { TECIDO: 'tecido', MADEIRA: 'madeira', ACO: 'metal', PRETO: 'preto', CUPULA: 'cupula', VIDRO: 'vidro', ...(o.partes || {}) } });
 // AJ-FIM-C
+// SHD-INI-C Sheldon (T-270, 22/12/2026): papéis gravados no GLB. Assentos: linha de preço = tecido (derivação 208), madeira e metal são personalizações.
+// Mesas: sem linha de preço no 3D; a "madeira" é o acabamento do anúncio (cartão Lâmina natural / Nogueira ou metalizado / Laca com vidro + a cor daquele cartão).
+const SHD4 = ['Natura', 'Malva', 'INAC', 'Ébano'];
+const SHD_P = (nome, arq, o = {}) => ({ nome, sobre: 'Sheldon', marca: 'shd', glb: 'shd/modelos/' + arq + '.glb', madeiras: SHD4, ...o, partes: { TECIDO: 'tecido', MADEIRA: 'madeira', ACO: 'metal', PRETO: 'preto', CUPULA: 'cupula', VIDRO: 'vidro', ...(o.partes || {}) } });
+const SHD_M = (nome, arq, o = {}) => SHD_P(nome, arq, { madeiras: undefined, laminas: ['lam', 'nog', 'lac'], semLinha: true, tituloMadeira: 'Acabamento', artigoMadeira: 'o acabamento', ...o });
+// SHD-FIM-C
 export const PRODUTOS = {
   /*BRU-INI*/
   'bru-cadeira-alianca': BRU_P('Cadeira Aliança', 'cadeira-alianca', { semTecido: /^Couro natural/ }),
@@ -663,6 +669,18 @@ export const PRODUTOS = {
   // ajustes de 22/12: cama montada (colchão, colcha, travesseiros e almofadas em cor fixa; o tecido escolhido veste cabeceira e base), um modelo por tamanho do anúncio
   'aj-cama-serafim': AJ_P('Cama Serafim', 'cama-serafim-king', { corCupula: '#CDC1AF', partes: { BRANCO: 'branco', ROUPA: 'roupa' }, tamanhos: [138, 158, 198], tamanhoBloco: 198, tamanhoNomes: ['Casal (colchão 138 x 188 cm)', 'Queen Size (colchão 158 x 198 cm)', 'King Size (colchão 198 x 203 cm)'], tamanhoRotulos: ['Casal', 'Queen Size', 'King Size'], glbTam: ['casal', 'queen', 'king'].map(a => 'aj/modelos/cama-serafim-' + a + '.glb') }),
   // AJ-FIM
+  // SHD-INI Sheldon (T-270, 22/12/2026): um bloco por peça, do perfil oficial da fábrica na 3D Warehouse, conferido com a foto do anúncio
+  'shd-cadeira-chronos': SHD_P('Cadeira Chronos', 'cadeira-chronos'),
+  'shd-poltrona-tube': SHD_P('Poltrona Tube', 'poltrona-tube', { corCupula: '#6B4A35' }),
+  'shd-mesa-cone': SHD_M('Mesa de Jantar Cone', 'mesa-cone-140', { corCupula: '#B5A07A', tamanhos: [110, 120, 140], tamanhoBloco: 140, glbTam: [110, 120, 140].map(w => 'shd/modelos/mesa-cone-' + w + '.glb') }),
+  'shd-mesa-adesso': SHD_M('Mesa de Jantar Adesso', 'mesa-adesso-240', { tamanhos: [160, 180, 200, 220, 240], tamanhoBloco: 240, glbTam: [160, 180, 200, 220, 240].map(w => 'shd/modelos/mesa-adesso-' + w + '.glb') }),
+  'shd-mesa-rest': SHD_M('Mesa de Jantar Rest', 'mesa-rest-200', { tamanhos: [180, 200, 220, 240, 260], tamanhoBloco: 200, glbTam: [180, 200, 220, 240, 260].map(w => 'shd/modelos/mesa-rest-' + w + '.glb') }),
+  'shd-mesa-org': SHD_M('Mesa de Jantar Org', 'mesa-org-300', { tamanhos: [200, 220, 240, 260, 280, 300], tamanhoBloco: 300, glbTam: [200, 220, 240, 260, 280, 300].map(w => 'shd/modelos/mesa-org-' + w + '.glb') }),
+  'shd-mesa-vivir': SHD_M('Mesa de Jantar Vivir', 'mesa-vivir-160', { corCupula: '#B5A07A', tamanhos: [140, 160, 175], tamanhoBloco: 160, glbTam: [140, 160, 175].map(w => 'shd/modelos/mesa-vivir-' + w + '.glb') }),
+  'shd-mesa-chronos': SHD_M('Mesa de Jantar Chronos', 'mesa-chronos-320', { tamanhos: [220, 240, 260, 280, 300, 320, 340], tamanhoBloco: 320, glbTam: [220, 240, 260, 280, 300, 320, 340].map(w => 'shd/modelos/mesa-chronos-' + w + '.glb') }),
+  'shd-mesa-curve': SHD_M('Mesa de Jantar Curve', 'mesa-curve-200', { tamanhos: [140, 160, 180, 200], tamanhoBloco: 200, glbTam: [140, 160, 180, 200].map(w => 'shd/modelos/mesa-curve-' + w + '.glb') }),
+  'shd-mesa-de-centro-aramada': SHD_M('Mesa de Centro Aramada', 'mesa-de-centro-aramada-154', { laminas: ['lam', 'nog'], corCupula: '#A59A84', tamanhos: [124, 154], tamanhoBloco: 154, glbTam: [124, 154].map(w => 'shd/modelos/mesa-de-centro-aramada-' + w + '.glb') }),
+  // SHD-FIM
   // KF Mobiliário (T-118): catálogo próprio em kf/catalogo.js. Piloto: Sofá Portos.
   // O bloco "KF - Sofá Alva" da Warehouse NÃO é o do anúncio (Matheus, 12/11/2026) — não usar.
   'kf-flow-poltrona': { nome: 'Poltrona Flow', sobre: 'KF Mobiliário', marca: 'kf', glb: 'kf/modelos/flow-poltrona.glb',
