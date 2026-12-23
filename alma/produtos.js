@@ -681,6 +681,17 @@ export const PRODUTOS = {
   'shd-mesa-curve': SHD_M('Mesa de Jantar Curve', 'mesa-curve-200', { tamanhos: [140, 160, 180, 200], tamanhoBloco: 200, glbTam: [140, 160, 180, 200].map(w => 'shd/modelos/mesa-curve-' + w + '.glb') }),
   'shd-mesa-de-centro-aramada': SHD_M('Mesa de Centro Aramada', 'mesa-de-centro-aramada-154', { laminas: ['lam', 'nog'], corCupula: '#A59A84', tamanhos: [124, 154], tamanhoBloco: 154, glbTam: [124, 154].map(w => 'shd/modelos/mesa-de-centro-aramada-' + w + '.glb') }),
   // SHD-FIM
+  // T271-INI Litoral e Ancezki (T-271, 22/12/2026): blocos públicos da 3D Warehouse, um por peça, conferidos com a foto do anúncio
+  'anc-luminaria-ramos': ANC_P('Luminária de Chão Ramos', 'luminaria-ramos', { grupoMad: 'lam', corCupula: '#E4D9C6' }),   // haste na lâmina, arco e base no metal, cúpula fixa
+  'anc-mesa-de-centro-ybira-alta': ANC_P('Mesa de Centro Ybirá Alta', 'mesa-de-centro-ybira-alta', { grupoMad: 'mad' }),
+  'anc-mesa-lateral-folha': ANC_P('Mesa Lateral Folha', 'mesa-lateral-folha', { grupoMad: 'lam', corCupula: '#3B2B24' }),   // tampo na lâmina, haste no metal, base pintada em cor fixa
+  'anc-mesa-lateral-ybira': ANC_P('Mesa Lateral Ybirá', 'mesa-lateral-ybira', { grupoMad: 'lam', corCupula: '#5B463A' }),   // base de mármore em cor fixa
+  'anc-mesa-de-centro-yacy-com-puf': ANC_P('Mesa de Centro Yacy com Puf', 'mesa-de-centro-yacy-com-puf', { grupoMad: 'lam' }),
+  'anc-cadeira-de-escritorio-luf': ANC_P('Cadeira de Escritório Luf', 'cadeira-de-escritorio-luf', { grupoMad: 'lam' }),
+  'lit-cadeira-itamambuca-estofada': LIT_P('Cadeira Itamambuca Estofada', 'cadeira-itamambuca-estofada'),
+  'lit-banqueta-arpoador-estofada': LIT_P('Banqueta Arpoador Estofada', 'banqueta-arpoador-estofada'),
+  'lit-mesa-lateral-maragogi': LIT_L('Mesa Lateral Maragogi', 'mesa-lateral-maragogi'),   // tampo e base ripada na lâmina escolhida
+  // T271-FIM
   // KF Mobiliário (T-118): catálogo próprio em kf/catalogo.js. Piloto: Sofá Portos.
   // O bloco "KF - Sofá Alva" da Warehouse NÃO é o do anúncio (Matheus, 12/11/2026) — não usar.
   'kf-flow-poltrona': { nome: 'Poltrona Flow', sobre: 'KF Mobiliário', marca: 'kf', glb: 'kf/modelos/flow-poltrona.glb',
