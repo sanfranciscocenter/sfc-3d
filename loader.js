@@ -388,7 +388,8 @@
     ...Object.fromEntries(['aparador-city', 'aparador-malbec', 'mesa-de-centro-malbec'].map(u => ['/' + u + '-seiva', { pagina: 'produto.html', params: 'p=sv-' + u, sel: { madeira: 'Escolha o acabamento (SV):' } }])),
     // MTS-INI Mestre Artesão (T-265, 22/12/2026): preço único (sem derivacao); tecido, trama (fibra, corda ou cordão, entra como "tela") e alumínio são personalizações
     ...Object.fromEntries((() => {
-      const T = 'Escolha o Tecido (MTS):', A = 'Escolha a cor do alumínio (MTS):', F = 'Escolha a Fibra Sintética (MTS):', C = 'Escolha a Corda Náutica (MTS):', D = 'Escolha o Cordão Torcido (MTS):';
+      const T = 'Escolha o Tecido (MTS):', A = 'Escolha a cor do alumínio (MTS):', F = 'Escolha a Fibra Sintética (MTS):', C = 'Escolha a Corda Náutica (MTS):', D = 'Escolha o Cordão Torcido (MTS):', S = 'Escolha a Cordas Náuticas Slim (MTS):';   // S: grafia do próprio seletor
+      const FD = { fibra: F, cordao: D };   // anúncio com as duas listas: uma ou outra
       return [
         // lote 1: linha Évora e cadeiras Doha
         ['mesa-lateral-evora-unico', 'mesa-lateral-evora', { metal: A }], ['aparador-evora-unico', 'aparador-evora', { metal: A }], ['mesa-de-centro-evora-unico', 'mesa-de-centro-evora', { metal: A }],
@@ -502,8 +503,29 @@
         ['cadeira-raizes-em-corda-nautica-mestre-artesao', 'cadeira-raizes-corda', { metal: A }],
         // lote 17
         ['poltrona-veredas-em-corda-nautica-mestre-artesao', 'poltrona-veredas-corda', { acabamento: T, tela: C, metal: A }], ['poltrona-veredas-em-tecido-mestre-artesao', 'poltrona-veredas-tecido', { acabamento: T, metal: A }],
-        ['poltrona-veredas-em-tela-mestre-artesao', 'poltrona-veredas-tela', { acabamento: T, metal: A }]
-      ].map(([url, u, sel]) => ['/' + url, { pagina: 'produto.html', params: 'p=mts-' + u, sel }]);
+        ['poltrona-veredas-em-tela-mestre-artesao', 'poltrona-veredas-tela', { acabamento: T, metal: A }],
+        // T-283 (26/12/2026)
+        ['cadeira-azalea-com-braco-corda-nautica-mestre-artesao', 'cadeira-azalea-com-braco', { tela: S, metal: A }],
+        ['cadeira-azalea-sem-braco-corda-nautica-mestre-artesao', 'cadeira-azalea-sem-braco', { tela: S, metal: A }],
+        ['espreguicadeira-azalea', 'espreguicadeira-azalea-corda', { tela: S, metal: A }],
+        ['cadeira-dalia-unico', 'cadeira-dalia', { acabamento: T, tela: S, metal: A }],
+        ['poltrona-dalia-unico', 'poltrona-dalia', { acabamento: T, tela: S, metal: A }],
+        ['sofa-dalia-2-lugares-unico', 'sofa-dalia-2-lugares', { acabamento: T, tela: S, metal: A }],
+        ['sofa-dalia-3-lugares', 'sofa-dalia-3-lugares', { acabamento: T, tela: S, metal: A }],
+        ['balanco-casu-fita-slim-nautica-unico', 'balanco-casu-slim', { acabamento: T, tela: S, metal: A }],
+        ['luminaria-solsticio-vetra-mestre-artesao', 'luminaria-solsticio-vetra', { tela: S, metal: A }],
+        ['cadeira-suri-fibra-sintetica-mestre-artesao', 'cadeira-suri-fibra', { acabamento: T, tela: F, metal: A }, FD],
+        ['poltrona-suri-unico', 'poltrona-suri-fibra', { acabamento: T, tela: F, metal: A }, FD],
+        ['sofa-namoradeira-suri-unico', 'namoradeira-suri-fibra', { acabamento: T, tela: F, metal: A }, FD],
+        ['mesa-lateral-lira-p-fibra-sintetica-mestre-artesao', 'mesa-lateral-lira-p-fibra', { tela: F, metal: A }, FD],
+        ['mesa-lateral-lira-m-fibra-sintetica-mestre-artesao', 'mesa-lateral-lira-m-fibra', { tela: F, metal: A }, FD],
+        ['cadeira-viena-unico-mts-c50-1', 'cadeira-viena', { acabamento: T, tela: F, metal: A }, FD],
+        ['mesa-de-centro-viena-unico', 'mesa-de-centro-viena', { tela: F, metal: A }, FD],
+        ['luminaria-viena-mestre-artesao', 'luminaria-viena', { tela: F, metal: A }, FD],
+        ['mesa-leme-6-lugares-com-prato-giratorio-mestre-artesao', 'mesa-leme-prato-giratorio-6-lugares', { metal: A }],
+        ['mesa-leme-8-lugares-com-prato-giratorio-mestre-artesao', 'mesa-leme-prato-giratorio-8-lugares', { metal: A }],
+        ['mesa-leme-10-lugares-com-prato-giratorio-mestre-artesao', 'mesa-leme-prato-giratorio-10-lugares', { metal: A }]
+      ].map(([url, u, sel, ou]) => ['/' + url, { pagina: 'produto.html', params: 'p=mts-' + u, sel, ...(ou ? { ou } : {}) }]);
     })()),
     // MTS-FIM
     // AJ-INI marca AJ (T-266, 22/12/2026): linha de preço = tecido (derivação 208); tecido, madeira e metal são personalizações
@@ -861,7 +883,7 @@
   // a personalização que guarda o acabamento depende da linha: couro e tela têm lista própria em alguns anúncios
   const selAcab = linha => linha === 'Couro legítimo' && cfg.sel.couro ? cfg.sel.couro : /^Tela/.test(linha || '') && cfg.sel.telaLinha ? cfg.sel.telaLinha : cfg.sel.acabamento;
   // trama como linha (Solenne: corda ou fibra): cada linha tem a sua personalização de cor (cfg.tramas = { linha: chave em sel })
-  const selTela = linha => (cfg.tramas && cfg.sel[cfg.tramas[linha]]) || cfg.sel.tela;
+  const selTela = linha => (cfg.tramas && cfg.sel[cfg.tramas[linha]]) || (cfg.ou && Object.values(cfg.ou).find(n => sel(n)?.value)) || cfg.sel.tela;   // cfg.ou = { grupo: seletor }: duas listas de trama, o cliente escolhe uma OU outra
   // Zomm: estado do bloco de escolhas e os tamanhos à venda de cada item de preço (dos filhos do anúncio)
   // medida completa do cartão de tamanho ("180x90"; redonda, "140x140"): há mesas com o mesmo comprimento em duas medidas
   const zomxMed = s => { const n = String(s || '').match(/\d+(?:[.,]\d+)?/g) || []; return /di[âa]metro/i.test(s) ? n[0] + 'x' + n[0] : n.length > 2 ? n[0] + 'x' + n[2] : ''; };
@@ -1060,7 +1082,7 @@
       if (cfg.bru && !okTam) okTam = await trocaCartoes(d.cartoes);
     }
     // só as personalizações que este anúncio tem (o estofado não tem tela)
-    const pares = ['acabamento', 'tela', 'madeira', 'metal', 'laca'].filter(k => cfg.sel[k] && d[k]).map(k => [k === 'acabamento' ? selAcab(d.linha) : k === 'tela' ? selTela(d.linha) : k === 'madeira' && d.selMadeira ? d.selMadeira : cfg.sel[k], d[k]]);
+    const pares = ['acabamento', 'tela', 'madeira', 'metal', 'laca'].filter(k => cfg.sel[k] && d[k]).map(k => [k === 'acabamento' ? selAcab(d.linha) : k === 'tela' ? (cfg.ou && cfg.ou[d.telaGrupo]) || selTela(d.linha) : k === 'madeira' && d.selMadeira ? d.selMadeira : cfg.sel[k], d[k]]);
     let ok = 0;
     for (let tentativa = 0; tentativa < 3 && ok < pares.length; tentativa++) {
       ok = pares.filter(([n, v]) => grava(n, v)).length;
@@ -1068,8 +1090,11 @@
     }
     await zz(700);   // confere de novo: o tema refaz o bloco depois de trocar a linha
     const firmes = pares.filter(([n, v]) => sel(n)?.value === v || grava(n, v)).length;
+    if (cfg.ou && cfg.ou[d.telaGrupo]) for (const [g, n] of Object.entries(cfg.ou)) if (g !== d.telaGrupo && sel(n)?.value) {   // limpa a outra lista: o pedido sai com uma trama só
+      grava(n, ''); const q = [...document.querySelectorAll('.sfc-group')].find(x => x.dataset.name === n); if (q) { q.querySelectorAll('.sfc-sw').forEach(x => x.classList.remove('is-on')); const lb = q.querySelector('.sfc-group-label b'); if (lb) lb.textContent = 'selecione'; }
+    }
     const tudo = okTam && okLinha && firmes === pares.length;
-    const resumo = [cfg.tamanho && d.tamanho ? d.tamanho + ' cm' : '', cfg.cartoes && d.cartoes ? d.cartoes.join(', ') : '', cfg.sel.madeira ? d.madeira : '', cfg.sel.tela && d.tela ? (/SOL/.test(cfg.sel.tela) ? (/corda/.test(selTela(d.linha)) ? 'corda ' : /fibra/.test(selTela(d.linha)) ? 'fibra ' : 'tela ') : /VND/.test(cfg.sel.tela) ? 'tela ' : /SUP/.test(cfg.sel.tela) ? 'recouro ' : 'palha ') + d.tela : '', d.acabamento, cfg.sel.metal && d.metal ? 'metal ' + d.metal : '', cfg.sel.laca && d.laca ? 'pintura ' + d.laca : ''].filter(Boolean).join(', ');
+    const resumo = [cfg.tamanho && d.tamanho ? d.tamanho + ' cm' : '', cfg.cartoes && d.cartoes ? d.cartoes.join(', ') : '', cfg.sel.madeira ? d.madeira : '', cfg.sel.tela && d.tela ? (/SOL/.test(cfg.sel.tela) ? (/corda/.test(selTela(d.linha)) ? 'corda ' : /fibra/.test(selTela(d.linha)) ? 'fibra ' : 'tela ') : /MTS/.test(cfg.sel.tela) ? '' : /VND/.test(cfg.sel.tela) ? 'tela ' : /SUP/.test(cfg.sel.tela) ? 'recouro ' : 'palha ') + d.tela : '', d.acabamento, cfg.sel.metal && d.metal ? 'metal ' + d.metal : '', cfg.sel.laca && d.laca ? 'pintura ' + d.laca : ''].filter(Boolean).join(', ');
     avisa(tudo ? 'Configuração aplicada: ' + resumo : 'Não consegui marcar todas as opções. Confira a seleção abaixo.');
     const alvo = document.querySelector('.sfc-linhas') || sel(cfg.sel.acabamento || cfg.sel.madeira);
     if (alvo && alvo.scrollIntoView) alvo.scrollIntoView({ behavior: 'smooth', block: 'center' });
