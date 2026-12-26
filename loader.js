@@ -384,6 +384,8 @@
         ['mesa-de-jantar-wave-laminada', 'mesa-wave', { tamanho: 187, sel: { madeira: M5 } }]
       ].map(([url, u, c]) => ['/' + url, { pagina: 'produto.html', params: 'p=sv-' + u, ...c }]);
     })()),
+    // Seiva, acabamento combinado (T-279, 26/12/2026): madeira e metal na mesma opção do anúncio
+    ...Object.fromEntries(['aparador-city', 'aparador-malbec', 'mesa-de-centro-malbec'].map(u => ['/' + u + '-seiva', { pagina: 'produto.html', params: 'p=sv-' + u, sel: { madeira: 'Escolha o acabamento (SV):' } }])),
     // MTS-INI Mestre Artesão (T-265, 22/12/2026): preço único (sem derivacao); tecido, trama (fibra, corda ou cordão, entra como "tela") e alumínio são personalizações
     ...Object.fromEntries((() => {
       const T = 'Escolha o Tecido (MTS):', A = 'Escolha a cor do alumínio (MTS):', F = 'Escolha a Fibra Sintética (MTS):', C = 'Escolha a Corda Náutica (MTS):', D = 'Escolha o Cordão Torcido (MTS):';
