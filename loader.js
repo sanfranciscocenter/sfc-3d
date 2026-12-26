@@ -518,6 +518,7 @@
         ['luminaria-solsticio-vetra-mestre-artesao', 'luminaria-solsticio-vetra', { tela: S, metal: A }],
         ['poltrona-pino-unico', 'poltrona-pino', { acabamento: T, tela: F, metal: A }, FD],
         ['sofa-pino-2-lugares-unico', 'sofa-pino-2-lugares', { acabamento: T, tela: F, metal: A }, FD],
+        ['sofa-pino-3-lugares-unico', 'sofa-pino-3-lugares', { acabamento: T, tela: F, metal: A }, FD],
         ['cadeira-huelva-com-braco-unico', 'cadeira-huelva-com-braco', { acabamento: T, tela: F, metal: A }, FD],
         ['cadeira-huelva-sem-braco-unico', 'cadeira-huelva-sem-braco', { tela: F, metal: A }, FD],
         ['base-de-mesa-huelva-mestre-artesao', 'base-de-mesa-huelva', { tela: F, metal: A }, FD],
