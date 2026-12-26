@@ -89,6 +89,7 @@
     model-viewer { height:calc(100vh - 56px); min-height:520px; }
     .painel { padding-top:12px; }
   }
+.usar[hidden] { display:none !important; }
 </style>
 </head>
 <body>
@@ -256,7 +257,7 @@ const PALHAS0 = EH_VND ? (EH_CMB ? CMB : VND).telas : PALHAS_ALMA;
 // grupoTela em lista (['corda', 'fibra']): anúncio em que a trama é a linha de preço (P.tramas = { grupo: nome da linha no site }). Entram as duas listas;
 // dentro da loja só aparecem as das linhas que o anúncio tem à venda, e a escolha troca a linha na página
 const GRUPOS_TELA = P && Array.isArray(P.grupoTela) ? P.grupoTela : null;
-const PALHAS = PALHAS0.some(t => t[2] === 'sling' || t[2] === 'fibra') ? PALHAS0.filter(t => GRUPOS_TELA ? GRUPOS_TELA.includes(t[2] || 'corda') : (t[2] || 'corda') === ((P && P.grupoTela) || 'corda')) : PALHAS0;
+const PALHAS = PALHAS0.some(t => t[2] === 'sling' || t[2] === 'fibra' || t[2] === 'fita') ? PALHAS0.filter(t => GRUPOS_TELA ? GRUPOS_TELA.includes(t[2] || 'corda') : (t[2] || 'corda') === ((P && P.grupoTela) || 'corda')) : PALHAS0;
 
 /* ---------- 1. Modelo ---------- */
 function analisa(geo) {
@@ -812,6 +813,7 @@ async function prepararModelo(largura) {
     const porPapel = {};
     for (const p of pecas) {
       const papel = p.papel || P.partes['#' + p.i] || P.partes[p.nomeMat] || ((P.regras || []).find(([re]) => re.test(p.nomeMat)) || [])[1] || P.partes['*'] || 'original';   // regras = [expressão, papel] para nomes de material parecidos
+      if (P.tampoLaca && p.nomeMat === 'LACA') { const q = estado.lq ? 'laca' : 'madeira'; (porPapel[q] = porPapel[q] || []).push(p.geo); continue; }
       if (papel === 'oculto') continue;
       if (papel === 'original') { const m = new THREE.Mesh(p.geo, p.original); m.name = 'original' + p.i; cena.add(m); continue; }
       if (papel !== 'palha' || EH_VND) { (porPapel[papel] = porPapel[papel] || []).push(p.geo); continue; }
@@ -822,12 +824,13 @@ async function prepararModelo(largura) {
         (porPapel.forro = porPapel.forro || []).push(f);
       }
     }
+    const luzFrente = g => { const q = g.attributes.normal, v = new THREE.Vector3(); for (let i = 0; i < q.count; i++) { v.fromBufferAttribute(q, i); if (v.y > 0.3) { v.z += 1.1 * (v.y - 0.3); v.normalize(); q.setXYZ(i, v.x, v.y, v.z); } } };   // T-284: tampo no mesmo tom dos pés (a luz do estúdio vem da frente)
     for (const [papel, geos] of Object.entries(porPapel)) {
       papeis.add(papel);
       const modo = /^madeira(Topo|Dentro|Sulco)$/.test(papel) ? 'madeira' : papel === 'madeira' || papel === 'palha' ? papel : 'tecido';
       if (papel === 'madeira' && KF.madPainel && !(KF.madPainel.fora && KF.madPainel.fora.test(CHAVE))) {   // peça fina no material de sempre; tampo e painel num material à parte, com a textura longa
         const ans = geos.map(g => [g, analisa(g)]);
-        for (const [so, nm] of [['fino', 'madeira'], ['painel', 'madeiraPainel']]) { const gs = ans.map(([g, a]) => monta(g, a, 'madeira', so)).filter(g => g.attributes.position.count); if (gs.length) { const m = new THREE.Mesh(junta(gs), mats[nm]); m.name = nm; cena.add(m); } }
+        for (const [so, nm] of [['fino', 'madeira'], ['painel', 'madeiraPainel']]) { const gs = ans.map(([g, a]) => monta(g, a, 'madeira', so)).filter(g => g.attributes.position.count); if (gs.length) { const gj = junta(gs); if (P.luzTampo) luzFrente(gj); const m = new THREE.Mesh(gj, mats[nm]); m.name = nm; cena.add(m); } }
         continue;
       }
       if (papel === 'mesaTopo') {   // face de cima: UV de 0 a 1 na medida do tampo; lateral e face de baixo: a madeira da base
@@ -838,6 +841,7 @@ async function prepararModelo(largura) {
       if (papel === 'madeiraTopo') { const partes = porCima(junta(geos.map(g => monta(g, analisa(g), modo)))); for (const nm of ['madeiraTopo', 'madeiraBorda']) if (partes[nm]) { const m = new THREE.Mesh(partes[nm], mats[nm]); m.name = nm; cena.add(m); } continue; }
       const gj = junta(geos.map(g => monta(g, analisa(g), modo)));
       if (P.marca === 'mts' && (papel === 'palha' || papel === 'tecido')) { const q = gj.attributes.normal, v = new THREE.Vector3(); for (let i = 0; i < q.count; i++) { v.fromBufferAttribute(q, i); const y = Math.abs(v.y); if (y > 0.3) { v.z += Math.sign(v.y) * 1.1 * (y - 0.3); v.normalize(); q.setXYZ(i, v.x, v.y, v.z); } } }   // T-283: a luz do estúdio vem da frente; o assento ficava mais escuro que o encosto
+      if (papel === 'branco' && P.marca === 'vnd') { luzFrente(gj); mats.branco.emissive.setScalar(0.12); }   // T-284: o tampo do colchão não fica cinza
       const m = new THREE.Mesh(gj, mats[papel]); m.name = papel; cena.add(m);
     }
   }
@@ -938,19 +942,19 @@ const CAT = EH_KF ? {
 };
 // P.modelos: o anúncio tem a derivação "Modelo" que decide o acabamento do pé (inox, metalizado na cor do metal, pintado na laca).
 // A lista do 3D junta tudo: [rótulo, cor, texto do Modelo no site, personalização que guarda a cor ('metal' | 'laca' | ''), valor]
-const METAIS = P && P.modelos ? P.modelos.flatMap(mo => mo.usa === 'metal' ? KF.metais.map(([n, c]) => [(mo.pre || '') + n, c, mo.linha, 'metal', n]) : mo.usa === 'laca' ? (KF.lacas || []).map(([n, c]) => [(mo.pre != null ? mo.pre : 'Pintado ') + n, c, mo.linha, 'laca', n]) : [[mo.nome, mo.cor, mo.linha, '', '']]) : EH_KF ? KF.metais : [];
+const METAIS = P && P.modelos ? P.modelos.flatMap(mo => mo.usa === 'metal' ? KF.metais.map(([n, c]) => [(mo.pre || '') + n, c, mo.linha, 'metal', n]) : mo.usa === 'laca' ? (KF.lacas || []).map(([n, c]) => [(mo.pre != null ? mo.pre : 'Pintado ') + n, c, mo.linha, 'laca', n]) : [[mo.nome, mo.cor, mo.linha, '', '']]) : EH_KF ? [...(P.metaisMais || []), ...KF.metais] : [];   // metaisMais: cor de metal que só este anúncio tem
 // P.metalDaMadeira: o anúncio junta madeira e metal numa opção só (Seiva City e Malbec); a opção é a da madeira e o metal acompanha: { opção do anúncio: nome do metal }
 const METAL_SOLTO = METAIS.length > 0 && !(P && P.metalDaMadeira);
 const MODELO = () => P && P.modelos ? METAIS[estado.x] : null, MODL = () => P && P.modeloCartao ? null : MODELO();   // modeloCartao (Ateliê Brunido): a estrutura é um cartão; a linha de preço continua sendo a do tecido
 const MADS = EH_KF ? (P.grupoMad ? KF.madeiras.filter(m => m[4] === P.grupoMad) : P.laminas ? KF.madeiras.filter(m => m[3] && P.laminas.includes(m[3].esp) && !(P.zx && P.zx.so && P.zx.so[m[3].esp] && !P.zx.so[m[3].esp].includes(m[0]))) : P.madeiras ? KF.madeiras.filter(m => !m[3] && P.madeiras.includes(m[0])) : KF.madeiras.filter(m => !m[3] && m[4] !== 'cin')) : MADEIRAS;
 // Vindima, móveis em lâmina: cada opção é madeira + cor; no site a madeira é um cartão (linha) e a cor, a personalização dessa madeira
-const infoMad = m => { const e = m && m[3]; if (!e) return null; if (e.esp === 'laca' && P.lacaNoJequitiba) return { linha: KF.especies.jequitiba.linha, sel: P.selJequitiba, valor: 'Laca ' + e.valor }; const E = KF.especies[e.esp]; return { linha: E.linha, sel: (e.esp === 'jequitiba' && P.selJequitiba) || E.sel, valor: e.valor }; };   // KF: [nome, cor]; Alma: [nome, arquivo, rugosidade]
+const infoMad = m => { const e = m && m[3]; if (!e) return null; if (e.esp === 'laca' && P.lacaNoJequitiba) return { linha: KF.especies.jequitiba.linha, sel: P.selJequitiba, valor: 'Laca ' + e.valor }; const E = KF.especies[e.esp]; return { linha: E.linha, sel: P.selMad || (e.esp === 'jequitiba' && P.selJequitiba) || E.sel, valor: e.valor }; };   // KF: [nome, cor]; Alma: [nome, arquivo, rugosidade]
 const TAMANHOS = (P && P.tamanhos) || [], TAM_NOMES = (P && P.tamanhoNomes) || null, TAM_ROT = (P && P.tamanhoRotulos) || TAM_NOMES;   // rótulo curto na tela quando o nome do cartão do site é longo (mesas Litoral)   // camas: Solteiro, Casal, Queen, King
 const telaTipo = () => /^Sint/.test(PALHAS[estado.e][0]) ? 'sintética' : 'natural';
 const grupoDaTela = i => PALHAS[i][2] || 'corda', linhaTrama = () => GRUPOS_TELA && P.tramas ? P.tramas[grupoDaTela(estado.e)] || '' : '';
 if (EH_KF) {
   estado.t = CAT.valido(par.get('t')) ? par.get('t') : (LINHAS[0] || [0, ['']])[1][0];   // marca sem tecido (Zomm): lista vazia
-  estado.x = num('x', METAIS.length - 1, Math.max(0, METAIS.findIndex(q => q[0] === KF.metalAbre))); estado.m = num('m', MADS.length - 1, 0);
+  estado.x = num('x', METAIS.length - 1, Math.max(0, METAIS.findIndex(q => q[0] === KF.metalAbre))); estado.m = num('m', MADS.length - 1, P.madAbre ? Math.max(0, MADS.findIndex(q => q[3] && q[3].esp === P.madAbre)) : 0);
   estado.z = num('z', TAMANHOS.length - 1, Math.max(0, TAMANHOS.indexOf(P.tamanhoAbre || P.tamanhoBloco)));
 }
 const larguraAtual = () => TAMANHOS.length ? TAMANHOS[estado.z] / 100 : 0;
@@ -1024,7 +1028,7 @@ const zGanho = (cor, o) => { const k = (o && o.ganho) || (ZX && ZX.ganhoTopo) ||
 const zBase = o => [...((o && o.base) || [1, 1, 1]), 1];   // base e lateral do tampo: a luz chega forte e quente; o.base = [r, g, b] por tom traz a cor para a da foto do anúncio
 const zExiste = (k, g, i) => { const cm = i == null ? null : TAMANHOS[i]; const it = (ZX.itens[k] || {})[g]; if (!it || (k === 'marc' && !ZO.marc) || (ZO.sem || []).some(s => s === k || s === k + '|' + g)) return false; if (zFilhos) return !!zFilhos[it] && (cm == null || zFilhos[it].includes(zPorMed ? zMed(i) : cm)); return cm == null || !((ZO.semTamanho || ZX.semTamanho || {})[k] || []).includes(cm); };
 const zPlaca = () => !!ZX && zTampo().k !== 'madeira' && zTampo().k !== 'marc', zRaio = () => ZX && estado.ct && zTemCanto() ? ZX.cantos[estado.ct - 1][1] : 0;
-const chaveModelo = () => String(larguraAtual()) + (IX ? '|' + estado.z : '') + (ZX ? '|' + estado.z + '|' + zRaio() + '|' + zPlaca() + '|' + zFormato() + '|' + (estado.bd || 0) + (zTampo().k === 'marc' ? '|m' : '') : '');
+const chaveModelo = () => String(larguraAtual()) + (P.tampoLaca && estado.lq ? '|laca' : '') + (IX ? '|' + estado.z : '') + (ZX ? '|' + estado.z + '|' + zRaio() + '|' + zPlaca() + '|' + zFormato() + '|' + (estado.bd || 0) + (zTampo().k === 'marc' ? '|m' : '') : '');
 // combinação que o anúncio não vende (ex.: marmorizado com base ebanizada, TS em 320): troca a madeira ou o tamanho pelo mais próximo e avisa
 function zAcerta() {
   const T = zTampo(), k = T.k; let av = '';
@@ -1123,6 +1127,8 @@ async function aplica() {
   if (t && tc) { const e = CAT.escala(estado.t); for (const info of [t.pbrMetallicRoughness.baseColorTexture, t.normalTexture]) { const s = info && info.texture && info.texture.sampler; if (s && s.setScale) s.setScale({ u: e, v: e }); } }
   if (t && corT) { t.pbrMetallicRoughness.baseColorTexture.setTexture(null); t.normalTexture.setTexture(null); t.pbrMetallicRoughness.setBaseColorFactor(corT); t.pbrMetallicRoughness.setRoughnessFactor(rough); }
   const cs = mat('costura'); if (cs && tc) { const k = (KF.fator || 1) * (/couro/i.test(CAT.tipo(estado.t)) ? 0.5 : 0.82), pb = cs.pbrMetallicRoughness, e = CAT.escala(estado.t); pb.setBaseColorFactor([k, k, k, 1]); pb.baseColorTexture.setTexture(tc); pb.setRoughnessFactor(1); const s = pb.baseColorTexture.texture && pb.baseColorTexture.texture.sampler; if (s && s.setScale) s.setScale({ u: e, v: e }); }   // costura: mais marcada no couro, quase sumida nos tecidos de pelo
+  const lqm = P.tampoLaca && mat('laca'); if (lqm) { lqm.pbrMetallicRoughness.setBaseColorFactor(estado.lc); lqm.pbrMetallicRoughness.setRoughnessFactor(0.12); }
+  const vcm = P.vidroCor && mat('vidro'); if (vcm) vcm.pbrMetallicRoughness.setBaseColorFactor(estado.vc || [0.87, 0.91, 0.9, 0.28]);
   const mt = mat('metal'); if (mt && METAIS.length) { mt.pbrMetallicRoughness.setBaseColorFactor(METAIS[estado.x][1]); mt.pbrMetallicRoughness.setMetallicFactor(P.pintado ? 0.05 : 0.55); mt.pbrMetallicRoughness.setRoughnessFactor(P.pintado ? (/brilhante/i.test(METAIS[estado.x][0]) ? 0.28 : 0.62) : 0.45); }   // pintado (Mestre Artesão): alumínio com pintura fosca, sem brilho de metal
   if (p && pc) { p.pbrMetallicRoughness.baseColorTexture.setTexture(pc); p.setAlphaMode('MASK'); p.setAlphaCutoff(0.5); p.setDoubleSided(true); }
   const f = mat('forro'); if (f) f.pbrMetallicRoughness.setBaseColorFactor(PALHAS[estado.e][3]);
@@ -1214,11 +1220,12 @@ function ajustaGrupos() {   // só aparecem os grupos de opção que este produt
   if (EH_KF) boxT.closest('.grupo').querySelector('h2').firstChild.textContent = P.tituloTecido || 'Tecido ';
   if (EH_VND) boxE.closest('.grupo').querySelector('h2').firstChild.textContent = P.tituloTela || KF.tituloTela || 'Tela ';
   const itens = [TAMANHOS.length && 'o tamanho', tem('madeira') && !(EH_KF && MADS.length < 2) && (P.artigoMadeira || 'a madeira'), tem('palha') && !(EH_VND && PALHAS.length < 2) && (EH_VND ? P.artigoTela || KF.artigoTela || 'a tela' : 'a palha'), tem('tecido') && (P.tituloTecido ? (/^Tela/.test(P.tituloTecido) ? 'a tela' : /^Feltro/.test(P.tituloTecido) ? 'o feltro' : /^Revest/.test(P.tituloTecido) ? 'o revestimento' : 'o couro') : EH_KF ? 'o tecido' : 'o acabamento'), METAL_SOLTO && tem('metal') && (P.artigoMetal || 'o metal')].filter(Boolean);
+  if (P.soVer) $('usar').hidden = true;
   if (P.tituloMadeira) boxM.closest('.grupo').querySelector('h2').firstChild.textContent = P.tituloMadeira + ' ';
   if (P.tituloMetal) $('g-metal').querySelector('h2').firstChild.textContent = P.tituloMetal + ' ';
   const lista = itens.length > 1 ? itens.slice(0, -1).join(', ') + ' e ' + itens.at(-1) : itens[0] || 'as opções';
   const peca = /^banqueta/i.test(P.nome) ? 'a banqueta' : /^poltrona/i.test(P.nome) ? 'a poltrona' : /^sof/i.test(P.nome) ? 'o sofá' : /^cama/i.test(P.nome) ? 'a cama' : /^(mesa|c.moda|estante|escrivaninha|cristaleira|lumin|carrinho|puff|pufe|bar )/i.test(P.nome) ? 'a peça' : /^(aparador|buffet|espelho|cabideiro)/i.test(P.nome) ? 'o móvel' : /^recamier/i.test(P.nome) ? 'o recamier' : /^chaise/i.test(P.nome) ? 'a chaise' : /^cadeira/i.test(P.nome) ? 'a cadeira' : 'a peça';
-  document.querySelector('.texto').textContent = ZX ? 'Escolha ' + ['o tampo', ZMN.length && 'o tampo menor', 'a madeira', 'o tamanho', ZFM.length && 'o formato', ZBD.length && 'a borda', ZO.canto && 'o canto'].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' e $1') + ' e veja a mesa mudar na hora. No celular, toque em “Ver no meu ambiente” para colocar a mesa na sua sala.' : `Escolha ${lista} e veja a peça mudar na hora. No celular, toque em “Ver no meu ambiente” para colocar ${peca} na sua sala.`;
+  document.querySelector('.texto').textContent = P.soVer ? 'Gire e aproxime para ver a peça de todos os lados. No celular, toque em “Ver no meu ambiente” para colocar a peça na sua sala.' : ZX ? 'Escolha ' + ['o tampo', ZMN.length && 'o tampo menor', 'a madeira', 'o tamanho', ZFM.length && 'o formato', ZBD.length && 'a borda', ZO.canto && 'o canto'].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' e $1') + ' e veja a mesa mudar na hora. No celular, toque em “Ver no meu ambiente” para colocar a mesa na sua sala.' : `Escolha ${lista} e veja a peça mudar na hora. No celular, toque em “Ver no meu ambiente” para colocar ${peca} na sua sala.`;
 }
 
 if (EMBED) {
@@ -1243,7 +1250,7 @@ if (EMBED) {
       const ff = ZFM.findIndex(f => f[0] === s.formato); if (ff >= 0) estado.fm = ff; estado.bd = ZBD.findIndex(b => b[0] === s.borda) + 1;
       aplica(); return;
     }
-    const noSite = [].concat(d.cartoes || []), m = MADS.findIndex(x => { const i = infoMad(x); return i ? !!d.todos && d.todos[i.sel] === i.valor && (P.linhaDaMadeira ? d.linha === i.linha : noSite.includes(i.linha)) : x[0] === d.madeira; }); if (m >= 0) estado.m = m;
+    const noSite = [].concat(d.cartoes || []), m = MADS.findIndex(x => { const i = infoMad(x); return i ? !!d.todos && d.todos[i.sel] === i.valor && (P.linhaDaMadeira ? d.linha === i.linha : P.semCartaoMad ? true : P.selEspecie ? d.todos[P.selEspecie] === i.linha : noSite.includes(i.linha)) : x[0] === d.madeira; }); if (m >= 0) estado.m = m;
     const e = PALHAS.findIndex(x => x[0] === d.tela); if (e >= 0) estado.e = e;
     if (GRUPOS_TELA && P.tramas) {   // trama como linha: ficam só as listas das linhas à venda neste anúncio; sem cor escolhida, começa na linha marcada na página
       const aVenda = GRUPOS_TELA.filter(g => (precos && precos[P.tramas[g]]) || P.tramas[g] === d.linha), vale = aVenda.length ? aVenda : GRUPOS_TELA;
@@ -1262,13 +1269,16 @@ if (EMBED) {
       if (d.acabamento && !CAT.valido(c) && tem('tecido')) falta.push('acabamento: ' + d.acabamento);
       parent.postMessage({ sfc3d: 'eco', falta }, '*');
     }
+    if (P.vidroCor) { const nv = noSite.find(n => P.vidroCor[n]); estado.vc = nv ? P.vidroCor[nv] : ''; }
+    if (P.tampoLaca) { const L = P.tampoLaca, lq = noSite.includes(L.cartao) || d.linha === L.cartao; estado.lc = L.cores[(d.todos || {})[L.sel]] || L.cores[L.abre]; if (!!estado.lq !== lq) { estado.lq = lq; trocaModelo(); } }
     marcaTudo(); aplica();
   });
   $('usar').addEventListener('click', () => ZX ? parent.postMessage(zUsar(), '*') : parent.postMessage({
     sfc3d: 'usar', madeira: !tem('madeira') ? '' : infoMad(MADS[estado.m]) ? infoMad(MADS[estado.m]).valor : MADS[estado.m][0], selMadeira: infoMad(MADS[estado.m]) ? infoMad(MADS[estado.m]).sel : '', tela: tem('palha') ? PALHAS[estado.e][0] : '', telaGrupo: GRUPOS_TELA && P.nomesTela && tem('palha') ? grupoDaTela(estado.e) : '',   // telaGrupo: anúncio com duas listas de trama, uma OU outra (Mestre Artesão: fibra ou cordão)
     acabamento: tem('tecido') ? CAT.valorSite(estado.t) : '', linha: IX ? IX.nomes[ixTipo()] : GRUPOS_TELA && tem('palha') ? linhaTrama() : P.linhaDaMadeira ? infoMad(MADS[estado.m]).linha : MODL() ? MODL()[2] : tem('tecido') && !P.semLinha ? CAT.linha(estado.t) : P.linhaTela && tem('palha') ? 'Tela ' + telaTipo() : '',
     laca: MODELO() && MODELO()[3] === 'laca' ? MODELO()[4] : '',
-    cartoes: [infoMad(MADS[estado.m]) && tem('madeira') && !P.linhaDaMadeira && infoMad(MADS[estado.m]).linha, ...(P.cartoesFixos || []), P.modeloCartao && MODELO() && MODELO()[2], TAM_NOMES && TAM_NOMES[estado.z], P.cartaoTela && tem('palha') && 'Encosto tela ' + telaTipo()].filter(Boolean),
+    fixa: P.selEspecie ? { [P.selEspecie]: infoMad(MADS[estado.m]).linha } : undefined,   // personalização que acompanha a madeira
+    cartoes: [infoMad(MADS[estado.m]) && tem('madeira') && !P.linhaDaMadeira && !P.selEspecie && !P.semCartaoMad && infoMad(MADS[estado.m]).linha, ...(P.cartoesFixos || []), P.modeloCartao && MODELO() && MODELO()[2], TAM_NOMES && TAM_NOMES[estado.z], P.cartaoTela && tem('palha') && 'Encosto tela ' + telaTipo()].filter(Boolean),
     metal: MODELO() ? (MODELO()[3] === 'metal' ? MODELO()[4] : '') : METAL_SOLTO && tem('metal') ? METAIS[estado.x][0] : '', tamanho: TAM_NOMES ? '' : TAMANHOS.length ? TAMANHOS[estado.z] : ''
   }, '*'));
 }
