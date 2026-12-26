@@ -25,6 +25,9 @@ export const VEL = {
   ],
   mini: { arquivo: 'vel/tecidos-mini2.jpg', colunas: 12, linhas: 8, ordem: '101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,301,302,303,304,305,306,307,308,309,310,311,312,313,314,315,316,317,318,319,320,321,322,401,402,403,404,405,406,407,408,501,502,503,504,505,506,507,508,509,510,-,c501,c502,c503,c504,c505,c506,c507,c508'.split(',') },
   // pés: o anúncio não tem escolha de madeira nem de metal
-  madeiras: [['Padrão', '#6B4A36', '../kf/madeiras/imbuia.jpg']],
+  madeiras: [['Padrão', '#6B4A36', '../kf/madeiras/imbuia.jpg'],
+    ['Lâmina natural', '#C0936A', 'lamina.jpg', { esp: 'lamina', valor: 'Natural' }]],   // T-284: mesas em lâmina única (tom medido nas fotos)
+  especies: { lamina: { linha: '', sel: '' } },
+  madPainel: { pasta: 'painel', larg: 1.2, comp: 1.8, relevo: 0.8, fora: /^vel-(?!mesa)/ },   // só as mesas usam a textura longa
   metais: []
 };
