@@ -94,8 +94,8 @@ const IPE_MESA_T = {
 };
 const IPE_M8 = 'm180x100 m200x100 m220x105 m240x110 m270x110 c220x120 c260x120 c300x120';
 // tams = tipo + comprimento x profundidade de cada tamanho do anúncio; base = comprimento do tampo sob o qual a base foi desenhada no bloco; o.fundoBase = idem na profundidade (mesa de quatro pés)
-const IPE_MESA = (arq, nome, tams, base, o = {}) => { const t = tams.split(' ').map(s => [s[0], ...s.slice(1).split('x').map(Number)]); return ['ipe-mesa-de-jantar-' + arq, { nome: 'Mesa de Jantar ' + nome, sobre: 'Ateliê Ipê', marca: 'ipe', glb: 'ipe/modelos/mesa-de-jantar-' + arq + '.glb', partes: { MADEIRA: 'madeira', PRETO: 'preto', '*': 'madeira' }, tituloMadeira: 'Cor da madeira', artigoMadeira: 'a cor da madeira',
-  tamanhos: t.map(x => x[1]), fundos: t.map(x => x[2]), tamanhoNomes: t.map(x => x[1] + ' cm x ' + Math.round(IPE_MESA_T.altura[x[0]] * 100) + ' cm x ' + x[2] + ' cm (L x A x P)'), tamanhoRotulos: t.map(x => x[1] + ' × ' + x[2] + ' cm'),
+const IPE_MESA = (arq, nome, tams, base, o = {}) => { const t = tams.split(' ').map(s => [s[0], ...s.slice(1).split('x').map(Number)]); return ['ipe-mesa-de-jantar-' + arq, { nome: 'Mesa de Jantar ' + nome, sobre: 'Ateliê Ipê', marca: 'ipe', glb: 'ipe/modelos/mesa-de-jantar-' + arq + '.glb', partes: { TECIDO: 'tecido', MADEIRA: 'madeira', PRETO: 'preto', '*': 'madeira' }, tituloMadeira: 'Cor da madeira', artigoMadeira: 'a cor da madeira',
+  tamanhos: t.map(x => x[1]), fundos: t.map(x => x[2]), tamanhoNomes: t.map(x => x[1] + ' cm x ' + (o.altNome || Math.round(IPE_MESA_T.altura[x[0]] * 100)) + ' cm x ' + x[2] + ' cm (L x A x P)'), tamanhoRotulos: t.map(x => x[1] + ' × ' + x[2] + ' cm'),
   estica: { base, braco: 0.02, rigido: o.rigido || 0.3 }, mesa: { ...IPE_MESA_T, tipos: t.map(x => x[0]), ganho: [2.0, 1.95, 1.85], tom: 0.1, abre: Math.max(0, t.findIndex(x => x[0] === 'm' && x[1] === 240)), fundoBase: o.fundoBase || 0, gira: !!o.gira, ...(o.cor ? { cor: o.cor } : {}) } }]; };
 const ZOM_39 = Object.fromEntries([
   ZOM_N(['Terreiro', 'terreiro'], { abre: 'madeira', mad: 'Jequitibá Natural' }, { ...ZOM_M('160x90 180x90 200x90 220x100 240x110 260x110 274x110 300x110'), laminas: ['cj', 'eb', 'la'], tamanhoBloco: 240, partes: { PERNA: 'madeira' }, estica: { base: 2.4, braco: 0.4, rigido: 0.5 }, esticaZ: { base: 1.2, braco: 0.4, rigido: 0.3 }, tampoGerado: { ...ZOM_LAJE, veio: 2 } }),
@@ -181,6 +181,12 @@ export const PRODUTOS = {
   'bru-banqueta-roseta': BRU_P('Banqueta Roseta', 'banqueta-roseta'),
   'bru-poltrona-cabochao-giratoria': BRU_P('Poltrona Cabochão Giratória', 'poltrona-cabochao-giratoria'),
   'bru-poltrona-entrelace': BRU_P('Poltrona Entrelace', 'poltrona-entrelace'),
+  // T-284: blocos prontos
+  'bru-mesa-de-jantar-topazio-redonda': BRU_P('Mesa de Jantar Topázio Redonda', 'mesa-de-jantar-topazio-redonda', { tamanhos: [150, 160], tamanhoBloco: 160, redonda: true, laminas: ['laca', 'formica', 'vidro', 'carvalho', 'nogueira1', 'extraclear', 'pauferro'] }),
+  'bru-mesa-lateral-alfinete': BRU_P('Mesa Lateral Alfinete', 'mesa-lateral-alfinete', { laminas: ['laca', 'formica', 'vidro', 'espprata', 'carvalho', 'nogueira1', 'espbronze', 'marmorizado', 'extraclear', 'recouro', 'pauferro'] }),
+  'bru-banco-baguete': BRU_P('Banco Baguete', 'banco-baguete', { madAbre: 'carvalho', tituloMadeira: 'Prateleira', artigoMadeira: 'a prateleira', semCartaoMad: true, selMad: 'Escolha o acabamento da madeira (BRU):', laminas: ['carvalho', 'pauferro', 'nogueira1', 'laca'], tamanhos: [140, 160, 180, 200], tamanhoNomes: [140, 160, 180, 200].map(t => t + ' cm x 45 cm x 40 cm (L x A x P)'), tamanhoRotulos: ['140 cm', '160 cm', '180 cm', '200 cm'], tamanhoBloco: 160, estica: { base: 1.60, braco: 0.2, rigido: 0.3 } }),
+  'bru-aparador-pave': BRU_P('Aparador Pavê', 'aparador-pave', { tamanhos: [140, 160, 180, 200], fundos: [40, 50, 50, 50], fundoBloco: 50, tamanhoNomes: ['140 cm x 80 cm x 40 cm (L x A x P)', '160 cm x 80 cm x 50 cm (L x A x P)', '180 cm x 80 cm x 50 cm (L x A x P)', '200 cm x 80 cm x 50 cm (L x A x P)'], tamanhoRotulos: ['140 × 40 cm', '160 × 50 cm', '180 × 50 cm', '200 × 50 cm'], tamanhoBloco: 180, estica: { base: 1.80, braco: 0.02, rigido: 0.3 }, laminas: ['laca', 'formica', 'vidro', 'espprata', 'carvalho', 'nogueira1', 'espbronze', 'extraclear', 'recouro', 'pauferro'] }),
+  'bru-poltrona-filigrana': BRU_P('Poltrona Filigrana', 'poltrona-filigrana'),
   'bru-poltrona-faceta': BRU_P('Poltrona Faceta', 'poltrona-faceta', { semTecido: /^Couro natural/ }),
   'bru-poltrona-pensil': BRU_P('Poltrona Pênsil', 'poltrona-pensil', { semTecido: /^Couro natural/ }),
   'bru-poltrona-serpentina': BRU_P('Poltrona Serpentina', 'poltrona-serpentina'),
@@ -250,6 +256,17 @@ export const PRODUTOS = {
   // Velluto (T-257): tecido pela personalização "Escolha o tecido (VEL):", linhas na derivação 208, tamanho em cartões. Catálogo em vel/catalogo.js.
   // Sofá Ônix: bloco de 281 × 75 × 95 cm gravado na medida do anúncio (276 × 77 × 90). TECIDO = corpo; PALHA, COURO e CUPULA = as três almofadas bola
   // (mesmo revestimento do sofá); PRETO, ACO e INOX = sapatas. 206 e 226 cm acompanham 2 almofadas (a da direita não aparece); 256 e 276 cm, 3.
+  // T-284: mesas em madeira única. soVer = nada a escolher, o botão de aplicar some
+  ...Object.fromEntries((() => {
+    const M = (arq, nome, o = {}) => ['vel-' + arq, { nome, sobre: '', marca: 'vel', glb: 'vel/modelos/' + arq + '.glb', luzTampo: true, laminas: ['lamina'], veioEmPe: true, partes: { MADEIRA: 'madeira', PRETO: 'preto', VIDRO: 'vidro' }, ...o }];
+    const L = (arq, nome, d, a) => M(arq, nome, { glb: undefined, tamanhos: [1, 2, 3], tamanhoBloco: 1, tamanhoNomes: ['Menor · ' + d + ' cm x ' + a[0] + ' cm x ' + d + ' cm (L x A x P)', 'Maior · ' + d + ' cm x ' + a[1] + ' cm x ' + d + ' cm (L x A x P)', 'Conjunto · maior e menor'], tamanhoRotulos: ['Menor', 'Maior', 'Conjunto'], glbTam: ['menor', 'maior', 'conjunto'].map(s => 'vel/modelos/' + arq + '-' + s + '.glb') });
+    return [
+      M('mesa-de-centro-delta', 'Mesa de Centro Delta', { soVer: true }), M('mesa-de-centro-nervura', 'Mesa de Centro Nervura', { soVer: true }), M('mesa-de-escritorio-nervura', 'Mesa de Escritório Nervura', { soVer: true }),
+      M('mesa-de-jantar-ampulheta', 'Mesa de Jantar Ampulheta', { soVer: true }), M('mesa-de-jantar-apice', 'Mesa de Jantar Ápice', { soVer: true }), M('mesa-de-jantar-delta', 'Mesa de Jantar Delta', { soVer: true }),
+      M('mesa-de-jantar-nacar', 'Mesa de Jantar Nácar', { tamanhos: [130, 140], tamanhoBloco: 140, redonda: true, tamanhoNomes: [130, 140].map(t => t + ' cm x 77 cm x ' + t + ' cm (L x A x P)'), tamanhoRotulos: ['130 cm', '140 cm'] }),
+      L('mesa-lateral-apice', 'Mesa Lateral Ápice', 40, [48, 58]), L('mesa-lateral-nacar', 'Mesa Lateral Nácar', 40, [50, 60])
+    ];
+  })()),
   'vel-onix-sofa': { nome: 'Sofá Ônix', sobre: '', marca: 'vel', glb: 'vel/modelos/sofa-onix.glb?v=2', partes: { TECIDO: 'tecido', MADEIRA: 'costura', PALHA: 'tecido', ACO: 'costura', CUPULA: 'tecido', INOX: 'costura', PRETO: 'preto' }, tamanhos: [206, 226, 256, 276], tamanhoBloco: 276, estica: { base: 2.76, braco: 0.68, rigido: 0.3 }, ocultaEm: { 206: ['#5', '#6'], 226: ['#5', '#6'], 256: ['#2', '#4'], 276: ['#2', '#4'] } },
   // Sofá Ônix Angular: bloco de 260 × 81 × 93 cm gravado em 260 × 77 × 90. TECIDO = base e encosto; PALHA = almofada meia-lua; COURO e CUPULA = as duas
   // almofadas bola; PRETO, ACO e INOX = sapatas. Só a faixa do meio estica (zona); a ponta sem encosto e a curva do braço não deformam.
@@ -825,6 +842,10 @@ export const PRODUTOS = {
   'sol-poltrona-agave': SOL_P('Poltrona Agave', 'poltrona-agave'),   // 85 × 75 × 70 cm
   'sol-sofa-agave-2': SOL_P('Sofá Agave 2 Lugares', 'sofa-agave-2-lugares'),   // 165 × 75 × 71 cm
   'sol-mesa-centro-agave': SOL_P('Mesa de Centro Agave', 'mesa-de-centro-agave'),   // 70 × 35 × 70 cm, toda em alumínio
+  // T-284: Balanço Agave, Âmbar, Chaises Graça e Miragem, Rede Riviera (fita) e as duas mesas Villa (saem do mesmo bloco)
+  ...Object.fromEntries([['balanco-agave', 'Balanço Agave'], ['balanco-ambar', 'Balanço Âmbar'], ['chaise-graca', 'Chaise Graça'], ['chaise-miragem', 'Chaise Miragem'], ['mesa-de-centro-villa', 'Mesa de Centro Villa'], ['mesa-de-canto-villa', 'Mesa de Canto Villa'], ['balanco-eclipse', 'Balanço Eclipse'], ['pufe-eclipse', 'Pufe Eclipse']]
+    .map(([arq, nome]) => ['sol-' + arq, SOL_P(nome, arq)])),
+  'sol-rede-riviera': SOL_P('Rede Riviera', 'rede-riviera', { grupoTela: 'fita', tituloTela: 'Fita ', artigoTela: 'a fita' }),
   'sol-mesa-canto-agave': SOL_P('Mesa de Canto Agave', 'mesa-de-canto-agave'),   // 50 × 47 × 50 cm, toda em alumínio
   // Coleções Villa, Sirênia, Terroir e Halo: nestes blocos a corda é geometria de verdade (centenas de fios), por isso os arquivos são mais pesados
   ...Object.fromEntries([['poltrona-villa', 'Poltrona Villa'], ['cadeira-villa', 'Cadeira Villa'], ['namoradeira-villa', 'Namoradeira Villa'], ['espreguicadeira-villa', 'Espreguiçadeira Villa'],   // Mesa de Centro Villa fora: o bloco traz duas mesas, o anúncio é de uma
@@ -1157,6 +1178,7 @@ export const PRODUTOS = {
     .map(([arq, nome]) => ['ipe-' + arq, { nome, sobre: 'Ateliê Ipê', marca: 'ipe', glb: 'ipe/modelos/' + arq + '.glb', partes: { TECIDO: 'tecido', MADEIRA: 'madeira', PALHA: 'forro', PRETO: 'preto', ACO: 'aco' } }])),
   // Mesas de jantar (T-253, 21/12/2026): o bloco traz só a base; o tampo é gerado na página no tipo e na medida do anúncio.
   ...Object.fromEntries([
+    IPE_MESA('oculo', 'Óculo', IPE_M8, 2.4, { altNome: 79 }),   // T-284
     IPE_MESA('tangram', 'Tangram', IPE_M8, 2.2, { cor: 'Champagne' }),
     IPE_MESA('estribo', 'Estribo', 'm180x100 m200x100 m220x105 m240x110 m270x110', 2.4),
     IPE_MESA('ogiva', 'Ogiva', 'm180x100 m200x100 m220x105 m240x110 o250x105', 2.5, { gira: true }),
@@ -1168,6 +1190,23 @@ export const PRODUTOS = {
   // ---------- Vindima (catálogo em vnd/catalogo.js; blocos da fábrica reduzidos em vnd/modelos/) ----------
   // Camas: o bloco traz colchão (fica, branco) e roupa de cama/travesseiros (saem: a foto do anúncio mostra só o colchão).
   // Tamanhos = largura da cama em cm, com o nome do cartão do site; o bloco vem numa medida e o miolo estica.
+  // T-284: blocos prontos (papéis já nos nomes dos materiais do arquivo)
+  ...Object.fromEntries((() => {
+    const V4 = (arq, nome, o = {}) => ['vnd-' + arq, { nome, sobre: 'Vindima', marca: 'vnd', glb: 'vnd/modelos/' + arq + '.glb', partes: { TECIDO: 'tecido', MADEIRA: 'madeira', ACO: 'metal', PRETO: 'preto', INOX: 'aco', VIDRO: 'vidro', BRANCO: 'branco', COURO: 'couro', CUPULA: 'cupula', LACA: 'madeira', PALHA: 'palha' }, ...o }];
+    const cama = (base, tams, z, zb) => ({ tamanhos: tams, tamanhoNomes: tams.length === 2 ? ['Queen', 'King'] : ['Casal', 'Queen', 'King'], tamanhoBloco: base, fundos: z, fundoBloco: zb, estica: { base: base / 100, braco: 0.25, rigido: 0.3 } });
+    return [
+      V4('cama-chardonnay', 'Cama Chardonnay', { madeiras: VND_JEQ, linhas: 'tecidos+telas', ...cama(168, [148, 168, 203], [214, 224, 229], 224) }),
+      V4('cama-syrah', 'Cama Syrah', { laminas: ['jequitiba', 'cinamomo'], selEspecie: 'Escolha o detalhe em madeira (VND):', metaisMais: [['Cromado', '#C9CCCE']], tituloMetal: 'Cor do pé', artigoMetal: 'a cor do pé', tituloMadeira: 'Detalhe em madeira', artigoMadeira: 'o detalhe em madeira', ...cama(180, [160, 180, 215], [212, 222, 227], 222) }),
+      V4('cama-grignolino', 'Cama Grignolino', { madeiras: VND_JEQ, ...cama(198, [198, 233], [208, 213], 208) }),
+      V4('carrinho-de-cha-moscatel', 'Carrinho de Chá Moscatel', { laminas: VND_JCV }),
+      V4('luminaria-de-chao-bonarda', 'Luminária de Chão Bonarda', { madeiras: VND_MAD, corCupula: '#F1EDE4' }),
+      V4('mesa-auxiliar-cesanese', 'Mesa Auxiliar Cesanese', { laminas: ['cinamomo'], semCartaoMad: true, linhas: [['Couro legítimo', ['Dollaro Preto', 'La Paz Mel', 'La Paz Camel', 'La Paz Pinhão', 'La Paz Café', 'La Paz Esmeralda', 'Dollaro Off-white', 'Dollaro Kastanhe']]], semLinha: true, tituloTecido: 'Couro da pega ', partes: { TECIDO: 'tecido', COURO: 'tecido', MADEIRA: 'madeira', ACO: 'metal' } }),
+      V4('mesa-de-centro-carmenere', 'Mesa de Centro Carménère', { madeiras: VND_JEQ, vidroCor: { 'Vidro pontilhado bronze': [0.42, 0.29, 0.18, 0.55] }, tamanhos: [78, 95, 140], tamanhoBloco: 140, tamanhoNomes: ['78 cm', '95 cm', '1,40 m'], tamanhoRotulos: ['78 × 78 cm', '95 × 95 cm', '140 × 70 cm'], glbTam: ['78', '95', '140'].map(t => 'vnd/modelos/mesa-de-centro-carmenere-' + t + '.glb') }),
+      V4('mesa-de-jantar-sauvignon', 'Mesa de Jantar Sauvignon', { madeiras: VND_MAD, tamanhos: [130, 150], tamanhoBloco: 130, tamanhoNomes: ['130 cm de diâmetro', '150 cm de diâmetro'], tamanhoRotulos: ['130 cm', '150 cm'], redonda: true, tampoLaca: { cartao: 'Vidro laqueado', sel: 'Escolha a laca (VND):', abre: 'Branca', cores: { 'Branca': '#F4F3F0', 'Off-white': '#E5E2DB', 'Fendi': '#C0B4A4', 'Preta': '#272725', 'Cinza': '#BFBEBC', 'Bege': '#D8CCBE' } } }),
+      V4('poltrona-verduzzo', 'Poltrona Verduzzo', { madeiras: VND_JEQ }),
+      V4('recamier-bacchus', 'Recamier Bacchus', { madeiras: VND_MAD })
+    ];
+  })()),
   'vnd-cama-pinotage': { nome: 'Cama Pinotage', sobre: 'Vindima', marca: 'vnd', glb: 'vnd/modelos/pinotage-cama-queen.glb', madeiras: VND_JEQ,
     partes: { '*': 'madeira', 'Material #29_ca3e7883': 'tecido', 'Material #31_ca3e7883': 'branco', 'Material #30_ca3e7883': 'couro' },
     tamanhos: [180, 215], tamanhoNomes: ['Queen', 'King'], tamanhoBloco: 180, estica: { base: 1.80, braco: 0.12, porMalha: true, rigido: 0.5 } },
@@ -1314,6 +1353,9 @@ export const PRODUTOS = {
   // CMB-T269-FIM
   // ---------- Buriti, sofás cujo bloco da fábrica é a mesma configuração do anúncio. Largura: o miolo estica entre os
   // braços (peças com menos de 50 cm, como almofadas e pés, só se deslocam). BUR_REGRAS classifica os materiais. ----------
+  // T-284: o bloco da fábrica traz o sofá de 240 cm e a poltrona
+  'bur-sofa-oregon': { nome: 'Sofá Óregon', sobre: 'Buriti', marca: 'bur', glb: 'bur/modelos/sofa-oregon.glb', texMadeira: 'kf/madeiras/imbuia.jpg', partes: { TECIDO: 'tecido', MADEIRA: 'madeira' }, tamanhos: [180, 200, 220, 240], tamanhoNomes: [180, 200, 220, 240].map(t => t + ' cm x 90 cm x 85 cm (L x A x P)'), tamanhoRotulos: ['180 cm', '200 cm', '220 cm', '240 cm'], tamanhoBloco: 240, estica: { base: 2.40, braco: 0.25, rigido: 0.3 } },
+  'bur-poltrona-oregon': { nome: 'Poltrona Óregon', sobre: 'Buriti', marca: 'bur', glb: 'bur/modelos/poltrona-oregon.glb', texMadeira: 'kf/madeiras/imbuia.jpg', partes: { TECIDO: 'tecido', MADEIRA: 'madeira' } },
   'bur-sofa-sonata': { nome: 'Sofá Sonata', sobre: 'Buriti', marca: 'bur', glb: 'bur/modelos/sofa-sonata.glb', texMadeira: 'kf/madeiras/imbuia.jpg', partes: { '*': 'tecido' }, regras: BUR_REGRAS, tamanhos: [200,220,240,260,280], tamanhoBloco: 280, estica: { base: 2.78, braco: 0.25, rigido: 0.5, porMalha: true } },
   'bur-sofa-solace-2-modulos': { nome: 'Sofá Solace 2 Módulos', sobre: 'Buriti', marca: 'bur', glb: 'bur/modelos/sofa-solace.glb', texMadeira: 'kf/madeiras/imbuia.jpg', partes: { '*': 'tecido' }, regras: BUR_REGRAS, tamanhos: [196,216,236,256,276], tamanhoBloco: 276, estica: { base: 2.84, braco: 0.25, rigido: 0.5, porMalha: true } },
   'bur-sofa-sevilha': { nome: 'Sofá Sevilha', sobre: 'Buriti', marca: 'bur', glb: 'bur/modelos/sofa-sevilha.glb', texMadeira: 'kf/madeiras/imbuia.jpg', partes: { '*': 'tecido' }, regras: BUR_REGRAS, tamanhos: [160,180,200,220,240,260], tamanhoBloco: 240, estica: { base: 2.4, braco: 0.2, rigido: 0.5, porMalha: true } },
@@ -1419,6 +1461,9 @@ export const PRODUTOS = {
     tamanhos: [190, 210, 230, 250, 270], tamanhoBloco: 210,
     estica: { base: 2.10, braco: 0.25 }
   },
+  // T-284: blocos do perfil oficial (TECIDO = assento; na Noma, a concha)
+  ...Object.fromEntries([['cervo-cadeira', 'Cadeira Cervo'], ['cervo-banqueta', 'Banqueta Cervo'], ['darco-cadeira', 'Cadeira Darco'], ['noma-cadeira', 'Cadeira Noma']]
+    .map(([k, nome]) => [k, { nome, sobre: 'Alma Mobília', glb: 'alma/modelos/' + k + '.glb', partes: { TECIDO: 'tecido', MADEIRA: 'madeira', PRETO: 'preto' } }])),
   'mestre-cadeira': { nome: 'Cadeira Mestre', sobre: 'Alma Mobília', glb: 'alma/modelos/mestre-cadeira.glb',
     // #0 a #3 pernas, #5 #6 travessas do assento, #7 régua de madeira sob o encosto; #4 assento e #8 faixa do encosto/braços (tecido)
     partes: { '4ba03d1a7754a6e93869e27b148a06ad1': 'madeira', '*28': 'tecido' } },
