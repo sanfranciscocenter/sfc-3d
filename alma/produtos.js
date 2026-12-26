@@ -145,6 +145,7 @@ const VEL_CAPA = [['Tecido de capa', ['Sarja 501', 'Sarja 502', 'Linho 503', 'Sa
 // SV3 = "Escolha a madeira (SV3):"; SV5 = "Escolha a madeira (SV):" (lâminas e lacas, com "Lam."/"Laca" no nome). Preço único: sem linha de tecido.
 const SV3 = ['Champagne', 'Castanho', 'Preto'], SV5 = ['Lam. Champagne', 'Lam. Castanho', 'Lam. Preto', 'Laca Branco', 'Laca Offwhite'];
 const SV_P = (nome, arq, o = {}) => ({ nome, sobre: 'Seiva', marca: 'sv', glb: 'sv/modelos/' + arq + '.glb', semLinha: true, madeiras: SV3, ...o, partes: { TECIDO: 'tecido', MADEIRA: 'madeira', PALHA: 'palha', CUPULA: 'cupula', PRETO: 'preto', ACO: 'aco', VIDRO: 'vidro', ...(o.partes || {}) } });
+const SV_C = (nome, arq) => SV_P(nome, arq, { madeiras: ['Champagne + Metal Dourado', 'Preto + Metal Preto'], metalDaMadeira: { 'Champagne + Metal Dourado': 'Dourado', 'Preto + Metal Preto': 'Preto' }, tituloMadeira: 'Acabamento', artigoMadeira: 'o acabamento', madeiraFixa: 'Champagne', partes: { ACO: 'metal', COURO: 'couro', RODA: 'madeiraDentro' } });
 // MTS-INI-C Mestre Artesão (T-265, 22/12/2026): papéis gravados no GLB. Preço único: sem linha de tecido. grupoTela diz a lista de trama do anúncio
 // (sem grupo = "Escolha a Corda Náutica (MTS):"; MTS_FIB = "Escolha a Fibra Sintética (MTS):"; MTS_CDO = "Escolha o Cordão Torcido (MTS):"). Madeira (cumaru) fixa.
 const MTS_P = (nome, arq, o = {}) => ({ nome, sobre: 'Mestre Artesão', marca: 'mts', glb: 'mts/modelos/' + arq + '.glb', tituloMetal: 'Alumínio', artigoMetal: 'o alumínio', semLinha: true, pintado: true, ...o, partes: { TECIDO: 'tecido', PALHA: 'palha', ACO: 'metal', MADEIRA: 'madeira', PRETO: 'preto', VIDRO: 'vidro', ...(o.partes || {}) } });
@@ -377,6 +378,10 @@ export const PRODUTOS = {
   'sv-mesa-auxiliar-hill-media': SV_P('Mesa Auxiliar Hill Média', 'mesa-auxiliar-hill-media'),
   'sv-espelho-priori': SV_P('Espelho de Chão Priori', 'espelho-de-chao-priori', { madeiras: SV3.slice(0, 2), partes: { ESPELHO: 'espelho' } }),
   'sv-pe-mesa-dubai': SV_P('Pé Mesa Dubai — Somente Base', 'pe-mesa-dubai'),
+  // T-279 (26/12/2026): acabamento combinado (madeira + metal numa opção)
+  'sv-aparador-city': SV_C('Aparador City', 'aparador-city'),
+  'sv-aparador-malbec': SV_C('Aparador Malbec', 'aparador-malbec'),
+  'sv-mesa-de-centro-malbec': SV_C('Mesa de Centro Malbec', 'mesa-de-centro-malbec'),
   // MTS-INI Mestre Artesão (T-265, 22/12/2026): peças tiradas dos blocos de linha do perfil da fábrica na 3D Warehouse, cada uma conferida com a foto do anúncio
   // lote 1: linha Évora (toda em alumínio) e cadeiras Doha (fibra sintética)
   'mts-mesa-lateral-evora': MTS_P('Mesa Lateral Évora', 'mesa-lateral-evora'),   // 50 × 50 × 50 cm
