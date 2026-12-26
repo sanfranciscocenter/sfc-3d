@@ -149,7 +149,8 @@ const SV_C = (nome, arq) => SV_P(nome, arq, { madeiras: ['Champagne + Metal Dour
 // MTS-INI-C Mestre Artesão (T-265, 22/12/2026): papéis gravados no GLB. Preço único: sem linha de tecido. grupoTela diz a lista de trama do anúncio
 // (sem grupo = "Escolha a Corda Náutica (MTS):"; MTS_FIB = "Escolha a Fibra Sintética (MTS):"; MTS_CDO = "Escolha o Cordão Torcido (MTS):"). Madeira (cumaru) fixa.
 const MTS_P = (nome, arq, o = {}) => ({ nome, sobre: 'Mestre Artesão', marca: 'mts', glb: 'mts/modelos/' + arq + '.glb', tituloMetal: 'Alumínio', artigoMetal: 'o alumínio', semLinha: true, pintado: true, ...o, partes: { TECIDO: 'tecido', PALHA: 'palha', ACO: 'metal', MADEIRA: 'madeira', PRETO: 'preto', VIDRO: 'vidro', ...(o.partes || {}) } });
-const MTS_FIB = { grupoTela: 'fibra', tituloTela: 'Fibra sintética ', artigoTela: 'a fibra' }, MTS_CDO = { grupoTela: 'cordao', tituloTela: 'Cordão torcido ', artigoTela: 'o cordão' };
+const MTS_FIB = { grupoTela: 'fibra', tituloTela: 'Fibra sintética ', artigoTela: 'a fibra' }, MTS_CDO = { grupoTela: 'cordao', tituloTela: 'Cordão torcido ', artigoTela: 'o cordão' }, MTS_SLM = { grupoTela: 'slim', tituloTela: 'Corda náutica slim ', artigoTela: 'a corda' },
+  MTS_FCD = { grupoTela: ['fibra', 'cordao'], nomesTela: { fibra: 'Fibra sintética', cordao: 'Cordão torcido' }, tituloTela: 'Fibra ou cordão ', artigoTela: 'a trama' };   // o anúncio traz as duas listas; o cliente escolhe uma
 // MTS-FIM-C
 // AJ-INI-C marca AJ (T-266, 22/12/2026): papéis gravados no GLB. Linha de preço = tecido (derivação 208). `madeiras` = os tons que o anúncio oferece.
 const AJ5 = ['Natural', 'Mel', 'Castanho', 'Preto', 'Concreto'], AJ6 = [...AJ5, 'Off White'];
@@ -637,6 +638,27 @@ export const PRODUTOS = {
   'mts-mesa-lotus-quadrada-tampo-mdf': MTS_P('Mesa Lótus Quadrada Tampo MDF', 'mesa-lotus-quadrada-tampo-mdf'),   // 90 × 90 × 74 cm; tampo preto fixo
   'mts-sofa-2-lugares-vaivem': MTS_P('Sofá 2 Lugares Vaivêm', 'sofa-2-lugares-vaivem', MTS_FIB),   // 204 × 84 × 80 cm (bloco)
   'mts-balanco-casu-fibra-sintetica': MTS_P('Balanço Casú Fibra Sintética', 'balanco-casu-fibra-sintetica', MTS_FIB),   // 112 × 107 cm; haste encurtada
+  // T-283 (26/12/2026)
+  'mts-cadeira-azalea-com-braco': MTS_P('Cadeira Azaléa Com Braço', 'cadeira-azalea-com-braco', MTS_SLM),
+  'mts-cadeira-azalea-sem-braco': MTS_P('Cadeira Azaléa Sem Braço', 'cadeira-azalea-sem-braco', MTS_SLM),
+  'mts-espreguicadeira-azalea-corda': MTS_P('Espreguiçadeira Azaléa Corda Náutica', 'espreguicadeira-azalea', MTS_SLM),
+  'mts-cadeira-dalia': MTS_P('Cadeira Dália', 'cadeira-dalia', MTS_SLM),
+  'mts-poltrona-dalia': MTS_P('Poltrona Dália', 'poltrona-dalia', MTS_SLM),
+  'mts-sofa-dalia-2-lugares': MTS_P('Sofá Dália 2 Lugares', 'sofa-dalia-2-lugares', MTS_SLM),
+  'mts-sofa-dalia-3-lugares': MTS_P('Sofá Dália 3 Lugares', 'sofa-dalia-3-lugares', MTS_SLM),
+  'mts-balanco-casu-slim': MTS_P('Balanço Casú Corda Náutica Slim', 'balanco-casu-fibra-sintetica', MTS_SLM),
+  'mts-luminaria-solsticio-vetra': MTS_P('Luminária Solstício Vetra', 'luminaria-solsticio-vetra', { ...MTS_SLM, partes: { CUPULA: 'cupula' }, corCupula: '#D8CCBD' }),
+  'mts-cadeira-suri-fibra': MTS_P('Cadeira Suri Fibra Sintética', 'cadeira-suri-corda', MTS_FCD),
+  'mts-poltrona-suri-fibra': MTS_P('Poltrona Suri', 'poltrona-suri-corda', MTS_FCD),
+  'mts-namoradeira-suri-fibra': MTS_P('Sofá Namoradeira Suri', 'namoradeira-suri-corda', MTS_FCD),
+  'mts-mesa-lateral-lira-p-fibra': MTS_P('Mesa Lateral Lira P Fibra Sintética', 'mesa-lateral-lira-p', MTS_FCD),
+  'mts-mesa-lateral-lira-m-fibra': MTS_P('Mesa Lateral Lira M Fibra Sintética', 'mesa-lateral-lira-m', MTS_FCD),
+  'mts-cadeira-viena': MTS_P('Cadeira Viena', 'cadeira-viena', MTS_FCD),
+  'mts-mesa-de-centro-viena': MTS_P('Mesa de Centro Viena', 'mesa-de-centro-viena', MTS_FCD),
+  'mts-luminaria-viena': MTS_P('Luminária Viena', 'luminaria-viena', MTS_FCD),
+  'mts-mesa-leme-prato-giratorio-6-lugares': MTS_P('Mesa Leme Com Prato Giratório 6 Lugares', 'mesa-leme-prato-giratorio-6-lugares'),
+  'mts-mesa-leme-prato-giratorio-8-lugares': MTS_P('Mesa Leme Com Prato Giratório 8 Lugares', 'mesa-leme-prato-giratorio-8-lugares'),
+  'mts-mesa-leme-prato-giratorio-10-lugares': MTS_P('Mesa Leme Com Prato Giratório 10 Lugares', 'mesa-leme-prato-giratorio-10-lugares'),
   'mts-mesa-boston-redonda-4-lugares-aluminio': MTS_P('Mesa Boston Redonda 4 Lugares Alumínio', 'mesa-boston-redonda-4-lugares-aluminio'),   // Ø 110 × 75 cm
   'mts-mesa-boston-redonda-8-lugares-aluminio': MTS_P('Mesa Boston Redonda 8 Lugares Alumínio', 'mesa-boston-redonda-8-lugares-aluminio'),   // Ø 150 × 75 cm
   'mts-mesa-boston-redonda-4-lugares-madeira': MTS_P('Mesa Boston Tampo Ripado 4 Lugares', 'mesa-boston-redonda-4-lugares-madeira'),   // Ø 110 × 75 cm
