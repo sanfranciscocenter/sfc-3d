@@ -661,6 +661,7 @@ export const PRODUTOS = {
   // T-284: blocos .skp da fábrica, convertidos pela Warehouse da loja
   'mts-poltrona-pino': MTS_P('Poltrona Piño', 'poltrona-pino', { ...MTS_FCD, telaAbre: /preta/i }),
   'mts-sofa-pino-2-lugares': MTS_P('Sofá Piño 2 Lugares', 'sofa-pino-2-lugares', { ...MTS_FCD, telaAbre: /preta/i }),
+  'mts-sofa-pino-3-lugares': MTS_P('Sofá Piño 3 Lugares', 'sofa-pino-3-lugares', { ...MTS_FCD, telaAbre: /preta/i }),
   'mts-cadeira-huelva-com-braco': MTS_P('Cadeira Huelva Com Braço', 'cadeira-huelva-com-braco', { ...MTS_FCD, telaAbre: /preta/i }),
   'mts-cadeira-huelva-sem-braco': MTS_P('Cadeira Huelva Sem Braço', 'cadeira-huelva-sem-braco', { ...MTS_FCD, telaAbre: /preta/i }),
   'mts-base-de-mesa-huelva': MTS_P('Base de Mesa Huelva', 'base-de-mesa-huelva', { ...MTS_FCD, telaAbre: /preta/i }),
