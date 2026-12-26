@@ -182,6 +182,8 @@ export const PRODUTOS = {
   'bru-poltrona-cabochao-giratoria': BRU_P('Poltrona Cabochão Giratória', 'poltrona-cabochao-giratoria'),
   'bru-poltrona-entrelace': BRU_P('Poltrona Entrelace', 'poltrona-entrelace'),
   // T-284: blocos prontos
+  // T-284: Espinela. CUPULA = volume facetado e PRETO = base de pedra, de cor fixa (o anúncio só deixa escolher tampo e metal)
+  'bru-mesa-de-jantar-espinela-redonda': BRU_P('Mesa de Jantar Espinela Redonda', 'mesa-de-jantar-espinela-redonda', { tamanhos: [160, 180], tamanhoBloco: 160, redonda: true, corCupula: '#EDE8DC', corPreto: '#E4DCCB', laminas: ['laca', 'vidro', 'carvalho', 'nogueira1', 'extraclear', 'pauferro'] }),
   'bru-mesa-de-jantar-topazio-redonda': BRU_P('Mesa de Jantar Topázio Redonda', 'mesa-de-jantar-topazio-redonda', { tamanhos: [150, 160], tamanhoBloco: 160, redonda: true, laminas: ['laca', 'formica', 'vidro', 'carvalho', 'nogueira1', 'extraclear', 'pauferro'] }),
   'bru-mesa-lateral-alfinete': BRU_P('Mesa Lateral Alfinete', 'mesa-lateral-alfinete', { laminas: ['laca', 'formica', 'vidro', 'espprata', 'carvalho', 'nogueira1', 'espbronze', 'marmorizado', 'extraclear', 'recouro', 'pauferro'] }),
   'bru-banco-baguete': BRU_P('Banco Baguete', 'banco-baguete', { madAbre: 'carvalho', tituloMadeira: 'Prateleira', artigoMadeira: 'a prateleira', semCartaoMad: true, selMad: 'Escolha o acabamento da madeira (BRU):', laminas: ['carvalho', 'pauferro', 'nogueira1', 'laca'], tamanhos: [140, 160, 180, 200], tamanhoNomes: [140, 160, 180, 200].map(t => t + ' cm x 45 cm x 40 cm (L x A x P)'), tamanhoRotulos: ['140 cm', '160 cm', '180 cm', '200 cm'], tamanhoBloco: 160, estica: { base: 1.60, braco: 0.2, rigido: 0.3 } }),
@@ -656,6 +658,17 @@ export const PRODUTOS = {
   'mts-sofa-2-lugares-vaivem': MTS_P('Sofá 2 Lugares Vaivêm', 'sofa-2-lugares-vaivem', MTS_FIB),   // 204 × 84 × 80 cm (bloco)
   'mts-balanco-casu-fibra-sintetica': MTS_P('Balanço Casú Fibra Sintética', 'balanco-casu-fibra-sintetica', MTS_FIB),   // 112 × 107 cm; haste encurtada
   // T-283 (26/12/2026)
+  // T-284: blocos .skp da fábrica, convertidos pela Warehouse da loja
+  'mts-poltrona-pino': MTS_P('Poltrona Piño', 'poltrona-pino', { ...MTS_FCD, telaAbre: /preta/i }),
+  'mts-sofa-pino-2-lugares': MTS_P('Sofá Piño 2 Lugares', 'sofa-pino-2-lugares', { ...MTS_FCD, telaAbre: /preta/i }),
+  'mts-cadeira-huelva-com-braco': MTS_P('Cadeira Huelva Com Braço', 'cadeira-huelva-com-braco', { ...MTS_FCD, telaAbre: /preta/i }),
+  'mts-cadeira-huelva-sem-braco': MTS_P('Cadeira Huelva Sem Braço', 'cadeira-huelva-sem-braco', { ...MTS_FCD, telaAbre: /preta/i }),
+  'mts-base-de-mesa-huelva': MTS_P('Base de Mesa Huelva', 'base-de-mesa-huelva', { ...MTS_FCD, telaAbre: /preta/i }),
+  'mts-cadeira-xaxado': MTS_P('Cadeira Xaxado', 'cadeira-xaxado', MTS_SLM),
+  'mts-cadeira-xaxado-com-futon': MTS_P('Cadeira Xaxado Com Futon', 'cadeira-xaxado-com-futon', MTS_SLM),
+  'mts-modulo-intermediario-taiba': MTS_P('Módulo Intermediário Taíba', 'modulo-intermediario-taiba', MTS_SLM),
+  'mts-modulo-canto-taiba': MTS_P('Módulo Canto Taíba', 'modulo-canto-taiba', MTS_SLM),
+  'mts-modulo-taiba-canto-90': MTS_P('Módulo Taíba Canto 90°', 'modulo-taiba-canto-90', MTS_SLM),
   'mts-cadeira-azalea-com-braco': MTS_P('Cadeira Azaléa Com Braço', 'cadeira-azalea-com-braco', MTS_SLM),
   'mts-cadeira-azalea-sem-braco': MTS_P('Cadeira Azaléa Sem Braço', 'cadeira-azalea-sem-braco', MTS_SLM),
   'mts-espreguicadeira-azalea-corda': MTS_P('Espreguiçadeira Azaléa Corda Náutica', 'espreguicadeira-azalea', MTS_SLM),
@@ -843,7 +856,7 @@ export const PRODUTOS = {
   'sol-sofa-agave-2': SOL_P('Sofá Agave 2 Lugares', 'sofa-agave-2-lugares'),   // 165 × 75 × 71 cm
   'sol-mesa-centro-agave': SOL_P('Mesa de Centro Agave', 'mesa-de-centro-agave'),   // 70 × 35 × 70 cm, toda em alumínio
   // T-284: Balanço Agave, Âmbar, Chaises Graça e Miragem, Rede Riviera (fita) e as duas mesas Villa (saem do mesmo bloco)
-  ...Object.fromEntries([['balanco-agave', 'Balanço Agave'], ['balanco-ambar', 'Balanço Âmbar'], ['chaise-graca', 'Chaise Graça'], ['chaise-miragem', 'Chaise Miragem'], ['mesa-de-centro-villa', 'Mesa de Centro Villa'], ['mesa-de-canto-villa', 'Mesa de Canto Villa'], ['balanco-eclipse', 'Balanço Eclipse'], ['pufe-eclipse', 'Pufe Eclipse']]
+  ...Object.fromEntries([['balanco-agave', 'Balanço Agave'], ['balanco-ambar', 'Balanço Âmbar'], ['balanco-magnolia', 'Balanço Magnólia'], ['chaise-graca', 'Chaise Graça'], ['chaise-miragem', 'Chaise Miragem'], ['mesa-de-centro-villa', 'Mesa de Centro Villa'], ['mesa-de-canto-villa', 'Mesa de Canto Villa'], ['balanco-eclipse', 'Balanço Eclipse'], ['pufe-eclipse', 'Pufe Eclipse']]
     .map(([arq, nome]) => ['sol-' + arq, SOL_P(nome, arq)])),
   'sol-rede-riviera': SOL_P('Rede Riviera', 'rede-riviera', { grupoTela: 'fita', tituloTela: 'Fita ', artigoTela: 'a fita' }),
   'sol-mesa-canto-agave': SOL_P('Mesa de Canto Agave', 'mesa-de-canto-agave'),   // 50 × 47 × 50 cm, toda em alumínio
@@ -1467,6 +1480,8 @@ export const PRODUTOS = {
   'mestre-cadeira': { nome: 'Cadeira Mestre', sobre: 'Alma Mobília', glb: 'alma/modelos/mestre-cadeira.glb',
     // #0 a #3 pernas, #5 #6 travessas do assento, #7 régua de madeira sob o encosto; #4 assento e #8 faixa do encosto/braços (tecido)
     partes: { '4ba03d1a7754a6e93869e27b148a06ad1': 'madeira', '*28': 'tecido' } },
+  'dragao-cadeira': { nome: 'Cadeira Dragão do Mar', sobre: 'Alma Mobília', glb: 'alma/modelos/dragao-cadeira.glb', corPreto: '#8A7E72',   // T-284. PRETO = corda do encosto, cor fixa (o anúncio não deixa escolher)
+    partes: { TECIDO: 'tecido', MADEIRA: 'madeira', PRETO: 'preto' } },
   'ivo-cadeira': { nome: 'Cadeira Ivo', sobre: 'Alma Mobília', glb: 'alma/modelos/ivo-cadeira.glb',
     // sem anúncio no site em 12/11/2026. #2 estrutura; #1 assento e #3 encosto (tecido); #0 filete de metal no encosto; #4 plano solto no chão (escondido)
     partes: { '*': 'madeira', '[Suede Green]': 'tecido', '[Steel Brushed Stainless]': 'metal', 'mat0': 'oculto' } },
@@ -1529,6 +1544,8 @@ export const PRODUTOS = {
   'mcb-banqueta-natura-estofada': MCB_P('Banqueta Natura Estofada', 'banqueta-natura-estofada', { metal: true, giraY: 180 }),
   'mcb-cadeira-natura-estofada': MCB_P('Cadeira Natura Estofada', 'cadeira-natura-estofada', { metal: true, giraY: 180 }),
   'mcb-banqueta-natura-palha': MCB_P('Banqueta Natura Palha', 'banqueta-natura-palha', { metal: true }),
+  // T-284: Musa (encosto em palha fixa e barra dourada)
+  ...Object.fromEntries([['cadeira-musa', 'Cadeira Musa'], ['banqueta-musa', 'Banqueta Musa']].map(([k, n]) => ['mcb-' + k, MCB_P(n, k, { partes: { TECIDO: 'tecido', PALHA: 'palha', PRETO: 'preto', ACO: 'aco' }, corAco: '#B08D4C' })])),
   'mcb-cadeira-natura-palha': MCB_P('Cadeira Natura Palha', 'cadeira-natura-palha', { metal: true, giraY: 180 }),
   'mcb-banqueta-nubia-giratoria': MCB_P('Banqueta Nubia Giratória', 'banqueta-nubia', MCB_T(/Material #27/)),
   'mcb-banqueta-prince-giratoria': MCB_P('Banqueta Prince Giratória', 'banqueta-prince'),
