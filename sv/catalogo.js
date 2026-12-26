@@ -18,7 +18,9 @@ export const SV = {
   madeiras: [
     ['Champagne', '#986E44', 'champagne.jpg'], ['Castanho', '#58382A', 'castanho.jpg'], ['Preto', '#1E1D1C', 'preto.jpg'],
     ['Lam. Champagne', '#986E44', 'champagne.jpg'], ['Lam. Castanho', '#58382A', 'castanho.jpg'], ['Lam. Preto', '#1E1D1C', 'preto.jpg'],
-    ['Laca Branco', '#F0EFEB', 'laca-branco.jpg'], ['Laca Offwhite', '#E3DDD2', 'laca-offwhite.jpg']
+    ['Laca Branco', '#F0EFEB', 'laca-branco.jpg'], ['Laca Offwhite', '#E3DDD2', 'laca-offwhite.jpg'],
+    // "Escolha o acabamento (SV):" (T-279): madeira e metal na mesma opção; o metal de cada uma está em metalDaMadeira, no alma/produtos.js
+    ['Champagne + Metal Dourado', '#986E44', 'champagne.jpg'], ['Preto + Metal Preto', '#1E1D1C', 'preto.jpg']
   ],
   // tela natural do encosto (Cadeira Verônica): textura com transparência de pivot/palhas-v2; o anúncio não tem escolha de tela
   telas: [['Tela natural', 'pn01-natural.png']],
