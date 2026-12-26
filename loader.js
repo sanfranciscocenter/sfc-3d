@@ -306,6 +306,8 @@
       .map(u => ['/' + u, { pagina: 'produto.html', params: 'p=bur-' + u, derivacao: 208, tamanho: 186, sel: { acabamento: 'Escolha o tecido: (BUR)' } }])),
     '/sofa-madri-de-canto': { pagina: 'produto.html', params: 'p=bur-sofa-madri-de-canto', derivacao: 208, sel: { acabamento: 'Escolha o tecido: (BUR)' } },
     // Velluto (T-257): tecido + tamanho em cartões (derivação 2), linhas de preço na derivação 208
+    ...Object.fromEntries(['mesa-de-centro-delta', 'mesa-de-centro-nervura', 'mesa-de-escritorio-nervura', 'mesa-de-jantar-ampulheta', 'mesa-de-jantar-apice', 'mesa-de-jantar-delta'].map(u => ['/' + u, { pagina: 'produto.html', params: 'p=vel-' + u, sel: {} }])),   // T-284: só visualização
+    ...Object.fromEntries(['mesa-de-jantar-nacar', 'mesa-lateral-apice', 'mesa-lateral-nacar'].map(u => ['/' + u, { pagina: 'produto.html', params: 'p=vel-' + u, cartoes: true, sel: {} }])),
     '/sofa-onix': { pagina: 'produto.html', params: 'p=vel-onix-sofa', derivacao: 208, tamanho: 2, sel: { acabamento: 'Escolha o tecido (VEL):' } },
     '/sofa-onix-angular': { pagina: 'produto.html', params: 'p=vel-onix-angular-sofa', derivacao: 208, tamanho: 2, sel: { acabamento: 'Escolha o tecido (VEL):' } },
     ...Object.fromEntries([['poltrona-abraco', 'vel-abraco-poltrona'], ['poltrona-bloco', 'vel-bloco-poltrona'], ['poltrona-orbe', 'vel-orbe-poltrona'], ['poltrona-rotunda', 'vel-rotunda-poltrona'], ['poltrona-faia', 'vel-faia-poltrona'],
@@ -586,6 +588,33 @@
       .map(u => ['/' + u, { pagina: 'produto.html', params: 'p=ipe-' + u, derivacao: 208, sel: { acabamento: 'Escolha o tecido (IPE):', madeira: 'Escolha a cor da madeira (IPE):' }, ...(['banqueta-malha', 'banqueta-moldura', 'banqueta-contorno'].includes(u) && { semPreco: true }) }])),   // semPreco: a altura fica na página e muda o preço
     // Ateliê Ipê, mesas de jantar (T-253, 21/12/2026): 208 = tampo (madeira, combinado, orgânico), tamanho em cartão com nome e cor da madeira
     ...Object.fromEntries('tangram estribo ogiva ilhos garca'.split(' ').map(n => ['/mesa-de-jantar-' + n, { pagina: 'produto.html', params: 'p=ipe-mesa-de-jantar-' + n, derivacao: 208, cartoes: true, sel: { madeira: 'Escolha a cor da madeira (IPE):' } }])),
+    // T-284 (26/12/2026): peças que tinham bloco pronto
+    ...Object.fromEntries((() => {
+      const T = 'Escolha o tecido (VND):', C = 'Escolha o couro (VND):', TL = 'Escolha a tela (VND):', J = 'Escolha o acabamento do jequitibá (VND):', M = 'Escolha o acabamento da madeira (VND):', X = 'Escolha a cor do metal (VND):', L = 'Escolha a cor da lâmina de cinamomo (VND):';
+      return [
+        ['cama-chardonnay', { derivacao: 208, cartoes: true, sel: { acabamento: T, couro: C, telaLinha: TL, madeira: J } }],
+        ['cama-syrah', { derivacao: 208, cartoes: true, sel: { acabamento: T, couro: C, madeira: L, metal: 'Escolha a cor do pé (VND):' } }],
+        ['cama-grignolino', { derivacao: 208, cartoes: true, sel: { acabamento: T, madeira: J } }],
+        ['carrinho-de-cha-moscatel', { cartoes: true, sel: { madeira: L, metal: X } }],
+        ['luminaria-de-chao-bonarda', { sel: { madeira: M } }],
+        ['mesa-auxiliar-cesanese', { sel: { acabamento: C, madeira: L, metal: X } }],
+        ['mesa-de-centro-carmenere', { cartoes: true, sel: { madeira: J } }],
+        ['mesa-de-jantar-sauvignon', { cartoes: true, sel: { madeira: M } }],
+        ['poltrona-verduzzo', { derivacao: 208, sel: { acabamento: T, couro: C, madeira: J } }],
+        ['recamier-bacchus', { derivacao: 208, sel: { acabamento: T, couro: C, madeira: M } }]
+      ].map(([u, c]) => ['/' + u, { pagina: 'produto.html', params: 'p=vnd-' + u, ...c }]);
+    })()),
+    ...Object.fromEntries(['balanco-agave', 'balanco-ambar', 'chaise-graca', 'chaise-miragem', 'balanco-eclipse', 'pufe-eclipse'].map(u => ['/' + u, { pagina: 'produto.html', params: 'p=sol-' + u, sel: { acabamento: 'Escolha o tecido (SOL):', tela: 'Escolha a cor da corda (SOL):', metal: 'Escolha a cor do alumínio (SOL):' } }])),
+    '/rede-riviera': { pagina: 'produto.html', params: 'p=sol-rede-riviera', sel: { acabamento: 'Escolha o tecido (SOL):', tela: 'Escolha a cor da fita (SOL):', metal: 'Escolha a cor do alumínio (SOL):' } },
+    ...Object.fromEntries(['mesa-de-centro-villa', 'mesa-de-canto-villa'].map(u => ['/' + u, { pagina: 'produto.html', params: 'p=sol-' + u, sel: { tela: 'Escolha a cor da corda (SOL):', metal: 'Escolha a cor do alumínio (SOL):' } }])),
+    ...Object.fromEntries([['banqueta-cervo', 'cervo-banqueta'], ['cadeira-cervo', 'cervo-cadeira'], ['cadeira-darco', 'darco-cadeira'], ['cadeira-noma', 'noma-cadeira']].map(([u, k]) => ['/' + u, { pagina: 'produto.html', params: 'p=' + k, derivacao: 208, sel: { madeira: 'Escolha a madeira (AL):', acabamento: 'Escolha o acabamento (CRN):' } }])),
+    '/mesa-de-jantar-topazio-redonda': { pagina: 'produto.html', params: 'p=bru-mesa-de-jantar-topazio-redonda', tamanho: 225, cartoes: true, bru: true, tampo: true, sel: { madeira: 'tampo', metal: 'Escolha a cor do aço pintado (BRU):', laca: 'Escolha o banho do inox (BRU):' } },
+    '/mesa-lateral-alfinete': { pagina: 'produto.html', params: 'p=bru-mesa-lateral-alfinete', cartoes: true, bru: true, tampo: true, sel: { madeira: 'tampo', metal: 'Escolha a cor do aço pintado (BRU):', laca: 'Escolha o banho do inox (BRU):' } },
+    '/banco-baguete': { pagina: 'produto.html', params: 'p=bru-banco-baguete', derivacao: 208, tamanho: 225, cartoes: true, bru: true, comp: true, sel: { acabamento: 'Escolha o tecido (BRU):', metal: 'Escolha a cor do aço pintado (BRU):', laca: 'Escolha o banho do inox (BRU):', madeira: 'Escolha o acabamento da madeira (BRU):' } },
+    '/poltrona-filigrana': { pagina: 'produto.html', params: 'p=bru-poltrona-filigrana', derivacao: 208, cartoes: true, bru: true, sel: { acabamento: 'Escolha o tecido (BRU):', metal: 'Escolha a cor do aço pintado (BRU):', laca: 'Escolha o banho do inox (BRU):' } },
+    '/sofa-oregon': { pagina: 'produto.html', params: 'p=bur-sofa-oregon', derivacao: 208, cartoes: true, sel: { acabamento: 'Escolha o tecido: (BUR)' } },
+    '/poltrona-oregon': { pagina: 'produto.html', params: 'p=bur-poltrona-oregon', derivacao: 208, sel: { acabamento: 'Escolha o tecido: (BUR)' } },
+    '/mesa-de-jantar-oculo': { pagina: 'produto.html', params: 'p=ipe-mesa-de-jantar-oculo', derivacao: 208, cartoes: true, acabOu: true, sel: { acabamento: 'Escolha o tecido da base (IPE):', couro: 'Escolha o couro da base (IPE):', madeira: 'Escolha a cor da madeira (IPE):' } },
     // Vindima: tecido e couro em personalizações separadas (a linha de preço diz qual vale), telas, madeira e,
     // nas camas, tamanho em cartões com nome (Solteiro, Casal, Queen, King); "cartoes" = outras escolhas em cartão
     ...Object.fromEntries((() => {
@@ -720,6 +749,7 @@
     '/banco-tiara': { pagina: 'produto.html', params: 'p=bru-banco-tiara', derivacao: 208, tamanho: 225, cartoes: true, bru: true, sel: { acabamento: 'Escolha o tecido (BRU):', metal: 'Escolha a cor do aço pintado (BRU):', laca: 'Escolha o banho do inox (BRU):' } },
     '/banco-trilogia': { pagina: 'produto.html', params: 'p=bru-banco-trilogia', derivacao: 208, cartoes: true, bru: true, sel: { acabamento: 'Escolha o tecido (BRU):', metal: 'Escolha a cor do aço pintado (BRU):', laca: 'Escolha o banho do inox (BRU):' } },
     '/aparador-argola': { pagina: 'produto.html', params: 'p=bru-aparador-argola', tamanho: 225, cartoes: true, bru: true, tampo: true, sel: { madeira: 'tampo', metal: 'Escolha a cor do aço pintado (BRU):', laca: 'Escolha o banho do inox (BRU):' } },
+    '/aparador-pave': { pagina: 'produto.html', params: 'p=bru-aparador-pave', tamanho: 225, cartoes: true, bru: true, tampo: true, sel: { madeira: 'tampo', metal: 'Escolha a cor do aço pintado (BRU):', laca: 'Escolha o banho do inox (BRU):' } },
     '/aparador-chancela-120-cm': { pagina: 'produto.html', params: 'p=bru-aparador-chancela-120-cm', cartoes: true, bru: true, tampo: true, sel: { madeira: 'tampo', metal: 'Escolha a cor do aço pintado (BRU):' } },
     '/aparador-chancela-140-cm': { pagina: 'produto.html', params: 'p=bru-aparador-chancela-140-cm', cartoes: true, bru: true, tampo: true, sel: { madeira: 'tampo', metal: 'Escolha a cor do aço pintado (BRU):' } },
     '/aparador-chancela-160-cm': { pagina: 'produto.html', params: 'p=bru-aparador-chancela-160-cm', cartoes: true, bru: true, tampo: true, sel: { madeira: 'tampo', metal: 'Escolha a cor do aço pintado (BRU):' } },
@@ -899,7 +929,7 @@
   const estadoBase = precos => ({
     zomx: cfg.zomx ? zomxEstado() : undefined,
     sfc3d: 'estado', precos: precos || precosPorLinha(), cartoes: cfg.cartoes ? cartoesAtuais().concat(cfg.comp && compEsc(223) ? [compEsc(223)] : []) : [], todos: Object.fromEntries([...document.querySelectorAll('select.select-personaliza')].map(s => [s.name, s.value])),
-    madeira: (cfg.sel.madeira && sel(cfg.sel.madeira)?.value) || '', tela: (cfg.sel.tela && sel(selTela(linhaAtual()))?.value) || '', acabamento: (cfg.sel.acabamento && sel(selAcab(linhaAtual()))?.value) || '',
+    madeira: (cfg.sel.madeira && sel(cfg.sel.madeira)?.value) || '', tela: (cfg.sel.tela && sel(selTela(linhaAtual()))?.value) || '', acabamento: (cfg.sel.acabamento && sel(selAcab(linhaAtual()))?.value) || (cfg.acabOu && sel(cfg.sel.couro)?.value) || '',
     metal: (cfg.sel.metal && sel(cfg.sel.metal)?.value) || '', laca: (cfg.sel.laca && sel(cfg.sel.laca)?.value) || '', linha: cfg.derivacao ? linhaAtual() : '', tamanho: tamanhoAtual()
   });
   // Ateliê Brunido: o tampo marcado na página (cartão data-k e a cor, que fica na personalização do tampo ou na de acabamento da madeira)
@@ -1045,7 +1075,7 @@
     const cs = [].concat(d.cartoes || []), est = cs.find(c => btns(223).some(b => b.dataset.i === c)) || '', tam = cs.find(c => btns(225).some(b => b.dataset.i === c)) || (btns(225).find(b => parseFloat(String(b.dataset.i).replace(',', '.')) === +d.tamanho) || {}).dataset?.i || '';
     let okP = false;
     for (let volta = 0; volta < 2 && !okP; volta++) { okP = (await toca(208, d.linha)) && (await toca(223, est)) && (await toca(225, tam)); }
-    const pares = ['acabamento', 'metal', 'laca'].filter(k => cfg.sel[k] && d[k]).map(k => [k === 'acabamento' ? selAcab(d.linha) : cfg.sel[k], d[k]]);
+    const pares = ['acabamento', 'metal', 'laca', 'madeira'].filter(k => cfg.sel[k] && d[k]).map(k => [k === 'acabamento' ? selAcab(d.linha) : cfg.sel[k], d[k]]);
     let ok = 0;
     for (let tentativa = 0; tentativa < 3 && ok < pares.length; tentativa++) { ok = pares.filter(([n, v]) => grava(n, v)).length; if (ok < pares.length) await zz(600); }
     await zz(700);
@@ -1082,7 +1112,7 @@
       if (cfg.bru && !okTam) okTam = await trocaCartoes(d.cartoes);
     }
     // só as personalizações que este anúncio tem (o estofado não tem tela)
-    const pares = ['acabamento', 'tela', 'madeira', 'metal', 'laca'].filter(k => cfg.sel[k] && d[k]).map(k => [k === 'acabamento' ? selAcab(d.linha) : k === 'tela' ? (cfg.ou && cfg.ou[d.telaGrupo]) || selTela(d.linha) : k === 'madeira' && d.selMadeira ? d.selMadeira : cfg.sel[k], d[k]]);
+    const pares = ['acabamento', 'tela', 'madeira', 'metal', 'laca'].filter(k => cfg.sel[k] && d[k]).map(k => [k === 'acabamento' ? (cfg.acabOu ? (/^Couro/.test(d.acabamento) ? cfg.sel.couro : cfg.sel.acabamento) : selAcab(d.linha)) : k === 'tela' ? (cfg.ou && cfg.ou[d.telaGrupo]) || selTela(d.linha) : k === 'madeira' && d.selMadeira ? d.selMadeira : cfg.sel[k], d[k]]).concat(Object.entries(d.fixa || {}));   // d.fixa: personalizações que acompanham a escolha
     let ok = 0;
     for (let tentativa = 0; tentativa < 3 && ok < pares.length; tentativa++) {
       ok = pares.filter(([n, v]) => grava(n, v)).length;
@@ -1090,6 +1120,8 @@
     }
     await zz(700);   // confere de novo: o tema refaz o bloco depois de trocar a linha
     const firmes = pares.filter(([n, v]) => sel(n)?.value === v || grava(n, v)).length;
+    const limpa = n => { grava(n, ''); const q = [...document.querySelectorAll('.sfc-group')].find(x => x.dataset.name === n); if (q) { q.querySelectorAll('.sfc-sw').forEach(x => x.classList.remove('is-on')); const lb = q.querySelector('.sfc-group-label b'); if (lb) lb.textContent = 'selecione'; } };
+    if (cfg.acabOu && d.acabamento) { const n = /^Couro/.test(d.acabamento) ? cfg.sel.acabamento : cfg.sel.couro; if (sel(n)?.value) limpa(n); }   // só um revestimento no pedido
     if (cfg.ou && cfg.ou[d.telaGrupo]) for (const [g, n] of Object.entries(cfg.ou)) if (g !== d.telaGrupo && sel(n)?.value) {   // limpa a outra lista: o pedido sai com uma trama só
       grava(n, ''); const q = [...document.querySelectorAll('.sfc-group')].find(x => x.dataset.name === n); if (q) { q.querySelectorAll('.sfc-sw').forEach(x => x.classList.remove('is-on')); const lb = q.querySelector('.sfc-group-label b'); if (lb) lb.textContent = 'selecione'; }
     }
