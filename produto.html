@@ -836,7 +836,9 @@ async function prepararModelo(largura) {
         if (partes.madeiraBorda) { const m = new THREE.Mesh(partes.madeiraBorda, mats.madeira); m.name = 'mesaBorda'; cena.add(m); }
         continue; }
       if (papel === 'madeiraTopo') { const partes = porCima(junta(geos.map(g => monta(g, analisa(g), modo)))); for (const nm of ['madeiraTopo', 'madeiraBorda']) if (partes[nm]) { const m = new THREE.Mesh(partes[nm], mats[nm]); m.name = nm; cena.add(m); } continue; }
-      const m = new THREE.Mesh(junta(geos.map(g => monta(g, analisa(g), modo))), mats[papel]); m.name = papel; cena.add(m);
+      const gj = junta(geos.map(g => monta(g, analisa(g), modo)));
+      if (P.marca === 'mts' && (papel === 'palha' || papel === 'tecido')) { const q = gj.attributes.normal, v = new THREE.Vector3(); for (let i = 0; i < q.count; i++) { v.fromBufferAttribute(q, i); const y = Math.abs(v.y); if (y > 0.3) { v.z += Math.sign(v.y) * 1.1 * (y - 0.3); v.normalize(); q.setXYZ(i, v.x, v.y, v.z); } } }   // T-283: a luz do estúdio vem da frente; o assento ficava mais escuro que o encosto
+      const m = new THREE.Mesh(gj, mats[papel]); m.name = papel; cena.add(m);
     }
   }
   return URL.createObjectURL(new Blob([await new GLTFExporter().parseAsync(cena, { binary: true })], { type: 'model/gltf-binary' }));
@@ -948,7 +950,7 @@ const telaTipo = () => /^Sint/.test(PALHAS[estado.e][0]) ? 'sintética' : 'natur
 const grupoDaTela = i => PALHAS[i][2] || 'corda', linhaTrama = () => GRUPOS_TELA && P.tramas ? P.tramas[grupoDaTela(estado.e)] || '' : '';
 if (EH_KF) {
   estado.t = CAT.valido(par.get('t')) ? par.get('t') : (LINHAS[0] || [0, ['']])[1][0];   // marca sem tecido (Zomm): lista vazia
-  estado.x = num('x', METAIS.length - 1, 0); estado.m = num('m', MADS.length - 1, 0);
+  estado.x = num('x', METAIS.length - 1, Math.max(0, METAIS.findIndex(q => q[0] === KF.metalAbre))); estado.m = num('m', MADS.length - 1, 0);
   estado.z = num('z', TAMANHOS.length - 1, Math.max(0, TAMANHOS.indexOf(P.tamanhoAbre || P.tamanhoBloco)));
 }
 const larguraAtual = () => TAMANHOS.length ? TAMANHOS[estado.z] / 100 : 0;
@@ -1121,7 +1123,7 @@ async function aplica() {
   if (t && tc) { const e = CAT.escala(estado.t); for (const info of [t.pbrMetallicRoughness.baseColorTexture, t.normalTexture]) { const s = info && info.texture && info.texture.sampler; if (s && s.setScale) s.setScale({ u: e, v: e }); } }
   if (t && corT) { t.pbrMetallicRoughness.baseColorTexture.setTexture(null); t.normalTexture.setTexture(null); t.pbrMetallicRoughness.setBaseColorFactor(corT); t.pbrMetallicRoughness.setRoughnessFactor(rough); }
   const cs = mat('costura'); if (cs && tc) { const k = (KF.fator || 1) * (/couro/i.test(CAT.tipo(estado.t)) ? 0.5 : 0.82), pb = cs.pbrMetallicRoughness, e = CAT.escala(estado.t); pb.setBaseColorFactor([k, k, k, 1]); pb.baseColorTexture.setTexture(tc); pb.setRoughnessFactor(1); const s = pb.baseColorTexture.texture && pb.baseColorTexture.texture.sampler; if (s && s.setScale) s.setScale({ u: e, v: e }); }   // costura: mais marcada no couro, quase sumida nos tecidos de pelo
-  const mt = mat('metal'); if (mt && METAIS.length) { mt.pbrMetallicRoughness.setBaseColorFactor(METAIS[estado.x][1]); mt.pbrMetallicRoughness.setMetallicFactor(P.pintado ? 0.05 : 0.55); mt.pbrMetallicRoughness.setRoughnessFactor(P.pintado ? 0.62 : 0.45); }   // pintado (Mestre Artesão): alumínio com pintura fosca, sem brilho de metal
+  const mt = mat('metal'); if (mt && METAIS.length) { mt.pbrMetallicRoughness.setBaseColorFactor(METAIS[estado.x][1]); mt.pbrMetallicRoughness.setMetallicFactor(P.pintado ? 0.05 : 0.55); mt.pbrMetallicRoughness.setRoughnessFactor(P.pintado ? (/brilhante/i.test(METAIS[estado.x][0]) ? 0.28 : 0.62) : 0.45); }   // pintado (Mestre Artesão): alumínio com pintura fosca, sem brilho de metal
   if (p && pc) { p.pbrMetallicRoughness.baseColorTexture.setTexture(pc); p.setAlphaMode('MASK'); p.setAlphaCutoff(0.5); p.setDoubleSided(true); }
   const f = mat('forro'); if (f) f.pbrMetallicRoughness.setBaseColorFactor(PALHAS[estado.e][3]);
   const v = mat('vivo'); if (v) v.pbrMetallicRoughness.setBaseColorFactor(PALHAS[estado.e][4]);
@@ -1137,7 +1139,7 @@ function amostra(rotulo, img, ativo, aoEscolher, caixa, chave) {
   b.addEventListener('click', () => { marca(caixa, b); aoEscolher(); aplica(); });
   return b;
 }
-const AMO = P && (P.marca === 'bru' || P.marca === 'zom') && KF.amostras || null, amo = n => AMO && AMO[n] ? LOJA + AMO[n] + '?ims=fit-in/96x96' : null;   // Brunido: miniatura = a mesma amostra do anúncio
+const AMO = P && (P.marca === 'bru' || P.marca === 'zom' || P.marca === 'mts') && KF.amostras || null, amo = n => AMO && AMO[n] ? LOJA + AMO[n] + '?ims=fit-in/96x96' : null;   // Brunido: miniatura = a mesma amostra do anúncio
 function pilula(caixa, rotulo, cor, ativo, aoEscolher, chave, img) {
   const b = document.createElement('button'); b.className = 'pilula'; b.type = 'button'; b.dataset.k = chave; b.setAttribute('aria-pressed', ativo ? 'true' : 'false');
   if (cor) { const bola = document.createElement('i'); bola.style.backgroundColor = cor; if (img) { bola.style.backgroundImage = `url("${img}")`; bola.style.backgroundColor = '#fff'; } b.append(bola); } else b.style.paddingLeft = '14px';
@@ -1188,7 +1190,7 @@ function montaInterface() {
   if (EH_KF) MADS.forEach(([nome, cor], i) => pilula(boxM, nome, cor, i === estado.m, () => { estado.m = i; aplica(); }, i, amo(nome)));
   else MADEIRAS.forEach(([nome, arq], i) => boxM.appendChild(amostra(nome, CDN + 'madeiras-v2/' + arq, i === estado.m, () => estado.m = i, boxM, i)));
   PALHAS.forEach(([nome, arq, mini], i) => {
-    if (GRUPOS_TELA && P.tramas && (!i || grupoDaTela(i) !== grupoDaTela(i - 1))) { const r = document.createElement('div'); r.className = 'linha'; r.style.cssText = 'flex-basis:100%;margin:4px 0 0'; r.dataset.g = grupoDaTela(i); r.textContent = P.tramas[grupoDaTela(i)]; boxE.appendChild(r); }
+    if (GRUPOS_TELA && (P.tramas || P.nomesTela) && (!i || grupoDaTela(i) !== grupoDaTela(i - 1))) { const r = document.createElement('div'); r.className = 'linha'; r.style.cssText = 'flex-basis:100%;margin:4px 0 0'; r.dataset.g = grupoDaTela(i); r.textContent = (P.tramas || P.nomesTela)[grupoDaTela(i)]; boxE.appendChild(r); }
     const b = document.createElement('button'); b.className = 'pilula'; b.type = 'button'; b.dataset.k = i; if (GRUPOS_TELA) b.dataset.g = grupoDaTela(i); b.setAttribute('aria-pressed', i === estado.e ? 'true' : 'false');
     const bola = document.createElement('i'); bola.style.backgroundImage = EH_VND ? `url("${PASTA}/telas/${arq}")` : `url("${LOJA}${mini}?ims=fit-in/96x96")`; if (EH_VND) bola.style.backgroundSize = '200%';
     b.append(bola, nome.replace(/ PN\d+$/, ''));
@@ -1263,7 +1265,7 @@ if (EMBED) {
     marcaTudo(); aplica();
   });
   $('usar').addEventListener('click', () => ZX ? parent.postMessage(zUsar(), '*') : parent.postMessage({
-    sfc3d: 'usar', madeira: !tem('madeira') ? '' : infoMad(MADS[estado.m]) ? infoMad(MADS[estado.m]).valor : MADS[estado.m][0], selMadeira: infoMad(MADS[estado.m]) ? infoMad(MADS[estado.m]).sel : '', tela: tem('palha') ? PALHAS[estado.e][0] : '',
+    sfc3d: 'usar', madeira: !tem('madeira') ? '' : infoMad(MADS[estado.m]) ? infoMad(MADS[estado.m]).valor : MADS[estado.m][0], selMadeira: infoMad(MADS[estado.m]) ? infoMad(MADS[estado.m]).sel : '', tela: tem('palha') ? PALHAS[estado.e][0] : '', telaGrupo: GRUPOS_TELA && P.nomesTela && tem('palha') ? grupoDaTela(estado.e) : '',   // telaGrupo: anúncio com duas listas de trama, uma OU outra (Mestre Artesão: fibra ou cordão)
     acabamento: tem('tecido') ? CAT.valorSite(estado.t) : '', linha: IX ? IX.nomes[ixTipo()] : GRUPOS_TELA && tem('palha') ? linhaTrama() : P.linhaDaMadeira ? infoMad(MADS[estado.m]).linha : MODL() ? MODL()[2] : tem('tecido') && !P.semLinha ? CAT.linha(estado.t) : P.linhaTela && tem('palha') ? 'Tela ' + telaTipo() : '',
     laca: MODELO() && MODELO()[3] === 'laca' ? MODELO()[4] : '',
     cartoes: [infoMad(MADS[estado.m]) && tem('madeira') && !P.linhaDaMadeira && infoMad(MADS[estado.m]).linha, ...(P.cartoesFixos || []), P.modeloCartao && MODELO() && MODELO()[2], TAM_NOMES && TAM_NOMES[estado.z], P.cartaoTela && tem('palha') && 'Encosto tela ' + telaTipo()].filter(Boolean),
