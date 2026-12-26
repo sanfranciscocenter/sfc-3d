@@ -801,7 +801,7 @@ async function prepararModelo(largura) {
       vidro: new THREE.MeshPhysicalMaterial({ name: 'vidro', color: 0xDDE8E6, roughness: 0.05, metalness: 0, transparent: true, opacity: 0.28, side: THREE.DoubleSide }),
       tampo: new THREE.MeshPhysicalMaterial({ name: 'tampo', color: 0xE4E0D7, roughness: 0.1, metalness: 0, specularIntensity: 0.99 }),   // placa de vidro ou pedra do tampo gerado (Zomm); cor, textura e reflexo vêm da escolha (0.99 só para o reflexo ir no arquivo e poder ser trocado)
       laca: new THREE.MeshStandardMaterial({ name: 'laca', color: 0xDAD9D5, roughness: 0.45, metalness: 0, side: THREE.DoubleSide }),   // laca fixa (corpo ou prateleira que o anúncio não deixa escolher)
-      aco: new THREE.MeshStandardMaterial({ name: 'aco', color: 0x8B8D90, roughness: 0.4, metalness: 0.8, side: THREE.DoubleSide }),   // metal fixo (anúncio sem escolha de metal)
+      aco: new THREE.MeshStandardMaterial({ name: 'aco', color: new THREE.Color(P.corAco || '#8B8D90'), roughness: 0.4, metalness: 0.8, side: THREE.DoubleSide }),   // metal fixo (anúncio sem escolha de metal)
       cupula: new THREE.MeshStandardMaterial({ name: 'cupula', color: new THREE.Color(P.corCupula || '#EFE6D6'), roughness: 0.95, metalness: 0, side: THREE.DoubleSide }),   // cúpula de luminária, cor fixa
       espelho: new THREE.MeshStandardMaterial({ name: 'espelho', color: 0xC9D1D3, roughness: 0.04, metalness: 1, side: THREE.DoubleSide }),
       branco: new THREE.MeshStandardMaterial({ name: 'branco', color: 0xF3F0EA, roughness: 0.95, metalness: 0, side: THREE.DoubleSide }),
@@ -910,6 +910,7 @@ const mat = nome => mv.model?.materials.find(m => m.name === nome);
 /* ---------- 3. Estado e aplicação ---------- */
 const num = (k, max, padrao) => { const v = parseInt(par.get(k), 10); return Number.isInteger(v) && v >= 0 && v <= max ? v : padrao; };
 const estado = { m: num('m', MADEIRAS.length - 1, 0), e: num('e', PALHAS.length - 1, 0), t: MIDIA[par.get('t')] ? +par.get('t') : 501, x: 0, z: 0 };
+if (P && P.telaAbre && !par.get('e')) { const i = PALHAS.findIndex(q => P.telaAbre.test(q[0]) && (!GRUPOS_TELA || q[2] === GRUPOS_TELA[0])); if (i >= 0) estado.e = i; }   // T-284: trama de partida (sem isto, a 1a da lista)
 let pronto = false, vez = 0;
 const EMBED = par.get('embed') === '1', VER = EMBED && par.get('ver') === '1';   // ver: só o 3D, comandado pela página (pop-up de escolhas)
 let precos = null;
