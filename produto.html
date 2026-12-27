@@ -205,6 +205,7 @@ import { SOL } from './sol/catalogo.js';
 import { ANC } from './anc/catalogo.js';
 import { BRU } from './bru/catalogo.js';
 import { ZOM } from './zom/catalogo.js';
+import { MDL } from './mdl/catalogo.js';
 
 const CDN = 'https://cdn.jsdelivr.net/gh/sanfranciscocenter/sfc-3d@main/pivot/';
 const LOJA = 'https://sanfranciscocenter.cdn.magazord.com.br/img/';
@@ -251,7 +252,7 @@ const par = new URLSearchParams(location.search);
 const CHAVE = par.get('p') || '', P = PRODUTOS[CHAVE];
 if (P && par.get('nome')) P.nome = par.get('nome'); if (P && par.get('sobre')) P.sobre = par.get('sobre');   // vitrine fora da loja: nome e marca vêm do endereço
 const DEBUG = par.get('debug') === '1';
-const EH_CMB = !!P && (P.marca === 'cmb' || P.marca === 'mcb' || P.marca === 'lit' || P.marca === 'sol' || P.marca === 'sv' || P.marca === 'mts' || P.marca === 'aj' || P.marca === 'shd'), CMB = P && P.marca === 'mcb' ? MCB : P && P.marca === 'shd' ? SHD : P && P.marca === 'aj' ? AJ : P && P.marca === 'mts' ? MTS : P && P.marca === 'sv' ? SV : P && P.marca === 'lit' ? LIT : P && P.marca === 'sol' ? SOL : CMB0, EH_VND = !!P && (P.marca === 'vnd' || EH_CMB);   // marcas com 'telas' próprias no catálogo (Combinare: recouro)   // Vindima: telas próprias (foto opaca), madeiras por produto, tamanhos com nome
+const EH_CMB = !!P && (P.marca === 'cmb' || P.marca === 'mcb' || P.marca === 'lit' || P.marca === 'sol' || P.marca === 'sv' || P.marca === 'mts' || P.marca === 'aj' || P.marca === 'shd' || P.marca === 'mdl'), CMB = P && P.marca === 'mdl' ? MDL : P && P.marca === 'mcb' ? MCB : P && P.marca === 'shd' ? SHD : P && P.marca === 'aj' ? AJ : P && P.marca === 'mts' ? MTS : P && P.marca === 'sv' ? SV : P && P.marca === 'lit' ? LIT : P && P.marca === 'sol' ? SOL : CMB0, EH_VND = !!P && (P.marca === 'vnd' || EH_CMB);   // marcas com 'telas' próprias no catálogo (Combinare: recouro)   // Vindima: telas próprias (foto opaca), madeiras por produto, tamanhos com nome
 const PALHAS0 = EH_VND ? (EH_CMB ? CMB : VND).telas : PALHAS_ALMA;
 // catálogo com mais de uma lista de tela (Solenne: corda, tela sling, fibra): o 3º item de cada tela é o grupo e o produto diz qual usa (grupoTela)
 // grupoTela em lista (['corda', 'fibra']): anúncio em que a trama é a linha de preço (P.tramas = { grupo: nome da linha no site }). Entram as duas listas;
@@ -841,6 +842,7 @@ async function prepararModelo(largura) {
       if (papel === 'madeiraTopo') { const partes = porCima(junta(geos.map(g => monta(g, analisa(g), modo)))); for (const nm of ['madeiraTopo', 'madeiraBorda']) if (partes[nm]) { const m = new THREE.Mesh(partes[nm], mats[nm]); m.name = nm; cena.add(m); } continue; }
       const gj = junta(geos.map(g => monta(g, analisa(g), modo)));
       if (P.marca === 'mts' && (papel === 'palha' || papel === 'tecido')) { const q = gj.attributes.normal, v = new THREE.Vector3(); for (let i = 0; i < q.count; i++) { v.fromBufferAttribute(q, i); const y = Math.abs(v.y); if (y > 0.3) { v.z += Math.sign(v.y) * 1.1 * (y - 0.3); v.normalize(); q.setXYZ(i, v.x, v.y, v.z); } } }   // T-283: a luz do estúdio vem da frente; o assento ficava mais escuro que o encosto
+      if (papel === 'madeira' && P.marca === 'mdl') luzFrente(gj);   // T-288: tampo da base no mesmo tom das laterais
       if (papel === 'branco' && P.marca === 'vnd') { luzFrente(gj); mats.branco.emissive.setScalar(0.12); }   // T-284: o tampo do colchão não fica cinza
       const m = new THREE.Mesh(gj, mats[papel]); m.name = papel; cena.add(m);
     }
@@ -923,7 +925,7 @@ const urlTecido = c => CDN + `tecidos-v2/tc${c}.jpg`;
 const tem = papel => papeis.has(papel);
 
 // Catálogo de tecidos conforme a marca do produto (Alma: códigos TC; KF: texto da opção do site)
-const EH_KF = !!P && ['kf', 'ser', 'bur', 'vel', 'ipe', 'vnd', 'cmb', 'mcb', 'lit', 'anc', 'sol', 'bru', 'zom', 'sv', 'mts', 'aj', 'shd'].includes(P.marca);   // marcas com catálogo próprio no formato da KF
+const EH_KF = !!P && ['kf', 'ser', 'bur', 'vel', 'ipe', 'vnd', 'cmb', 'mcb', 'lit', 'anc', 'sol', 'bru', 'zom', 'sv', 'mts', 'aj', 'shd', 'mdl'].includes(P.marca);   // marcas com catálogo próprio no formato da KF
 const KF = P && P.marca === 'zom' ? ZOM : P && P.marca === 'bru' ? BRU : P && P.marca === 'anc' ? ANC : P && P.marca === 'ser' ? SER : P && P.marca === 'bur' ? BUR : P && P.marca === 'vel' ? VEL : P && P.marca === 'ipe' ? IPE : EH_CMB ? CMB : EH_VND ? VND : KF0, PASTA = KF.pasta || 'kf';
 const codKF = v => P.prefixoTecido ? P.prefixoTecido + KF.sem(v) : KF.cod ? KF.cod(v) : (/(C?\d{2,4})\s*$/.exec(v) || [])[1];
 const LINHAS0 = P && P.linhas === 'tecidos+telas' ? [...KF.linhas, ...KF.linhasTela] : (P && P.linhas) || KF.linhas;
@@ -1130,6 +1132,7 @@ async function aplica() {
   const cs = mat('costura'); if (cs && tc) { const k = (KF.fator || 1) * (/couro/i.test(CAT.tipo(estado.t)) ? 0.5 : 0.82), pb = cs.pbrMetallicRoughness, e = CAT.escala(estado.t); pb.setBaseColorFactor([k, k, k, 1]); pb.baseColorTexture.setTexture(tc); pb.setRoughnessFactor(1); const s = pb.baseColorTexture.texture && pb.baseColorTexture.texture.sampler; if (s && s.setScale) s.setScale({ u: e, v: e }); }   // costura: mais marcada no couro, quase sumida nos tecidos de pelo
   const lqm = P.tampoLaca && mat('laca'); if (lqm) { lqm.pbrMetallicRoughness.setBaseColorFactor(estado.lc); lqm.pbrMetallicRoughness.setRoughnessFactor(0.12); }
   const vcm = P.vidroCor && mat('vidro'); if (vcm) vcm.pbrMetallicRoughness.setBaseColorFactor(estado.vc || [0.87, 0.91, 0.9, 0.28]);
+  const vmo = P.vidroModelo && mat('vidro'); if (vmo) vmo.pbrMetallicRoughness.setBaseColorFactor(P.vidroModelo[METAIS[estado.x][0]]);   // T-288: a "linha" do anúncio é a cor do vidro (cristal ou fumê)
   const mt = mat('metal'); if (mt && METAIS.length) { mt.pbrMetallicRoughness.setBaseColorFactor(METAIS[estado.x][1]); mt.pbrMetallicRoughness.setMetallicFactor(P.pintado ? 0.05 : 0.55); mt.pbrMetallicRoughness.setRoughnessFactor(P.pintado ? (/brilhante/i.test(METAIS[estado.x][0]) ? 0.28 : 0.62) : 0.45); }   // pintado (Mestre Artesão): alumínio com pintura fosca, sem brilho de metal
   if (p && pc) { p.pbrMetallicRoughness.baseColorTexture.setTexture(pc); p.setAlphaMode('MASK'); p.setAlphaCutoff(0.5); p.setDoubleSided(true); }
   const f = mat('forro'); if (f) f.pbrMetallicRoughness.setBaseColorFactor(PALHAS[estado.e][3]);
@@ -1146,7 +1149,7 @@ function amostra(rotulo, img, ativo, aoEscolher, caixa, chave) {
   b.addEventListener('click', () => { marca(caixa, b); aoEscolher(); aplica(); });
   return b;
 }
-const AMO = P && (P.marca === 'bru' || P.marca === 'zom' || P.marca === 'mts') && KF.amostras || null, amo = n => AMO && AMO[n] ? LOJA + AMO[n] + '?ims=fit-in/96x96' : null;   // Brunido: miniatura = a mesma amostra do anúncio
+const AMO = P && (P.marca === 'bru' || P.marca === 'zom' || P.marca === 'mts' || P.marca === 'mdl') && KF.amostras || null, amo = n => AMO && AMO[n] ? LOJA + AMO[n] + '?ims=fit-in/96x96' : null;   // Brunido: miniatura = a mesma amostra do anúncio
 function pilula(caixa, rotulo, cor, ativo, aoEscolher, chave, img) {
   const b = document.createElement('button'); b.className = 'pilula'; b.type = 'button'; b.dataset.k = chave; b.setAttribute('aria-pressed', ativo ? 'true' : 'false');
   if (cor) { const bola = document.createElement('i'); bola.style.backgroundColor = cor; if (img) { bola.style.backgroundImage = `url("${img}")`; bola.style.backgroundColor = '#fff'; } b.append(bola); } else b.style.paddingLeft = '14px';
@@ -1216,11 +1219,11 @@ function montaInterface() {
 function ajustaGrupos() {   // só aparecem os grupos de opção que este produto tem
   // tamanho primeiro (pedido de Matheus, 13/11/2026): no fim da lista o cliente não via que dava para trocar
   if (TAMANHOS.length && !ZX) { const gt = $('g-tamanho'), pai = gt.parentElement, primeiro = pai.querySelector('.grupo'); if (primeiro !== gt) pai.insertBefore(gt, primeiro); }
-  boxM.closest('.grupo').hidden = !tem('madeira') || (EH_KF && MADS.length < 2); /* marca sem escolha de madeira: grupo some */ boxE.closest('.grupo').hidden = !tem('palha') || (EH_VND && PALHAS.length < 2);   /* tela única (Marcobin Natura): nada a escolher */ boxT.closest('.grupo').hidden = !tem('tecido');
-  $('g-metal').hidden = !(METAL_SOLTO && tem('metal')); $('g-tamanho').hidden = !TAMANHOS.length;
+  boxM.closest('.grupo').hidden = !tem('madeira') || (EH_KF && MADS.length < 2); /* marca sem escolha de madeira: grupo some */ boxE.closest('.grupo').hidden = !tem('palha') || (EH_VND && PALHAS.length < 2);   /* tela única (Marcobin Natura): nada a escolher */ boxT.closest('.grupo').hidden = !tem('tecido') || !!P.tecidoFixo;
+  $('g-metal').hidden = !(METAL_SOLTO && tem(P.vidroModelo ? 'vidro' : 'metal')); $('g-tamanho').hidden = !TAMANHOS.length;
   if (EH_KF) boxT.closest('.grupo').querySelector('h2').firstChild.textContent = P.tituloTecido || 'Tecido ';
   if (EH_VND) boxE.closest('.grupo').querySelector('h2').firstChild.textContent = P.tituloTela || KF.tituloTela || 'Tela ';
-  const itens = [TAMANHOS.length && 'o tamanho', tem('madeira') && !(EH_KF && MADS.length < 2) && (P.artigoMadeira || 'a madeira'), tem('palha') && !(EH_VND && PALHAS.length < 2) && (EH_VND ? P.artigoTela || KF.artigoTela || 'a tela' : 'a palha'), tem('tecido') && (P.tituloTecido ? (/^Tela/.test(P.tituloTecido) ? 'a tela' : /^Feltro/.test(P.tituloTecido) ? 'o feltro' : /^Revest/.test(P.tituloTecido) ? 'o revestimento' : 'o couro') : EH_KF ? 'o tecido' : 'o acabamento'), METAL_SOLTO && tem('metal') && (P.artigoMetal || 'o metal')].filter(Boolean);
+  const itens = [TAMANHOS.length && 'o tamanho', tem('madeira') && !(EH_KF && MADS.length < 2) && (P.artigoMadeira || 'a madeira'), tem('palha') && !(EH_VND && PALHAS.length < 2) && (EH_VND ? P.artigoTela || KF.artigoTela || 'a tela' : 'a palha'), tem('tecido') && !P.tecidoFixo && (P.tituloTecido ? (/^Tela/.test(P.tituloTecido) ? 'a tela' : /^Feltro/.test(P.tituloTecido) ? 'o feltro' : /^Revest/.test(P.tituloTecido) ? 'o revestimento' : 'o couro') : EH_KF ? 'o tecido' : 'o acabamento'), METAL_SOLTO && tem(P.vidroModelo ? 'vidro' : 'metal') && (P.artigoMetal || 'o metal')].filter(Boolean);
   if (P.soVer) $('usar').hidden = true;
   if (P.tituloMadeira) boxM.closest('.grupo').querySelector('h2').firstChild.textContent = P.tituloMadeira + ' ';
   if (P.tituloMetal) $('g-metal').querySelector('h2').firstChild.textContent = P.tituloMetal + ' ';
@@ -1276,7 +1279,7 @@ if (EMBED) {
   });
   $('usar').addEventListener('click', () => ZX ? parent.postMessage(zUsar(), '*') : parent.postMessage({
     sfc3d: 'usar', madeira: !tem('madeira') ? '' : infoMad(MADS[estado.m]) ? infoMad(MADS[estado.m]).valor : MADS[estado.m][0], selMadeira: infoMad(MADS[estado.m]) ? infoMad(MADS[estado.m]).sel : '', tela: tem('palha') ? PALHAS[estado.e][0] : '', telaGrupo: GRUPOS_TELA && P.nomesTela && tem('palha') ? grupoDaTela(estado.e) : '',   // telaGrupo: anúncio com duas listas de trama, uma OU outra (Mestre Artesão: fibra ou cordão)
-    acabamento: tem('tecido') ? CAT.valorSite(estado.t) : '', linha: IX ? IX.nomes[ixTipo()] : GRUPOS_TELA && tem('palha') ? linhaTrama() : P.linhaDaMadeira ? infoMad(MADS[estado.m]).linha : MODL() ? MODL()[2] : tem('tecido') && !P.semLinha ? CAT.linha(estado.t) : P.linhaTela && tem('palha') ? 'Tela ' + telaTipo() : '',
+    acabamento: tem('tecido') && !P.tecidoFixo ? CAT.valorSite(estado.t) : '', linha: IX ? IX.nomes[ixTipo()] : GRUPOS_TELA && tem('palha') ? linhaTrama() : P.linhaDaMadeira ? infoMad(MADS[estado.m]).linha : MODL() ? MODL()[2] : tem('tecido') && !P.semLinha ? CAT.linha(estado.t) : P.linhaTela && tem('palha') ? 'Tela ' + telaTipo() : '',
     laca: MODELO() && MODELO()[3] === 'laca' ? MODELO()[4] : '',
     fixa: P.selEspecie ? { [P.selEspecie]: infoMad(MADS[estado.m]).linha } : undefined,   // personalização que acompanha a madeira
     cartoes: [infoMad(MADS[estado.m]) && tem('madeira') && !P.linhaDaMadeira && !P.selEspecie && !P.semCartaoMad && infoMad(MADS[estado.m]).linha, ...(P.cartoesFixos || []), P.modeloCartao && MODELO() && MODELO()[2], TAM_NOMES && TAM_NOMES[estado.z], P.cartaoTela && tem('palha') && 'Encosto tela ' + telaTipo()].filter(Boolean),
