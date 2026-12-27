@@ -594,6 +594,16 @@
     '/abajur-parelha': { pagina: 'produto.html', params: 'p=mdl-abajur-parelha', sel: { acabamento: 'Escolha o tecido da cúpula em MDF (MDF3):', madeira: 'Escolha a madeira (MDCNP):', metal: 'Escolha o metal (MDDP):' } },
     '/mesa-lateral-quaresmeira': { pagina: 'produto.html', params: 'p=mdl-mesa-lateral-quaresmeira', derivacao: 208, cartoes: true, sel: { madeira: 'Escolha a madeira (MDCNP):' } },
     '/pendente-ciranda': { pagina: 'produto.html', params: 'p=mdl-pendente-ciranda', cartoes: true, sel: { madeira: 'Escolha a madeira (MDCN):' } },
+    '/luminaria-de-piso-cruzeiro': { pagina: 'produto.html', params: 'p=mdl-luminaria-de-piso-cruzeiro', sel: { madeira: 'Escolha a madeira (MDL):', acabamento: 'Escolha o tecido da cúpula (MDT7):' } },
+    '/luminaria-de-piso-plenilunio': { pagina: 'produto.html', params: 'p=mdl-luminaria-de-piso-plenilunio', sel: { madeira: 'Escolha a madeira (MDL):', metal: 'Escolha o metal (MDCDP):' } },
+    '/luminaria-de-piso-palmeira': { pagina: 'produto.html', params: 'p=mdl-luminaria-de-piso-palmeira', sel: { madeira: 'Escolha a madeira (MDCN):', acabamento: 'Escolha o tecido da cúpula (MDT4):' } },
+    '/luminaria-de-piso-bem-te-vi': { pagina: 'produto.html', params: 'p=mdl-luminaria-de-piso-bem-te-vi', sel: { madeira: 'Escolha a madeira (MDCN):', metal: 'Escolha o metal (MDCDP):' } },
+    '/luminaria-de-piso-manaca': { pagina: 'produto.html', params: 'p=mdl-luminaria-de-piso-manaca', sel: { madeira: 'Escolha a madeira (MDCN):', acabamento: 'Escolha o tecido da cúpula (MDT5):' } },
+    '/luminaria-de-piso-parelha': { pagina: 'produto.html', params: 'p=mdl-luminaria-de-piso-parelha', sel: { madeira: 'Escolha a madeira (MDCP):', acabamento: 'Escolha o tecido da cúpula em MDF (MDF2):', metal: 'Escolha o metal (MDDP):' } },
+    '/abajur-plenilunio': { pagina: 'produto.html', params: 'p=mdl-abajur-plenilunio', sel: { madeira: 'Escolha a madeira (MDCIN):' } },
+    '/abajur-manaca': { pagina: 'produto.html', params: 'p=mdl-abajur-manaca', sel: { madeira: 'Escolha a madeira (MDCIN):', acabamento: 'Escolha o tecido da cúpula (MDT5):' } },
+    '/abajur-umbela': { pagina: 'produto.html', params: 'p=mdl-abajur-umbela', cartoes: true, sel: { madeira: 'Escolha a madeira (MDCIN):' } },
+    '/pendente-tonel': { pagina: 'produto.html', params: 'p=mdl-pendente-tonel', cartoes: true, sel: { madeira: 'Escolha a madeira (MDCIN):' } },
     // MDL-FIM
     // Ateliê Ipê: tecido + cor da madeira, linhas de preço na derivação 208
     ...Object.fromEntries(['cadeira-calice', 'cadeira-folhagem', 'poltrona-bruma', 'poltrona-talhe',
