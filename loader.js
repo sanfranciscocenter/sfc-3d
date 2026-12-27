@@ -604,6 +604,16 @@
     '/abajur-manaca': { pagina: 'produto.html', params: 'p=mdl-abajur-manaca', sel: { madeira: 'Escolha a madeira (MDCIN):', acabamento: 'Escolha o tecido da cúpula (MDT5):' } },
     '/abajur-umbela': { pagina: 'produto.html', params: 'p=mdl-abajur-umbela', cartoes: true, sel: { madeira: 'Escolha a madeira (MDCIN):' } },
     '/pendente-tonel': { pagina: 'produto.html', params: 'p=mdl-pendente-tonel', cartoes: true, sel: { madeira: 'Escolha a madeira (MDCIN):' } },
+    '/luminaria-de-piso-veleiro': { pagina: 'produto.html', params: 'p=mdl-luminaria-de-piso-veleiro', cartoes: true, sel: { madeira: 'Escolha a madeira (MDCIN):' } },
+    '/abajur-morro': { pagina: 'produto.html', params: 'p=mdl-abajur-morro', cartoes: true, sel: { madeira: 'Escolha a madeira (MDL):' } },
+    '/luminaria-de-piso-acorde': { pagina: 'produto.html', params: 'p=mdl-luminaria-de-piso-acorde', sel: { madeira: 'Escolha a madeira (MDCP):', metal: 'Escolha o metal (MDCPM):' } },
+    '/luminaria-de-piso-neblina': { pagina: 'produto.html', params: 'p=mdl-luminaria-de-piso-neblina', sel: { madeira: 'Escolha a base e o metal (MDBM):' } },
+    '/abajur-vigia': { pagina: 'produto.html', params: 'p=mdl-abajur-vigia', sel: { madeira: 'Escolha a base e o metal (MDBM):' } },
+    '/garrafa-decorativa-adega-baixa': { pagina: 'produto.html', params: 'p=mdl-garrafa-decorativa-adega-baixa', sel: {} },
+    '/vaso-olaria-trapezio': { pagina: 'produto.html', params: 'p=mdl-vaso-olaria-trapezio', derivacao: 208, cartoes: true, sel: { madeira: 'Escolha a madeira (MDCN):' } },
+    '/vaso-olaria-bojo': { pagina: 'produto.html', params: 'p=mdl-vaso-olaria-bojo', derivacao: 208, cartoes: true, sel: { madeira: 'Escolha a madeira (MDCN):' } },
+    '/vaso-olaria-solitario': { pagina: 'produto.html', params: 'p=mdl-vaso-olaria-solitario', derivacao: 208, cartoes: true, sel: { madeira: 'Escolha a madeira (MDCN):' } },
+    '/mesa-lateral-chapadao': { pagina: 'produto.html', params: 'p=mdl-mesa-lateral-chapadao', cartoes: true, sel: { madeira: 'Escolha a madeira (MDCN):', metal: 'Escolha o metal (MDCDP):', tela: 'Escolha o vidro (MDCA):' } },
     // MDL-FIM
     // Ateliê Ipê: tecido + cor da madeira, linhas de preço na derivação 208
     ...Object.fromEntries(['cadeira-calice', 'cadeira-folhagem', 'poltrona-bruma', 'poltrona-talhe',
@@ -1154,7 +1164,7 @@
       grava(n, ''); const q = [...document.querySelectorAll('.sfc-group')].find(x => x.dataset.name === n); if (q) { q.querySelectorAll('.sfc-sw').forEach(x => x.classList.remove('is-on')); const lb = q.querySelector('.sfc-group-label b'); if (lb) lb.textContent = 'selecione'; }
     }
     const tudo = okTam && okLinha && firmes === pares.length;
-    const resumo = [cfg.tamanho && d.tamanho ? d.tamanho + ' cm' : '', cfg.cartoes && d.cartoes ? d.cartoes.join(', ') : '', cfg.sel.madeira ? d.madeira : '', cfg.sel.tela && d.tela ? (/SOL/.test(cfg.sel.tela) ? (/corda/.test(selTela(d.linha)) ? 'corda ' : /fibra/.test(selTela(d.linha)) ? 'fibra ' : 'tela ') : /MTS/.test(cfg.sel.tela) ? '' : /VND/.test(cfg.sel.tela) ? 'tela ' : /SUP/.test(cfg.sel.tela) ? 'recouro ' : 'palha ') + d.tela : '', d.acabamento, cfg.sel.metal && d.metal ? 'metal ' + d.metal : '', cfg.sel.laca && d.laca ? 'pintura ' + d.laca : ''].filter(Boolean).join(', ');
+    const resumo = [cfg.tamanho && d.tamanho ? d.tamanho + ' cm' : '', cfg.cartoes && d.cartoes ? d.cartoes.join(', ') : '', cfg.sel.madeira ? d.madeira : '', cfg.sel.tela && d.tela ? (/SOL/.test(cfg.sel.tela) ? (/corda/.test(selTela(d.linha)) ? 'corda ' : /fibra/.test(selTela(d.linha)) ? 'fibra ' : 'tela ') : /MTS/.test(cfg.sel.tela) ? '' : /VND/.test(cfg.sel.tela) ? 'tela ' : /SUP/.test(cfg.sel.tela) ? 'recouro ' : /MDCA/.test(cfg.sel.tela) ? 'vidro ' : 'palha ') + d.tela : '', d.acabamento, cfg.sel.metal && d.metal ? 'metal ' + d.metal : '', cfg.sel.laca && d.laca ? 'pintura ' + d.laca : ''].filter(Boolean).join(', ');
     avisa(tudo ? 'Configuração aplicada: ' + resumo : 'Não consegui marcar todas as opções. Confira a seleção abaixo.');
     const alvo = document.querySelector('.sfc-linhas') || sel(cfg.sel.acabamento || cfg.sel.madeira);
     if (alvo && alvo.scrollIntoView) alvo.scrollIntoView({ behavior: 'smooth', block: 'center' });
