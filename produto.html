@@ -809,6 +809,7 @@ async function prepararModelo(largura) {
       aco: new THREE.MeshStandardMaterial({ name: 'aco', color: new THREE.Color(P.corAco || '#8B8D90'), roughness: 0.4, metalness: 0.8, side: THREE.DoubleSide }),   // metal fixo (anúncio sem escolha de metal)
       cupula: new THREE.MeshStandardMaterial({ name: 'cupula', color: new THREE.Color(P.corCupula || '#EFE6D6'), roughness: 0.95, metalness: 0, side: THREE.DoubleSide }),   // cúpula de luminária, cor fixa
       espelho: new THREE.MeshStandardMaterial({ name: 'espelho', color: 0xC9D1D3, roughness: 0.04, metalness: 1, side: THREE.DoubleSide }),
+      tira: new THREE.MeshStandardMaterial({ name: 'tira', color: new THREE.Color(P.corTira || '#6E675F'), roughness: 0.9, metalness: 0, side: THREE.DoubleSide }),   // T-288: montantes, cintas e soquetes vistos por trás da tela vazada
       branco: new THREE.MeshStandardMaterial({ name: 'branco', color: 0xF3F0EA, roughness: 0.95, metalness: 0, side: THREE.DoubleSide }),
       roupa: new THREE.MeshStandardMaterial({ name: 'roupa', color: 0xD8D2C6, roughness: 1, metalness: 0, side: THREE.DoubleSide }),
       // forro: fundo liso logo atrás da palha (o vão dos furos), na cor da palha escolhida
@@ -847,6 +848,7 @@ async function prepararModelo(largura) {
       const gj = junta(geos.map(g => monta(g, analisa(g), modo)));
       if (P.marca === 'mts' && (papel === 'palha' || papel === 'tecido')) { const q = gj.attributes.normal, v = new THREE.Vector3(); for (let i = 0; i < q.count; i++) { v.fromBufferAttribute(q, i); const y = Math.abs(v.y); if (y > 0.3) { v.z += Math.sign(v.y) * 1.1 * (y - 0.3); v.normalize(); q.setXYZ(i, v.x, v.y, v.z); } } }   // T-283: a luz do estúdio vem da frente; o assento ficava mais escuro que o encosto
       if (papel === 'madeira' && P.marca === 'mdl') luzFrente(gj);   // T-288: tampo da base no mesmo tom das laterais
+      if (papel === 'tecido' && P.luzTecido) luzFrente(gj);
       if (papel === 'branco' && P.marca === 'vnd') { luzFrente(gj); mats.branco.emissive.setScalar(0.12); }   // T-284: o tampo do colchão não fica cinza
       const m = new THREE.Mesh(gj, mats[papel]); m.name = papel; cena.add(m);
     }
@@ -1142,6 +1144,13 @@ async function aplica() {
   // escala própria do couro: tem de ser aplicada DEPOIS de pôr a textura no material (antes disso o visualizador descarta)
   if (t && tc) { const e = CAT.escala(estado.t); for (const info of [t.pbrMetallicRoughness.baseColorTexture, t.normalTexture]) { const s = info && info.texture && info.texture.sampler; if (s && s.setScale) s.setScale({ u: e, v: e }); } }
   if (t && corT) { t.pbrMetallicRoughness.baseColorTexture.setTexture(null); t.normalTexture.setTexture(null); t.pbrMetallicRoughness.setBaseColorFactor(corT); t.pbrMetallicRoughness.setRoughnessFactor(rough); }
+  const vz = t && tc && P.marca === 'mdl' && KF.vazada && KF.vazada[estado.t];   // T-288: tela vazada — a cor vem de um PNG com os furos transparentes; a transparência do fio vai no próprio PNG (o arquivo do iPhone só lê a do PNG)
+  if (vz) {
+    const fz = vz.png + Math.round((P.telaAlfa || vz.alfa) * 100) + '.png', tv = await textura('tv:' + fz, PASTA + '/tecidos/' + fz, 'image/png'); if (minha !== vez) return;
+    const c = (vz.ganho || [1, 1, 1]).map(v => v * (KF.fator || 1)), bt = t.pbrMetallicRoughness.baseColorTexture; bt.setTexture(tv); const s = bt.texture && bt.texture.sampler; if (s && s.setScale) s.setScale({ u: CAT.escala(estado.t), v: CAT.escala(estado.t) });
+    t.pbrMetallicRoughness.setBaseColorFactor([...c, 1]); t.setAlphaMode('BLEND'); t.setDoubleSided(!!P.telaDupla);   // o arquivo já traz a face de dentro e a de fora: sem isto a trama contaria duas vezes
+  }
+  const cbm = P.caboMetal && mat('cupula'); if (cbm) cbm.pbrMetallicRoughness.setBaseColorFactor(P.caboMetal[METAIS[estado.x][0]] || P.corCupula);   // T-288: cabo da cor da foto em cada metal
   const cs = mat('costura'); if (cs && tc) { const k = (KF.fator || 1) * (/couro/i.test(CAT.tipo(estado.t)) ? 0.5 : 0.82), pb = cs.pbrMetallicRoughness, e = CAT.escala(estado.t); pb.setBaseColorFactor([k, k, k, 1]); pb.baseColorTexture.setTexture(tc); pb.setRoughnessFactor(1); const s = pb.baseColorTexture.texture && pb.baseColorTexture.texture.sampler; if (s && s.setScale) s.setScale({ u: e, v: e }); }   // costura: mais marcada no couro, quase sumida nos tecidos de pelo
   const lqm = P.tampoLaca && mat('laca'); if (lqm) { lqm.pbrMetallicRoughness.setBaseColorFactor(estado.lc); lqm.pbrMetallicRoughness.setRoughnessFactor(0.12); }
   const vcm = P.vidroCor && mat('vidro'); if (vcm) vcm.pbrMetallicRoughness.setBaseColorFactor(estado.vc || [0.87, 0.91, 0.9, 0.28]);
