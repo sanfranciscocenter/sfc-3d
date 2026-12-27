@@ -960,7 +960,7 @@ const TAMANHOS = (P && P.tamanhos) || [], TAM_NOMES = (P && P.tamanhoNomes) || n
 const telaTipo = () => /^Sint/.test(PALHAS[estado.e][0]) ? 'sintética' : 'natural';
 const grupoDaTela = i => PALHAS[i][2] || 'corda', linhaTrama = () => GRUPOS_TELA && P.tramas ? P.tramas[grupoDaTela(estado.e)] || '' : '';
 if (EH_KF) {
-  estado.t = CAT.valido(par.get('t')) ? par.get('t') : (LINHAS[0] || [0, ['']])[1][0];   // marca sem tecido (Zomm): lista vazia
+  estado.t = CAT.valido(par.get('t')) ? par.get('t') : P.tecAbre ? P.tecAbre : (LINHAS[0] || [0, ['']])[1][0];   // marca sem tecido (Zomm): lista vazia
   estado.x = num('x', METAIS.length - 1, Math.max(0, METAIS.findIndex(q => q[0] === KF.metalAbre))); estado.m = num('m', MADS.length - 1, P.madAbre ? Math.max(0, MADS.findIndex(q => q[3] && q[3].esp === P.madAbre)) : 0);
   estado.z = num('z', TAMANHOS.length - 1, Math.max(0, TAMANHOS.indexOf(P.tamanhoAbre || P.tamanhoBloco)));
 }
@@ -1145,8 +1145,10 @@ async function aplica() {
   const cs = mat('costura'); if (cs && tc) { const k = (KF.fator || 1) * (/couro/i.test(CAT.tipo(estado.t)) ? 0.5 : 0.82), pb = cs.pbrMetallicRoughness, e = CAT.escala(estado.t); pb.setBaseColorFactor([k, k, k, 1]); pb.baseColorTexture.setTexture(tc); pb.setRoughnessFactor(1); const s = pb.baseColorTexture.texture && pb.baseColorTexture.texture.sampler; if (s && s.setScale) s.setScale({ u: e, v: e }); }   // costura: mais marcada no couro, quase sumida nos tecidos de pelo
   const lqm = P.tampoLaca && mat('laca'); if (lqm) { lqm.pbrMetallicRoughness.setBaseColorFactor(estado.lc); lqm.pbrMetallicRoughness.setRoughnessFactor(0.12); }
   const vcm = P.vidroCor && mat('vidro'); if (vcm) vcm.pbrMetallicRoughness.setBaseColorFactor(estado.vc || [0.87, 0.91, 0.9, 0.28]);
+  const vcl = P.vidroClaro && mat('vidro'); if (vcl) vcl.pbrMetallicRoughness.setBaseColorFactor(P.vidroClaro);   // vidro incolor de cor fixa
   const vmo = P.vidroModelo && mat('vidro'); if (vmo) vmo.pbrMetallicRoughness.setBaseColorFactor(P.vidroModelo[METAIS[estado.x][0]]);   // T-288: a "linha" do anúncio é a cor do vidro (cristal ou fumê)
   const vte = P.vidroTela && mat('vidro'); if (vte) vte.pbrMetallicRoughness.setBaseColorFactor(P.vidroTela[PALHAS[estado.e][0]]);   // T-288: cristal ou âmbar
+  const vtr = P.vidroTrama && mat('vidro'); if (vtr) { const uv = PASTA + '/madeiras/' + P.vidroTrama[0], tv = await textura('vt:' + uv, uv, 'image/png'); if (minha !== vez) return; const bt = vtr.pbrMetallicRoughness.baseColorTexture; bt.setTexture(tv); const s = bt.texture && bt.texture.sampler; if (s && s.setScale) s.setScale({ u: P.vidroTrama[1], v: P.vidroTrama[1] }); }   // ondas do vidro martelado (claro, escuro e transparência), pela foto
   const vre = P.vidroRelevo && mat('vidro'); if (vre) { const uv = PASTA + '/madeiras/' + P.vidroRelevo[0], tv = await textura('vr:' + uv, relevoDe(uv, P.vidroRelevo[2] || 3, 512, 512, [3, 3]), 'image/jpeg'); if (minha !== vez) return; vre.normalTexture.setTexture(tv); const s = vre.normalTexture.texture && vre.normalTexture.texture.sampler; if (s && s.setScale) s.setScale({ u: P.vidroRelevo[1], v: P.vidroRelevo[1] }); vre.pbrMetallicRoughness.setRoughnessFactor(0.12); }   // vidro martelado: relevo da amostra
   const mt = mat('metal'); if (mt && METAIS.length) { mt.pbrMetallicRoughness.setBaseColorFactor(METAIS[estado.x][1]); mt.pbrMetallicRoughness.setMetallicFactor(P.pintado ? 0.05 : 0.55); mt.pbrMetallicRoughness.setRoughnessFactor(P.pintado ? (/brilhante/i.test(METAIS[estado.x][0]) ? 0.28 : 0.62) : 0.45); }   // pintado (Mestre Artesão): alumínio com pintura fosca, sem brilho de metal
   if (p && pc) { p.pbrMetallicRoughness.baseColorTexture.setTexture(pc); p.setAlphaMode('MASK'); p.setAlphaCutoff(0.5); p.setDoubleSided(true); }
@@ -1238,7 +1240,8 @@ function ajustaGrupos() {   // só aparecem os grupos de opção que este produt
   $('g-metal').hidden = !(METAL_SOLTO && tem(P.vidroModelo ? 'vidro' : 'metal')); $('g-tamanho').hidden = !TAMANHOS.length;
   if (EH_KF) boxT.closest('.grupo').querySelector('h2').firstChild.textContent = P.tituloTecido || 'Tecido ';
   if (EH_VND) boxE.closest('.grupo').querySelector('h2').firstChild.textContent = P.tituloTela || KF.tituloTela || 'Tela ';
-  const itens = [TAMANHOS.length && 'o tamanho', tem('madeira') && !(EH_KF && MADS.length < 2) && (P.artigoMadeira || 'a madeira'), tem('palha') && !(EH_VND && PALHAS.length < 2) && (EH_VND ? P.artigoTela || KF.artigoTela || 'a tela' : 'a palha'), tem('tecido') && !P.tecidoFixo && (P.tituloTecido ? (/^Tela/.test(P.tituloTecido) ? 'a tela' : /^Feltro/.test(P.tituloTecido) ? 'o feltro' : /^Revest/.test(P.tituloTecido) ? 'o revestimento' : 'o couro') : EH_KF ? 'o tecido' : 'o acabamento'), METAL_SOLTO && tem(P.vidroModelo ? 'vidro' : 'metal') && (P.artigoMetal || 'o metal')].filter(Boolean);
+  if (P.tituloTam) $('g-tamanho').querySelector('h2').firstChild.textContent = P.tituloTam + ' ';
+  const itens = [TAMANHOS.length && (P.artigoTam || 'o tamanho'), tem('madeira') && !(EH_KF && MADS.length < 2) && (P.artigoMadeira || 'a madeira'), tem('palha') && !(EH_VND && PALHAS.length < 2) && (EH_VND ? P.artigoTela || KF.artigoTela || 'a tela' : 'a palha'), tem('tecido') && !P.tecidoFixo && (P.tituloTecido ? (/^Tela/.test(P.tituloTecido) ? 'a tela' : /^Feltro/.test(P.tituloTecido) ? 'o feltro' : /^Revest/.test(P.tituloTecido) ? 'o revestimento' : 'o couro') : EH_KF ? 'o tecido' : 'o acabamento'), METAL_SOLTO && tem(P.vidroModelo ? 'vidro' : 'metal') && (P.artigoMetal || 'o metal')].filter(Boolean);
   if (P.soVer) $('usar').hidden = true;
   if (P.tituloMadeira) boxM.closest('.grupo').querySelector('h2').firstChild.textContent = P.tituloMadeira + ' ';
   if (P.tituloMetal) $('g-metal').querySelector('h2').firstChild.textContent = P.tituloMetal + ' ';
@@ -1306,6 +1309,7 @@ if (EMBED) {
 
 // T-288: peça suspensa abre vista de baixo (como na foto) e não faz sombra no chão
 if (P && P.pendente) { ['30deg 109deg 118%', '0deg 106deg 118%', '90deg 106deg 118%', '180deg 106deg 118%'].forEach((o, i) => { boxV.querySelectorAll('button')[i].dataset.o = o; }); mv.setAttribute('camera-orbit', '30deg 109deg 118%'); mv.setAttribute('shadow-intensity', '0'); }
+if (P && P.marca === 'mdl' && !P.pendente) { boxV.querySelectorAll('button').forEach(b => { if (/ auto$/.test(b.dataset.o || '')) b.dataset.o = b.dataset.o.replace(/ auto$/, ' 114%'); }); mv.setAttribute('camera-orbit', '30deg 76deg 114%'); }   // peça alta: a base não fica atrás dos botões de vista
 boxV.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
   marca(boxV, b); mv.cameraTarget = b.dataset.alvo || 'auto auto auto'; mv.fieldOfView = b.dataset.fov || 'auto'; mv.cameraOrbit = b.dataset.o;
 }));
