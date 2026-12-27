@@ -629,6 +629,13 @@
     '/lustre-carreiro': { pagina: 'produto.html', params: 'p=mdl-lustre-carreiro', cartoes: true, sel: {} },
     '/pendente-badalo': { pagina: 'produto.html', params: 'p=mdl-pendente-badalo', cartoes: true, sel: { metal: 'Escolha o metal (MDCBD):' } },
     '/pendente-chapeu': { pagina: 'produto.html', params: 'p=mdl-pendente-chapeu', cartoes: true, sel: { metal: 'Escolha o metal (MDVIB):' } },
+    '/luminaria-de-piso-lampiao': { pagina: 'produto.html', params: 'p=mdl-luminaria-de-piso-lampiao', sel: {} },
+    '/luminaria-de-piso-campanario': { pagina: 'produto.html', params: 'p=mdl-luminaria-de-piso-campanario', sel: { madeira: 'Escolha a madeira (MDCN):' } },
+    '/abajur-campanario': { pagina: 'produto.html', params: 'p=mdl-abajur-campanario', sel: { madeira: 'Escolha a madeira (MDCN):' } },
+    '/luminaria-de-piso-palmito': { pagina: 'produto.html', params: 'p=mdl-luminaria-de-piso-palmito', sel: { acabamento: 'Escolha o tecido da cúpula em MDF (MDF3):' } },
+    '/abajur-arquipelago': { pagina: 'produto.html', params: 'p=mdl-abajur-arquipelago', cartoes: true, sel: { madeira: 'Escolha a madeira (MDL):' } },
+    '/mesa-lateral-bau': { pagina: 'produto.html', params: 'p=mdl-mesa-lateral-bau', derivacao: 208, cartoes: true, sel: { madeira: 'Escolha a madeira (MDCNP):' } },
+    '/pendente-correnteza': { pagina: 'produto.html', params: 'p=mdl-pendente-correnteza', cartoes: true, sel: { madeira: 'Escolha a madeira (MDL):' } },
     // MDL-FIM
     // Ateliê Ipê: tecido + cor da madeira, linhas de preço na derivação 208
     ...Object.fromEntries(['cadeira-calice', 'cadeira-folhagem', 'poltrona-bruma', 'poltrona-talhe',
