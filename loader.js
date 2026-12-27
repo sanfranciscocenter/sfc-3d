@@ -590,6 +590,11 @@
       ].map(([url, p, sel, c]) => ['/' + url, { pagina: 'produto.html', params: 'p=' + p, sel, ...c }]);
     })()),
     // T271-FIM
+    // MDL-INI (T-288, 27/12/2026): preço por tamanho; o vidro da mesa é a derivação 208
+    '/abajur-parelha': { pagina: 'produto.html', params: 'p=mdl-abajur-parelha', sel: { acabamento: 'Escolha o tecido da cúpula em MDF (MDF3):', madeira: 'Escolha a madeira (MDCNP):', metal: 'Escolha o metal (MDDP):' } },
+    '/mesa-lateral-quaresmeira': { pagina: 'produto.html', params: 'p=mdl-mesa-lateral-quaresmeira', derivacao: 208, cartoes: true, sel: { madeira: 'Escolha a madeira (MDCNP):' } },
+    '/pendente-ciranda': { pagina: 'produto.html', params: 'p=mdl-pendente-ciranda', cartoes: true, sel: { madeira: 'Escolha a madeira (MDCN):' } },
+    // MDL-FIM
     // Ateliê Ipê: tecido + cor da madeira, linhas de preço na derivação 208
     ...Object.fromEntries(['cadeira-calice', 'cadeira-folhagem', 'poltrona-bruma', 'poltrona-talhe',
       // demais anúncios reativados em 25/11/2026 (T-160); ficam SEM 3D, por decisão de Matheus (a fábrica não tem o bloco): banqueta-cipo-estofada, cadeira-crescente, cadeira-aragem
