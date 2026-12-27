@@ -623,6 +623,12 @@
     '/pendente-pandeiro': { pagina: 'produto.html', params: 'p=mdl-pendente-pandeiro', sel: { madeira: 'Escolha a madeira (MDCN):', acabamento: 'Escolha o tecido da cúpula em MDF (MDF5):' } },
     '/lustre-quermesse': { pagina: 'produto.html', params: 'p=mdl-lustre-quermesse', sel: { madeira: 'Escolha a madeira (MDCIP):', acabamento: 'Escolha o tecido da cúpula (MDT2):' } },
     '/abajur-garimpo': { pagina: 'produto.html', params: 'p=mdl-abajur-garimpo', sel: {} },
+    '/abajur-chuvisco': { pagina: 'produto.html', params: 'p=mdl-abajur-chuvisco', cartoes: true, sel: { madeira: 'Escolha a madeira (MDCIN):' } },
+    '/pendente-barcaca': { pagina: 'produto.html', params: 'p=mdl-pendente-barcaca', cartoes: true, sel: { madeira: 'Escolha a madeira (MDL):' } },
+    '/pendente-tamborim': { pagina: 'produto.html', params: 'p=mdl-pendente-tamborim', cartoes: true, sel: {} },
+    '/lustre-carreiro': { pagina: 'produto.html', params: 'p=mdl-lustre-carreiro', cartoes: true, sel: {} },
+    '/pendente-badalo': { pagina: 'produto.html', params: 'p=mdl-pendente-badalo', cartoes: true, sel: { metal: 'Escolha o metal (MDCBD):' } },
+    '/pendente-chapeu': { pagina: 'produto.html', params: 'p=mdl-pendente-chapeu', cartoes: true, sel: { metal: 'Escolha o metal (MDVIB):' } },
     // MDL-FIM
     // Ateliê Ipê: tecido + cor da madeira, linhas de preço na derivação 208
     ...Object.fromEntries(['cadeira-calice', 'cadeira-folhagem', 'poltrona-bruma', 'poltrona-talhe',
