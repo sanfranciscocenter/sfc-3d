@@ -1309,7 +1309,7 @@ if (EMBED) {
 
 // T-288: peça suspensa abre vista de baixo (como na foto) e não faz sombra no chão
 if (P && P.pendente) { ['30deg 109deg 118%', '0deg 106deg 118%', '90deg 106deg 118%', '180deg 106deg 118%'].forEach((o, i) => { boxV.querySelectorAll('button')[i].dataset.o = o; }); mv.setAttribute('camera-orbit', '30deg 109deg 118%'); mv.setAttribute('shadow-intensity', '0'); }
-if (P && P.marca === 'mdl' && !P.pendente) { boxV.querySelectorAll('button').forEach(b => { if (/ auto$/.test(b.dataset.o || '')) b.dataset.o = b.dataset.o.replace(/ auto$/, ' 114%'); }); mv.setAttribute('camera-orbit', '30deg 76deg 114%'); }   // peça alta: a base não fica atrás dos botões de vista
+if (P && P.marca === 'mdl' && !P.pendente) { boxV.querySelectorAll('button').forEach(b => { if (/ auto$/.test(b.dataset.o || '')) b.dataset.o = b.dataset.o.replace(/ auto$/, ' 118%'); }); mv.setAttribute('max-camera-orbit', 'auto auto 135%'); mv.setAttribute('camera-orbit', '30deg 76deg 118%'); }   // peça alta: a base não fica atrás dos botões de vista
 boxV.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
   marca(boxV, b); mv.cameraTarget = b.dataset.alvo || 'auto auto auto'; mv.fieldOfView = b.dataset.fov || 'auto'; mv.cameraOrbit = b.dataset.o;
 }));
@@ -1399,7 +1399,8 @@ function ajustaDetalhe() {
   b.dataset.o = `28deg 66deg ${(maior * 1.45).toFixed(2)}m`;
   if (P && P.pendente) { b.dataset.alvo = `${(d.x * 0.15).toFixed(2)}m ${(d.y * 0.16).toFixed(2)}m 0m`; b.dataset.o = `28deg 110deg ${(maior * 1.3).toFixed(2)}m`; }
 }
-mv.addEventListener('load', () => { statusEl.hidden = true; boxV.hidden = false; pronto = true; ajustaDetalhe(); const feito = aplica(); setTimeout(arAlternativo, 800);
+let mdlMira = 0;   // peça de apoio (mdl)
+mv.addEventListener('load', () => { statusEl.hidden = true; boxV.hidden = false; pronto = true; ajustaDetalhe(); if (P && P.marca === 'mdl' && !P.pendente) { const c = mv.getBoundingBoxCenter(), alvo = `${c.x}m ${c.y - mv.getDimensions().y * 0.07}m ${c.z}m`; boxV.querySelectorAll('button').forEach(b => { if (/118%$/.test(b.dataset.o || '')) b.dataset.alvo = alvo; }); if (!mdlMira) { mdlMira = 1; mv.cameraTarget = alvo; mv.jumpCameraToGoal(); } } const feito = aplica(); setTimeout(arAlternativo, 800);
   // já com as texturas e com o modelo desenhado na tela (dois quadros depois de aparecer): só então a página troca a foto pelo 3D
   if (VER) feito.catch(() => {}).then(async () => {
     for (let i = 0; i < 200 && !mv.modelIsVisible; i++) await new Promise(r => setTimeout(r, 50));

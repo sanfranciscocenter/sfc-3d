@@ -614,6 +614,15 @@
     '/vaso-olaria-bojo': { pagina: 'produto.html', params: 'p=mdl-vaso-olaria-bojo', derivacao: 208, cartoes: true, sel: { madeira: 'Escolha a madeira (MDCN):' } },
     '/vaso-olaria-solitario': { pagina: 'produto.html', params: 'p=mdl-vaso-olaria-solitario', derivacao: 208, cartoes: true, sel: { madeira: 'Escolha a madeira (MDCN):' } },
     '/mesa-lateral-chapadao': { pagina: 'produto.html', params: 'p=mdl-mesa-lateral-chapadao', cartoes: true, sel: { madeira: 'Escolha a madeira (MDCN):', metal: 'Escolha o metal (MDCDP):', tela: 'Escolha o vidro (MDCA):' } },
+    '/pendente-telheiro': { pagina: 'produto.html', params: 'p=mdl-pendente-telheiro', sel: { madeira: 'Escolha a madeira (MDL):' } },
+    '/pendente-tubinho': { pagina: 'produto.html', params: 'p=mdl-pendente-tubinho', sel: {} },
+    '/lustre-enxame': { pagina: 'produto.html', params: 'p=mdl-lustre-enxame', sel: {} },
+    '/pendente-zabumba': { pagina: 'produto.html', params: 'p=mdl-pendente-zabumba', cartoes: true, sel: { madeira: 'Escolha a madeira (MDL):' } },
+    '/pendente-travessa': { pagina: 'produto.html', params: 'p=mdl-pendente-travessa', sel: { madeira: 'Escolha a madeira (MDL):' } },
+    '/pendente-coreto': { pagina: 'produto.html', params: 'p=mdl-pendente-coreto', sel: { madeira: 'Escolha a madeira (MDCN):' } },
+    '/pendente-pandeiro': { pagina: 'produto.html', params: 'p=mdl-pendente-pandeiro', sel: { madeira: 'Escolha a madeira (MDCN):', acabamento: 'Escolha o tecido da cúpula em MDF (MDF5):' } },
+    '/lustre-quermesse': { pagina: 'produto.html', params: 'p=mdl-lustre-quermesse', sel: { madeira: 'Escolha a madeira (MDCIP):', acabamento: 'Escolha o tecido da cúpula (MDT2):' } },
+    '/abajur-garimpo': { pagina: 'produto.html', params: 'p=mdl-abajur-garimpo', sel: {} },
     // MDL-FIM
     // Ateliê Ipê: tecido + cor da madeira, linhas de preço na derivação 208
     ...Object.fromEntries(['cadeira-calice', 'cadeira-folhagem', 'poltrona-bruma', 'poltrona-talhe',
