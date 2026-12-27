@@ -625,7 +625,7 @@
     '/abajur-garimpo': { pagina: 'produto.html', params: 'p=mdl-abajur-garimpo', sel: {} },
     '/abajur-chuvisco': { pagina: 'produto.html', params: 'p=mdl-abajur-chuvisco', cartoes: true, sel: { madeira: 'Escolha a madeira (MDCIN):' } },
     '/pendente-barcaca': { pagina: 'produto.html', params: 'p=mdl-pendente-barcaca', cartoes: true, sel: { madeira: 'Escolha a madeira (MDL):' } },
-    '/pendente-tamborim': { pagina: 'produto.html', params: 'p=mdl-pendente-tamborim', cartoes: true, sel: {} },
+    '/pendente-tamborim': { pagina: 'produto.html', params: 'p=mdl-pendente-tamborim', cartoes: 'esc', sel: {} },
     '/lustre-carreiro': { pagina: 'produto.html', params: 'p=mdl-lustre-carreiro', cartoes: true, sel: {} },
     '/pendente-badalo': { pagina: 'produto.html', params: 'p=mdl-pendente-badalo', cartoes: true, sel: { metal: 'Escolha o metal (MDCBD):' } },
     '/pendente-chapeu': { pagina: 'produto.html', params: 'p=mdl-pendente-chapeu', cartoes: true, sel: { metal: 'Escolha o metal (MDVIB):' } },
@@ -957,17 +957,19 @@
     return false;
   }
   // cartões com nome (tamanho de cama, tipo de encosto): os marcados na página e a troca por nome
-  const nomeCartao = c => c.dataset.tam || c.dataset.linha, todosCartoes = () => [...document.querySelectorAll('.sfc-linha, .sfc-tamc')];   // linha antes: trocá-la desmarca o tamanho
+  const cartEsc = cfg.cartoes === 'esc';   // tamanho e linha juntos em ids próprios (2 e 19): só os botões do painel de escolhas guardam o que está marcado
+  const nomeCartao = c => c.dataset.tam || c.dataset.linha || c.dataset.i, todosCartoes = () => cartEsc ? [...document.querySelectorAll('.sfc-esc-c[data-d="19"]'), ...document.querySelectorAll('.sfc-esc-c[data-d="2"]')] : [...document.querySelectorAll('.sfc-linha, .sfc-tamc')];   // linha antes: trocá-la desmarca o tamanho
   const cartoesAtuais = () => todosCartoes().filter(c => c.classList.contains('is-on')).map(nomeCartao);
-  async function trocaCartoes(nomes) {
+  async function trocaCartoes(nomes, volta) {
     if (!cfg.cartoes || !nomes || !nomes.length) return true; let ok = true;
     for (const nome of nomes) {
       const c = todosCartoes().find(b => nomeCartao(b) === nome); if (!c) { ok = false; continue; }
       if (c.classList.contains('is-on')) continue;
       c.click(); let feito = false;
-      for (let i = 0; i < 25 && !feito; i++) { await zz(200); feito = cartoesAtuais().includes(nome); }
+      for (let i = 0; i < (cartEsc ? 8 : 25) && !feito; i++) { await zz(200); feito = cartoesAtuais().includes(nome); }
       if (feito) await zz(500); else ok = false;
     }
+    if (!ok && cartEsc && !volta) return trocaCartoes(nomes, true);   // a linha pode estar bloqueada pelo tamanho antigo: depois de trocá-lo, tenta de novo
     return ok;
   }
   // a personalização que guarda o acabamento depende da linha: couro e tela têm lista própria em alguns anúncios
