@@ -1068,9 +1068,9 @@ async function aplica() {
   const urlT = CAT.url(estado.t), corT = CAT.cor(estado.t), amo = $('escolhido').firstElementChild;
   amo.style.backgroundImage = urlT ? `url("${urlT}")` : 'none'; amo.style.backgroundColor = corT || '';
   if (METAIS.length) $('nm-metal').textContent = METAIS[estado.x][0];
-  if (P.semPar) {   // Msul (T-297): pares de tampo e pés que o anúncio não vende ficam apagados, como no painel da página
-    const ok = (m, x) => !P.semPar.some(([e, l]) => MADS[m][3] && MADS[m][3].esp === e && METAIS[x][2] === l), apaga = (b, v) => { b.disabled = !v; b.style.opacity = v ? '' : '.3'; b.title = v ? '' : 'Não disponível com esta combinação de tampo e pés'; };
-    $('madeiras').querySelectorAll('button').forEach((b, i) => apaga(b, ok(i, estado.x))); $('metais').querySelectorAll('button').forEach((b, i) => apaga(b, ok(estado.m, i)));
+  if (P.semPar || P.semTam) {   // Msul (T-297): pares de tampo e pés (semPar) e tampos por tamanho (semTam: [espécie, índice do tamanho]) que o anúncio não vende ficam apagados, como no painel da página
+    const esp = m => MADS[m][3] && MADS[m][3].esp, okT = (m, z) => !(P.semTam || []).some(([e, zz]) => esp(m) === e && zz === z), okP = (m, x) => !(P.semPar || []).some(([e, l]) => esp(m) === e && METAIS[x] && METAIS[x][2] === l), apaga = (b, v) => { b.disabled = !v; b.style.opacity = v ? '' : '.3'; b.title = v ? '' : 'Não disponível com esta combinação'; };
+    $('madeiras').querySelectorAll('button').forEach((b, i) => apaga(b, okT(i, estado.z) && okP(i, estado.x))); $('metais').querySelectorAll('button').forEach((b, i) => apaga(b, okP(estado.m, i))); $('tamanhos').querySelectorAll('button').forEach((b, i) => apaga(b, okT(estado.m, i)));
   }
   if (TAMANHOS.length) $('nm-tamanho').textContent = TAM_ROT ? TAM_ROT[estado.z] : TAMANHOS[estado.z] + ' cm de largura';
   if (EMBED) {
@@ -1304,7 +1304,7 @@ if (EMBED) {
       if (e < 0 ? grupoDaTela(estado.e) !== daLinha : !vale.includes(grupoDaTela(estado.e))) estado.e = PALHAS.findIndex((x, i) => grupoDaTela(i) === daLinha);
     }
     const c = CAT.deSite(d.acabamento); if (CAT.valido(c)) estado.t = c;
-    const naPag = q => P.modeloCartao ? noSite.includes(q[2]) : q[2] === d.linha, x = P.modelos ? METAIS.findIndex(q => naPag(q) && (!q[3] || q[4] === (q[3] in d ? d[q[3]] : (d.todos || {})[q[3]]))) : METAIS.findIndex(q => q[0] === d.metal); if (x >= 0) estado.x = x;
+    const naPag = q => P.modeloCartao ? (P.marca === 'msl' && !q[2]) || noSite.includes(q[2]) : q[2] === d.linha, x = P.modelos ? METAIS.findIndex(q => naPag(q) && (!q[3] || q[4] === (q[3] in d ? d[q[3]] : (d.todos || {})[q[3]]))) : METAIS.findIndex(q => q[0] === d.metal); if (x >= 0) estado.x = x;
     else if (P.modelos) { const x2 = METAIS.findIndex(naPag); if (x2 >= 0) estado.x = x2; }   // Modelo escolhido na página, cor ainda não
     let z = IX ? ixDaPagina(d, noSite) : TAMANHOS.indexOf(parseInt(d.tamanho, 10)); if (z < 0 && TAM_NOMES) z = TAM_NOMES.findIndex(n => [].concat(n).every(q => [].concat(d.cartoes || [], d.tamanho).includes(q)));
     if (VERS) { VERS.forEach(v => { const c = (d.todos || {})[v.sel]; if (v.sel && v.tecidos.includes(c)) v.t = c; }); const v = VERS[z >= 0 ? z : estado.z]; if (v.t) estado.t = v.t; }
