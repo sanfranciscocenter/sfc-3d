@@ -1669,6 +1669,7 @@ export const PRODUTOS = {
   'msl-banqueta-rendeira': MSL_P('Banqueta Rendeira', 'banqueta-rendeira', MSL_X),   // bloco Banqueta Zara: 49 × 57 × 94 cm
   'msl-banqueta-juriti': MSL_P('Banqueta Juriti', 'banqueta-juriti', { ...MSL_X, corAco: '#A88B5A' }),   // haste de metal dourada como na foto (o anúncio não tem escolha de metal);   // bloco Banqueta Mid: 56 × 54 × 93 cm
   'msl-banqueta-jacana': MSL_P('Banqueta Jaçanã', 'banqueta-jacana', MSL_X),   // bloco Banqueta Cozy: 55 × 58 × 90 cm
+  'msl-mesa-de-jantar-curicaca-redonda': MSL_M('Mesa de Jantar Curicaca Redonda', 'mesa-de-jantar-curicaca-redonda-', [150, 165, 180], t => t + ' cm x 77 cm x ' + t + ' cm (L x A x P)', t => 'Ø ' + t + ' cm'),   // bloco Mesa Jantar Serena Redonda: 150, 165 e 180 × 77 cm
   // MSL-FIM
   // fora: Bistrô Flux (3 anúncios) e Mesa Lateral Agave — anúncios sem personalização; blocos reduzidos em outputs/configurador3d-mcb/recebido
 };
