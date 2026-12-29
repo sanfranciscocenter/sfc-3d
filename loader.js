@@ -1162,10 +1162,10 @@
   async function aplicaEsc(d) {
     const btns = k => [...document.querySelectorAll('.sfc-esc-c[data-d="' + k + '"]')], cs = [].concat(d.cartoes || []);
     const alvo = cfg.esc.map(k => { const c = cs.find(x => String(x).indexOf(k + ':') === 0); return [k, c ? c.slice(String(k).length + 1) : k === cfg.derivacao ? d.linha || '' : '']; }).filter(([, n]) => n);
-    const toca = async (k, nome) => { if (escMarcado(k) === nome) return true; const b = btns(k).find(x => x.dataset.i === nome); if (!b || b.disabled) return false; b.click(); for (let i = 0; i < 25 && escMarcado(k) !== nome; i++) await zz(200); await zz(400); return escMarcado(k) === nome; };
+    const toca = async (k, nome) => { if (escMarcado(k) === nome) return true; const b = btns(k).find(x => x.dataset.i === nome); if (!b || b.disabled || b.classList.contains('is-off') || b.getAttribute('aria-disabled') === 'true') return false; b.click(); for (let i = 0; i < 25 && escMarcado(k) !== nome; i++) await zz(200); await zz(400); return escMarcado(k) === nome; };
     let okP = false;
     for (let volta = 0; volta < 2 && !okP; volta++) { okP = true; for (const [k, n] of alvo) okP = (await toca(k, n)) && okP; }
-    const pares = [[cfg.sel.acabamento, d.acabamento], [d.selMadeira || cfg.sel.madeira, d.madeira], ...Object.entries(d.fixa || {})].filter(([n, v]) => n && v);
+    const pares = okP ? [[cfg.sel.acabamento, d.acabamento], [d.selMadeira || cfg.sel.madeira, d.madeira], ...Object.entries(d.fixa || {})].filter(([n, v]) => n && v) : [];   // cartão que a página não aceitou: não grava cor de uma opção que não ficou marcada
     const poe = async (n, v) => sel(n)?.value === v || grava(n, v);   // o painel acompanha a personalização sozinho; tocar na amostra abriria a janela de cores
     let ok = 0;
     for (let tentativa = 0; tentativa < 3 && ok < pares.length; tentativa++) { ok = 0; for (const [n, v] of pares) if (await poe(n, v)) ok++; if (ok < pares.length) await zz(600); }

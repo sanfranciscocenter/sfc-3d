@@ -1068,6 +1068,10 @@ async function aplica() {
   const urlT = CAT.url(estado.t), corT = CAT.cor(estado.t), amo = $('escolhido').firstElementChild;
   amo.style.backgroundImage = urlT ? `url("${urlT}")` : 'none'; amo.style.backgroundColor = corT || '';
   if (METAIS.length) $('nm-metal').textContent = METAIS[estado.x][0];
+  if (P.semPar) {   // Msul (T-297): pares de tampo e pés que o anúncio não vende ficam apagados, como no painel da página
+    const ok = (m, x) => !P.semPar.some(([e, l]) => MADS[m][3] && MADS[m][3].esp === e && METAIS[x][2] === l), apaga = (b, v) => { b.disabled = !v; b.style.opacity = v ? '' : '.3'; b.title = v ? '' : 'Não disponível com esta combinação de tampo e pés'; };
+    $('madeiras').querySelectorAll('button').forEach((b, i) => apaga(b, ok(i, estado.x))); $('metais').querySelectorAll('button').forEach((b, i) => apaga(b, ok(estado.m, i)));
+  }
   if (TAMANHOS.length) $('nm-tamanho').textContent = TAM_ROT ? TAM_ROT[estado.z] : TAMANHOS[estado.z] + ' cm de largura';
   if (EMBED) {
     const l = GRUPOS_TELA ? linhaTrama() : tem('tecido') && !KF.semLinha ? CAT.linha(estado.t) : '';   // Ancezki: preço único, sem linha de tecido
