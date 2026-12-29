@@ -1669,7 +1669,7 @@ export const PRODUTOS = {
   'msl-cadeira-juriti': MSL_P('Cadeira Juriti', 'cadeira-juriti', { ...MSL_X, corAco: '#A88B5A' }),   // haste de metal dourada como na foto (o anúncio não tem escolha de metal);   // bloco Cadeira Mid: 56 × 56 × 80 cm
   'msl-cadeira-jacana': MSL_P('Cadeira Jaçanã', 'cadeira-jacana', MSL_X),   // bloco Cadeira Cozy: 55 × 58 × 80 cm
   'msl-cadeira-azulao-madeira': MSL_P('Cadeira Azulão Madeira', 'cadeira-azulao-madeira', MSL_X),   // bloco Cadeira Voga: 55 × 56 × 78 cm
-  'msl-cadeira-azulao-tecido': MSL_P('Cadeira Azulão Tecido', 'cadeira-azulao-tecido', MSL_X),   // bloco Cadeira Voga Tecido: 55 × 56 × 78 cm
+  'msl-cadeira-azulao-tecido': MSL_P('Cadeira Azulão Drapeada', 'cadeira-azulao-tecido', MSL_X),   // bloco Cadeira Voga Tecido: 55 × 56 × 78 cm
   'msl-poltrona-jacana': MSL_P('Poltrona Jaçanã', 'poltrona-jacana', MSL_X),   // bloco Poltrona Cozy: 70 × 63 × 70 cm
   'msl-poltrona-guara': MSL_P('Poltrona Guará', 'poltrona-guara', MSL_X),   // bloco Poltrona Bulbo: 81 × 71 × 71 cm
   'msl-poltrona-acaua': MSL_P('Poltrona Acauã', 'poltrona-acaua', MSL_X),   // bloco Poltrona Brava: 85 × 72 × 71 cm
