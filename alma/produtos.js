@@ -177,6 +177,12 @@ const SHD4 = ['Natura', 'Malva', 'INAC', 'Ébano'];
 const SHD_P = (nome, arq, o = {}) => ({ nome, sobre: 'Sheldon', marca: 'shd', glb: 'shd/modelos/' + arq + '.glb', madeiras: SHD4, ...o, partes: { TECIDO: 'tecido', MADEIRA: 'madeira', ACO: 'metal', PRETO: 'preto', CUPULA: 'cupula', VIDRO: 'vidro', ...(o.partes || {}) } });
 const SHD_M = (nome, arq, o = {}) => SHD_P(nome, arq, { madeiras: undefined, laminas: ['lam', 'nog', 'lac'], semLinha: true, tituloMadeira: 'Acabamento', artigoMadeira: 'o acabamento', ...o });
 // SHD-FIM-C
+// Msul (T-297): assentos com linha de preço = tecido (derivação 208); madeira maciça nos 5 tons do mostruário
+const MSL_P = (nome, arq, o = {}) => ({ nome, sobre: 'Msul', marca: 'msl', glb: 'msl/modelos/' + arq + '.glb', grupoMad: 'mac', ...o, partes: { TECIDO: 'tecido', MADEIRA: 'madeira', LUVA: 'madeiraDentro', ACO: 'metal', PRETO: 'preto', VIDRO: 'vidro', ...(o.partes || {}) } });
+// mesas no painel de etapas do anúncio: Tamanho (id 2), Tampo (id 208: madeira, vidro pintado ou metalizado) e Pés (id 223: madeira, laca fosca ou metalizado). Os cartões vão como 'id:nome'
+const MSL_M = (nome, arq, tamanhos, nomeTam, rotulo, o = {}) => MSL_P(nome, '', { glb: undefined, grupoMad: undefined, laminas: ['lam', 'vidro', 'metz'], semLinha: true, tituloMadeira: 'Tampo', artigoMadeira: 'o tampo', tituloMetal: 'Pés', modeloCartao: true, pesMad: { eu: 0.257, ev: 0.444, relevo: 0.7 },
+  modelos: [{ linha: '223:Madeira', sel: 'Escolha a madeira da base (MSL):', lista: 'madeira' }, { linha: '223:Laca fosca', sel: 'Escolha a laca da base (MSL):', lista: 'laca' }, { linha: '223:Metalizado', sel: 'Escolha o metalizado da base (MSL):', lista: 'metz', tipo: 'metz' }],
+  tamanhos, tamanhoBloco: tamanhos[0], tamanhoNomes: tamanhos.map(t => '2:' + nomeTam(t)), tamanhoRotulos: tamanhos.map(rotulo), glbTam: tamanhos.map(t => 'msl/modelos/' + arq + t + '.glb'), ...o });
 export const PRODUTOS = {
   /*BRU-INI*/
   'bru-cadeira-alianca': BRU_P('Cadeira Aliança', 'cadeira-alianca', { semTecido: /^Couro natural/ }),
@@ -1641,5 +1647,9 @@ export const PRODUTOS = {
   'mdl-mesa-lateral-bau': MDL_L('Mesa Lateral Baú', null, ['Castanho', 'Nogueira', 'Preto'], null, { ...MDL_T('mesa-lateral-bau-', [51, 61], h => 'Altura ' + h + ' cm'), ...MDL_VID }),   // 40 cm de diâmetro
   'mdl-pendente-correnteza': MDL_L('Pendente Correnteza', null, MDL_4, null, { telaAlfa: 0.88, pendente: true, ...MDL_V('pendente-correnteza-', [['Cúpula em MDF e tecido', 'MDF e tecido', 'mdf', 'Escolha o tecido da cúpula em MDF (MDF6):', [83, 88], 88], ['Cúpula em tela sintética', 'Tela sintética', 'tela', '', [87]]]) }),   // 100 × 55 × 32 cm
   // MDL-FIM
+  // MSL-INI Msul (T-297, 29/12/2026): blocos públicos da conta oficial da fábrica na 3D Warehouse (GLB), sem upload novo. Receitas em outputs/t297-msul-3d/ferramentas/l1.js
+  'msl-cadeira-guara': MSL_P('Cadeira Guará', 'cadeira-guara'),   // bloco Cadeira Bulbo: 64 × 62 × 79 cm
+  'msl-mesa-de-jantar-curicaca': MSL_M('Mesa de Jantar Curicaca', 'mesa-de-jantar-curicaca-', [218, 240, 270, 300], t => t + ' cm x 77 cm x 118 cm (L x A x P)', t => t + ' × 118 cm'),   // bloco Mesa Jantar Serena (240, 270 e 300); a de 218 é a de 240 com o vão encurtado
+  // MSL-FIM
   // fora: Bistrô Flux (3 anúncios) e Mesa Lateral Agave — anúncios sem personalização; blocos reduzidos em outputs/configurador3d-mcb/recebido
 };
