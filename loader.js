@@ -575,6 +575,7 @@
       const T = 'Escolha o tecido (MSL):', M = 'Escolha a madeira (MSL):', MESA = { derivacao: undefined, esc: [2, 208, 223] };
       return [
         ['cadeira-guara', 'cadeira-guara', { acabamento: T, madeira: M }],
+        ...'cadeira-tangara-madeira cadeira-tangara-tela cadeira-saira cadeira-araponga cadeira-macuco cadeira-juriti cadeira-jacana cadeira-azulao-madeira cadeira-azulao-tecido poltrona-jacana poltrona-guara poltrona-acaua poltrona-jandaia cadeira-rendeira banqueta-rendeira banqueta-juriti banqueta-jacana'.split(' ').map(u => [u, u, { acabamento: T, madeira: M }]),
         ['mesa-de-jantar-curicaca', 'mesa-de-jantar-curicaca', {}, MESA],
       ].map(([url, p, sel, c]) => ['/' + url, { pagina: 'produto.html', params: 'p=msl-' + p, derivacao: 208, esc: [208], sel, ...c }]);
     })()),
