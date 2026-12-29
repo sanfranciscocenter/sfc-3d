@@ -180,6 +180,7 @@ const SHD_M = (nome, arq, o = {}) => SHD_P(nome, arq, { madeiras: undefined, lam
 // Msul (T-297): assentos com linha de preço = tecido (derivação 208); madeira maciça nos 5 tons do mostruário
 const MSL_P = (nome, arq, o = {}) => ({ nome, sobre: 'Msul', marca: 'msl', glb: 'msl/modelos/' + arq + '.glb', grupoMad: 'mac', ...o, partes: { TECIDO: 'tecido', MADEIRA: 'madeira', LUVA: 'madeiraDentro', ACO: 'metal', PRETO: 'preto', VIDRO: 'vidro', ...(o.partes || {}) } });
 // mesas no painel de etapas do anúncio: Tamanho (id 2), Tampo (id 208: madeira, vidro pintado ou metalizado) e Pés (id 223: madeira, laca fosca ou metalizado). Os cartões vão como 'id:nome'
+const MSL_X = { corPreto: '#D9CFBB', corCupula: '#DCCFB4', corAco: '#1E1E1E', partes: { ACO: 'aco', CUPULA: 'cupula', COURO: 'couro' } };
 const MSL_M = (nome, arq, tamanhos, nomeTam, rotulo, o = {}) => MSL_P(nome, '', { glb: undefined, grupoMad: undefined, laminas: ['lam', 'vidro', 'metz'], semLinha: true, tituloMadeira: 'Tampo', artigoMadeira: 'o tampo', tituloMetal: 'Pés', modeloCartao: true, semPar: [['vidro', '223:Metalizado'], ['metz', '223:Laca fosca']], pesMad: { eu: 0.257, ev: 0.444, relevo: 0.7 },
   modelos: [{ linha: '223:Madeira', sel: 'Escolha a madeira da base (MSL):', lista: 'madeira' }, { linha: '223:Laca fosca', sel: 'Escolha a laca da base (MSL):', lista: 'laca' }, { linha: '223:Metalizado', sel: 'Escolha o metalizado da base (MSL):', lista: 'metz', tipo: 'metz' }],
   tamanhos, tamanhoBloco: tamanhos[0], tamanhoNomes: tamanhos.map(t => '2:' + nomeTam(t)), tamanhoRotulos: tamanhos.map(rotulo), glbTam: tamanhos.map(t => 'msl/modelos/' + arq + t + '.glb'), ...o });
@@ -1650,6 +1651,24 @@ export const PRODUTOS = {
   // MSL-INI Msul (T-297, 29/12/2026): blocos públicos da conta oficial da fábrica na 3D Warehouse (GLB), sem upload novo. Receitas em outputs/t297-msul-3d/ferramentas/l1.js
   'msl-cadeira-guara': MSL_P('Cadeira Guará', 'cadeira-guara'),   // bloco Cadeira Bulbo: 64 × 62 × 79 cm
   'msl-mesa-de-jantar-curicaca': MSL_M('Mesa de Jantar Curicaca', 'mesa-de-jantar-curicaca-', [218, 240, 270, 300], t => t + ' cm x 77 cm x 118 cm (L x A x P)', t => t + ' × 118 cm'),   // bloco Mesa Jantar Serena (240, 270 e 300); a de 218 é a de 240 com o vão encurtado
+  // lote de assentos (29/12/2026): tecido e madeira mudam; corda e tela (Cru), couro do detalhe e metal (Preto) ficam em cor fixa, a escolha deles é feita na página
+  'msl-cadeira-tangara-madeira': MSL_P('Cadeira Tangará Madeira', 'cadeira-tangara-madeira', MSL_X),   // bloco Cadeira Ayla Madeira: 58 × 64 × 80 cm
+  'msl-cadeira-tangara-tela': MSL_P('Cadeira Tangará Tela', 'cadeira-tangara-tela', MSL_X),   // bloco Cadeira Ayla Tela: 58 × 64 × 80 cm
+  'msl-cadeira-saira': MSL_P('Cadeira Saíra', 'cadeira-saira', MSL_X),   // bloco Cadeira Isis Tecido: 60 × 62 × 83 cm
+  'msl-cadeira-araponga': MSL_P('Cadeira Araponga', 'cadeira-araponga', MSL_X),   // bloco Cadeira Viena: 61 × 65 × 75 cm
+  'msl-cadeira-macuco': MSL_P('Cadeira Macuco', 'cadeira-macuco', MSL_X),   // bloco Cadeira Persa: 58 × 57 × 77 cm
+  'msl-cadeira-juriti': MSL_P('Cadeira Juriti', 'cadeira-juriti', { ...MSL_X, corAco: '#A88B5A' }),   // haste de metal dourada como na foto (o anúncio não tem escolha de metal);   // bloco Cadeira Mid: 56 × 56 × 80 cm
+  'msl-cadeira-jacana': MSL_P('Cadeira Jaçanã', 'cadeira-jacana', MSL_X),   // bloco Cadeira Cozy: 55 × 58 × 80 cm
+  'msl-cadeira-azulao-madeira': MSL_P('Cadeira Azulão Madeira', 'cadeira-azulao-madeira', MSL_X),   // bloco Cadeira Voga: 55 × 56 × 78 cm
+  'msl-cadeira-azulao-tecido': MSL_P('Cadeira Azulão Tecido', 'cadeira-azulao-tecido', MSL_X),   // bloco Cadeira Voga Tecido: 55 × 56 × 78 cm
+  'msl-poltrona-jacana': MSL_P('Poltrona Jaçanã', 'poltrona-jacana', MSL_X),   // bloco Poltrona Cozy: 70 × 63 × 70 cm
+  'msl-poltrona-guara': MSL_P('Poltrona Guará', 'poltrona-guara', MSL_X),   // bloco Poltrona Bulbo: 81 × 71 × 71 cm
+  'msl-poltrona-acaua': MSL_P('Poltrona Acauã', 'poltrona-acaua', MSL_X),   // bloco Poltrona Brava: 85 × 72 × 71 cm
+  'msl-poltrona-jandaia': MSL_P('Poltrona Jandaia', 'poltrona-jandaia', MSL_X),   // bloco Poltrona Vanda: 70 × 74 × 85 cm
+  'msl-cadeira-rendeira': MSL_P('Cadeira Rendeira', 'cadeira-rendeira', MSL_X),   // bloco Cadeira Zara: 48 × 48 × 83 cm
+  'msl-banqueta-rendeira': MSL_P('Banqueta Rendeira', 'banqueta-rendeira', MSL_X),   // bloco Banqueta Zara: 49 × 57 × 94 cm
+  'msl-banqueta-juriti': MSL_P('Banqueta Juriti', 'banqueta-juriti', { ...MSL_X, corAco: '#A88B5A' }),   // haste de metal dourada como na foto (o anúncio não tem escolha de metal);   // bloco Banqueta Mid: 56 × 54 × 93 cm
+  'msl-banqueta-jacana': MSL_P('Banqueta Jaçanã', 'banqueta-jacana', MSL_X),   // bloco Banqueta Cozy: 55 × 58 × 90 cm
   // MSL-FIM
   // fora: Bistrô Flux (3 anúncios) e Mesa Lateral Agave — anúncios sem personalização; blocos reduzidos em outputs/configurador3d-mcb/recebido
 };
