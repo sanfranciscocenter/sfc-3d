@@ -570,6 +570,15 @@
       ].map(([url, p, sel, c]) => ['/' + url, { pagina: 'produto.html', params: 'p=shd-' + p, derivacao: 208, sel, ...c }]);
     })()),
     // SHD-FIM
+    // MSL-INI Msul (T-297, 29/12/2026): anúncios no painel de escolhas por etapas (esc = ids das etapas, na ordem da página). Assentos: linha de preço = tecido (208). Mesas: tamanho (2), tampo (208) e pés (223), sem linha de preço no 3D
+    ...Object.fromEntries((() => {
+      const T = 'Escolha o tecido (MSL):', M = 'Escolha a madeira (MSL):', MESA = { derivacao: undefined, esc: [2, 208, 223] };
+      return [
+        ['cadeira-guara', 'cadeira-guara', { acabamento: T, madeira: M }],
+        ['mesa-de-jantar-curicaca', 'mesa-de-jantar-curicaca', {}, MESA],
+      ].map(([url, p, sel, c]) => ['/' + url, { pagina: 'produto.html', params: 'p=msl-' + p, derivacao: 208, esc: [208], sel, ...c }]);
+    })()),
+    // MSL-FIM
     // T271-INI Litoral e Ancezki (T-271, 22/12/2026). semPreco: outra escolha da página (modelo, rodízios) muda o preço
     ...Object.fromEntries((() => {
       const T = 'Escolha o tecido (ANC):', LA = 'Escolha a lâmina (ANC):', MA = 'Escolha a madeira (ANC):', ME = 'Escolha a cor do metal (ANC):', LT = 'Escolha o tecido (LG):', LM = 'Escolha a madeira (LG):';
@@ -888,6 +897,7 @@
   const zz = ms => new Promise(r => setTimeout(r, ms));
   const sel = nome => document.querySelector('select.select-personaliza[name="' + nome.replace(/"/g, '\\"') + '"]');
   // Ateliê Brunido, bancos com 208 composta (cfg.comp): a escolha de cada passo do widget (208 linha, 223 estrutura, 225 tamanho); sem botão marcado, lê a composta
+  const escMarcado = k => (document.querySelector('.sfc-esc-c[data-d="' + k + '"][aria-pressed="true"]') || { dataset: {} }).dataset.i || '';   // Msul (T-297): cartão marcado numa etapa do painel de escolhas
   const compEsc = d => { const b = document.querySelector('.sfc-esc-c[data-d="' + d + '"][aria-pressed="true"]'); if (b) return b.dataset.i || ''; if (d === 225) return ''; const t = (document.querySelector('[class*="variacao-area-id-208"] button')?.innerText || '').split(' · '); return t.length === 2 ? t[d === 208 ? 0 : 1].trim() : ''; };
   const evento = (nome, dados) => { try { (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: nome }, dados || {})); if (typeof window.gtag === 'function') window.gtag('event', nome, dados || {}); } catch (e) {} };
 
@@ -990,7 +1000,7 @@
   };
   const estadoBase = precos => ({
     zomx: cfg.zomx ? zomxEstado() : undefined,
-    sfc3d: 'estado', precos: precos || precosPorLinha(), cartoes: cfg.cartoes ? cartoesAtuais().concat(cfg.comp && compEsc(223) ? [compEsc(223)] : []) : [], todos: Object.fromEntries([...document.querySelectorAll('select.select-personaliza')].map(s => [s.name, s.value])),
+    sfc3d: 'estado', precos: precos || precosPorLinha(), cartoes: cfg.esc ? cfg.esc.map(k => k + ':' + escMarcado(k)) : cfg.cartoes ? cartoesAtuais().concat(cfg.comp && compEsc(223) ? [compEsc(223)] : []) : [], todos: Object.fromEntries([...document.querySelectorAll('select.select-personaliza')].map(s => [s.name, s.value])),
     madeira: (cfg.sel.madeira && sel(cfg.sel.madeira)?.value) || '', tela: (cfg.sel.tela && sel(selTela(linhaAtual()))?.value) || '', acabamento: (cfg.sel.acabamento && sel(selAcab(linhaAtual()))?.value) || (cfg.acabOu && sel(cfg.sel.couro)?.value) || '',
     metal: (cfg.sel.metal && sel(cfg.sel.metal)?.value) || '', laca: (cfg.sel.laca && sel(cfg.sel.laca)?.value) || '', linha: cfg.derivacao ? linhaAtual() : '', tamanho: tamanhoAtual()
   });
@@ -1091,7 +1101,7 @@
     if (g) { g.querySelectorAll('.sfc-sw').forEach(x => x.classList.toggle('is-on', x.dataset.valor === valor)); const lb = g.querySelector('.sfc-group-label b'); if (lb) lb.textContent = valor; }
     return sel(nome)?.value === valor;
   }
-  const linhaAtual = () => cfg.comp ? compEsc(208) : document.querySelector('.sfc-linha.is-on')?.dataset.linha || document.querySelector('[class*="variacao-area-id-' + cfg.derivacao + '"] button')?.innerText.trim() || '';
+  const linhaAtual = () => cfg.esc ? (cfg.derivacao ? escMarcado(cfg.derivacao) : '') : cfg.comp ? compEsc(208) : document.querySelector('.sfc-linha.is-on')?.dataset.linha || document.querySelector('[class*="variacao-area-id-' + cfg.derivacao + '"] button')?.innerText.trim() || '';
   async function trocaLinha(linha) {
     if (!linha || linhaAtual() === linha) return true;
     const cartao = [...document.querySelectorAll('.sfc-linha')].find(b => b.dataset.linha === linha);
@@ -1148,7 +1158,27 @@
     const alvo = document.querySelector('.sfc-esc-et[data-et="d208"]') || document.querySelector('.sfc-esc'); if (alvo && alvo.scrollIntoView) alvo.scrollIntoView({ behavior: 'smooth', block: 'center' });
     evento('sfc3d_usar', { produto: location.pathname, madeira: '', tela: '', acabamento: d.acabamento, linha: d.linha, aplicado: tudo });
   }
+  // Msul (T-297): painel de escolhas por etapas (cfg.esc). Toca nos cartões na ordem da página ('id:nome' vindo do 3D; a linha de preço é o cartão da etapa cfg.derivacao) e grava as cores
+  async function aplicaEsc(d) {
+    const btns = k => [...document.querySelectorAll('.sfc-esc-c[data-d="' + k + '"]')], cs = [].concat(d.cartoes || []);
+    const alvo = cfg.esc.map(k => { const c = cs.find(x => String(x).indexOf(k + ':') === 0); return [k, c ? c.slice(String(k).length + 1) : k === cfg.derivacao ? d.linha || '' : '']; }).filter(([, n]) => n);
+    const toca = async (k, nome) => { if (escMarcado(k) === nome) return true; const b = btns(k).find(x => x.dataset.i === nome); if (!b || b.disabled) return false; b.click(); for (let i = 0; i < 25 && escMarcado(k) !== nome; i++) await zz(200); await zz(400); return escMarcado(k) === nome; };
+    let okP = false;
+    for (let volta = 0; volta < 2 && !okP; volta++) { okP = true; for (const [k, n] of alvo) okP = (await toca(k, n)) && okP; }
+    const pares = [[cfg.sel.acabamento, d.acabamento], [d.selMadeira || cfg.sel.madeira, d.madeira], ...Object.entries(d.fixa || {})].filter(([n, v]) => n && v);
+    const poe = async (n, v) => sel(n)?.value === v || grava(n, v);   // o painel acompanha a personalização sozinho; tocar na amostra abriria a janela de cores
+    let ok = 0;
+    for (let tentativa = 0; tentativa < 3 && ok < pares.length; tentativa++) { ok = 0; for (const [n, v] of pares) if (await poe(n, v)) ok++; if (ok < pares.length) await zz(600); }
+    await zz(700);
+    let firmes = 0; for (const [n, v] of pares) if (sel(n)?.value === v || await poe(n, v)) firmes++;
+    const tudo = okP && alvo.every(([k, n]) => escMarcado(k) === n) && firmes === pares.length;
+    const resumo = [...alvo.map(([k, n]) => k === 2 ? n.split(' x ')[0] : n), ...pares.map(([, v]) => v)].join(', ');
+    avisa(tudo ? 'Configuração aplicada: ' + resumo : 'Não consegui marcar todas as opções. Confira a seleção abaixo.');
+    const el = document.querySelector('.sfc-esc'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    evento('sfc3d_usar', { produto: location.pathname, madeira: d.madeira || '', tela: '', acabamento: d.acabamento || '', linha: d.linha || '', aplicado: tudo });
+  }
   async function aplica(d) {
+    if (cfg.esc) return aplicaEsc(d);
     if (cfg.comp) return aplicaComp(d);
     // trocar a linha desmarca o tamanho (visto nas camas Vindima e nos sofás Buriti): primeiro a linha, depois tamanho
     // e cartões; confere e repete uma vez
