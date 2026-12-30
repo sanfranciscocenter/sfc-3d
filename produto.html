@@ -66,7 +66,14 @@
   /* ver=1: só o 3D, sem seletores (coluna da foto do pop-up de escolhas do anúncio); as escolhas chegam da página */
   body.ver { overflow:hidden; background:#fff; }
   body.ver .pagina { display:block; max-width:none; margin:0; padding:0; }
-  body.ver .painel, body.ver .vistas, body.ver .ra, body.ver .status, body.ver .lupa, body.ver #ra-alt { display:none !important; }
+  body.ver .painel, body.ver .status, body.ver .lupa { display:none !important; }
+  body.ver:not(.ver2) .vistas, body.ver:not(.ver2) .ra, body.ver:not(.ver2) #ra-alt { display:none !important; }
+  /* ver=2 (T-299, formato B): como o ver=1, mas com o botão "Ver no meu ambiente" (tom claro) e, havendo altura, as vistas */
+  body.ver2 .ra { right:9px; top:9px; padding:8px 12px; font-size:12px; font-weight:700; background:#fff; color:var(--base); border:1px solid rgba(59,71,48,.3); box-shadow:0 2px 8px rgba(27,31,23,.08); }
+  body.ver2 .ra:hover { background:#fff; }
+  body.ver2.sem-ra:not(.ra-centro) .ra { display:none !important; }
+  body.ver2.ra-centro .ra { right:auto; left:50%; top:50%; transform:translate(-50%,-50%); padding:13px 20px; font-size:14px; background:var(--base); color:#fff; border:0; box-shadow:0 8px 24px rgba(27,31,23,.3); }
+  @media (max-height:419px) { body.ver2 .vistas { display:none !important; } }
   body.ver .palco { position:static; border-radius:0; background:#fff; }
   body.ver model-viewer { height:100vh; min-height:0; }
   .lupa { position:fixed; inset:0; z-index:20; background:rgba(27,31,23,.72); display:grid; place-items:center; padding:16px; }
@@ -921,7 +928,7 @@ const num = (k, max, padrao) => { const v = parseInt(par.get(k), 10); return Num
 const estado = { m: num('m', MADEIRAS.length - 1, 0), e: num('e', PALHAS.length - 1, 0), t: MIDIA[par.get('t')] ? +par.get('t') : 501, x: 0, z: 0 };
 if (P && P.telaAbre && !par.get('e')) { const i = PALHAS.findIndex(q => P.telaAbre.test(q[0]) && (!GRUPOS_TELA || q[2] === GRUPOS_TELA[0])); if (i >= 0) estado.e = i; }   // T-284: trama de partida (sem isto, a 1a da lista)
 let pronto = false, vez = 0;
-const EMBED = par.get('embed') === '1', VER = EMBED && par.get('ver') === '1';   // ver: só o 3D, comandado pela página (pop-up de escolhas)
+const EMBED = par.get('embed') === '1', VER2 = EMBED && par.get('ver') === '2', VER = EMBED && (par.get('ver') === '1' || VER2);   // ver=2 (T-299): igual ao ver=1, com realidade aumentada   // ver: só o 3D, comandado pela página (pop-up de escolhas)
 let precos = null;
 const grupoDe = c => GRUPOS.find(([, cs]) => cs.includes(c));
 const LINHA_SITE = { 'Tecido Essencial': 'Essencial', 'Tecido Premium': 'Premium', 'Couro': 'Couro legítimo' };
@@ -1275,13 +1282,20 @@ function ajustaGrupos() {   // só aparecem os grupos de opção que este produt
 
 if (EMBED) {
   document.body.classList.add('embed'); $('barra').hidden = false;
-  if (VER) { document.body.classList.add('ver'); mv.removeAttribute('ar'); addEventListener('keydown', e => { if (e.key === 'Escape') parent.postMessage({ sfc3d: 'esc' }, '*'); }); }
+  if (VER) { document.body.classList.add('ver'); if (VER2) { document.body.classList.add('ver2'); mv.setAttribute('loading', 'eager'); } else mv.removeAttribute('ar'); addEventListener('keydown', e => { if (e.key === 'Escape') parent.postMessage({ sfc3d: 'esc' }, '*'); }); }
   const SITES = ['https://www.sanfranciscocenter.com.br', 'https://sanfranciscocenter.com.br'];
   const marcaTudo = () => {
     for (const [caixa, k] of [[boxM, estado.m], [boxE, estado.e], [boxT, estado.t], [boxX, estado.x], [boxZ, estado.z]])
       caixa.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === String(k) ? 'true' : 'false'));
   };
   window.addEventListener('message', ev => {
+    if (VER2 && SITES.includes(ev.origin) && ev.data && ev.data.sfc3d === 'modo') { document.body.classList.toggle('sem-ra', !!ev.data.resumo); return; }   // T-299: no resumo do celular o botão grande fica na página
+    if (VER2 && SITES.includes(ev.origin) && ev.data && ev.data.sfc3d === 'raBotao') { document.body.classList.add('ra-centro'); setTimeout(() => document.body.classList.remove('ra-centro'), 9000); return; }   // o pedido da página não abriu: o botão daqui aparece no meio, para o toque ser direto
+    if (VER2 && SITES.includes(ev.origin) && ev.data && ev.data.sfc3d === 'abrirRA') {   // T-299: botão "Ver no meu ambiente" do resumo da página; se não abrir em 3 s, a página aponta o botão daqui
+      const nao = () => parent.postMessage({ sfc3d: 'ra-nao' }, '*');
+      try { const alt = $('ra-alt'); if (mv.canActivateAR) mv.activateAR(); else if (alt) alt.click(); else return nao(); setTimeout(() => { if (!document.hidden && !(mv.getAttribute('ar-status') || '').startsWith('session') && !(mv.getAttribute('ar-status') || '').startsWith('object')) nao(); }, 3000); } catch (e) { nao(); }
+      return;
+    }
     if (!SITES.includes(ev.origin) || !ev.data || ev.data.sfc3d !== 'estado') return;
     const d = ev.data;
     if (d.precos && typeof d.precos === 'object') precos = d.precos;
@@ -1390,6 +1404,11 @@ $('compartilhar').addEventListener('click', async () => {
 // Dentro de aplicativos (janela embutida) o componente esconde o botão de realidade aumentada.
 // Nesse caso entra um botão próprio: no iPhone tenta abrir o visualizador da Apple; se não abrir (ou no Android),
 // leva o cliente ao navegador do aparelho com a mesma configuração.
+// T-299: endereço desta página, fora do site, já com as escolhas (código QR do resumo e reserva da realidade aumentada)
+function urlFora() {
+  const q = new URLSearchParams(location.search); q.delete('embed'); q.delete('ver'); q.set('m', estado.m); q.set('e', estado.e); q.set('t', estado.t); q.set('x', estado.x); q.set('z', estado.z); if (ZX) { q.set('tp', estado.tp); q.set('ct', estado.ct); q.set('fm', estado.fm); q.set('bd', estado.bd); if (ZMN.length) q.set('mn', estado.mn); }
+  return location.origin + location.pathname + '?' + q;
+}
 function arAlternativo() {
   if (mv.canActivateAR || $('ra-alt')) return;
   const ua = navigator.userAgent, ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
@@ -1424,10 +1443,10 @@ function ajustaDetalhe() {
   if (P && P.pendente) { b.dataset.alvo = `${(d.x * 0.15).toFixed(2)}m ${(d.y * 0.16).toFixed(2)}m 0m`; b.dataset.o = `28deg 110deg ${(maior * 1.3).toFixed(2)}m`; }
 }
 let mdlMira = 0;   // peça de apoio (mdl)
-mv.addEventListener('load', () => { statusEl.hidden = true; boxV.hidden = false; pronto = true; ajustaDetalhe(); if (P && P.marca === 'mdl') { const c = mv.getBoundingBoxCenter(), alvo = `${c.x}m ${c.y - mv.getDimensions().y * 0.07}m ${c.z}m`; boxV.querySelectorAll('button').forEach(b => { if (/1[13][80]%$/.test(b.dataset.o || '')) b.dataset.alvo = alvo; }); mv.cameraTarget = alvo; if (!mdlMira) { mdlMira = 1; mv.jumpCameraToGoal(); } } const feito = aplica(); setTimeout(arAlternativo, 800);
+mv.addEventListener('load', () => { statusEl.hidden = true; boxV.hidden = false; pronto = true; ajustaDetalhe(); if (P && P.marca === 'mdl') { const c = mv.getBoundingBoxCenter(), alvo = `${c.x}m ${c.y - mv.getDimensions().y * 0.07}m ${c.z}m`; boxV.querySelectorAll('button').forEach(b => { if (/1[13][80]%$/.test(b.dataset.o || '')) b.dataset.alvo = alvo; }); mv.cameraTarget = alvo; if (!mdlMira) { mdlMira = 1; mv.jumpCameraToGoal(); } } const feito = aplica(); setTimeout(arAlternativo, 800); if (VER2) { setTimeout(() => parent.postMessage({ sfc3d: 'ra', pode: !!(mv.canActivateAR || $('ra-alt')) }, '*'), 1400); let ultU = ''; setInterval(() => { try { const u = urlFora(); if (u !== ultU) { ultU = u; parent.postMessage({ sfc3d: 'url', url: u }, '*'); } } catch (e) {} }, 700); }
   // já com as texturas e com o modelo desenhado na tela (dois quadros depois de aparecer): só então a página troca a foto pelo 3D
   if (VER) feito.catch(() => {}).then(async () => {
-    for (let i = 0; i < 200 && !mv.modelIsVisible; i++) await new Promise(r => setTimeout(r, 50));
+    for (let i = 0; i < (VER2 ? 72000 : 200) && !mv.modelIsVisible; i++) await new Promise(r => setTimeout(r, 50));
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
     if (pronto && mv.modelIsVisible) parent.postMessage({ sfc3d: 'visivel' }, '*');
   });

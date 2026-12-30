@@ -1052,7 +1052,7 @@
     const s = [k[1] ? sel(k[1]) : null, ...document.querySelectorAll('select.select-personaliza')].find(x => x && x.value && !fora.includes(x.name));
     return ['tampo:' + k[0], s ? s.value.replace(/\s*\(até[^)]*\)$/, '') : ''];
   };
-  const estadoDaPagina = precos => { const e = estadoBase(precos), t = tampoDaPagina(); if (t) { e.cartoes = e.cartoes.concat(t[0]); if (t[1]) e.todos[t[0]] = t[1]; } return e; };
+  const estadoDaPagina = precos => { const e = estadoBase(precos), t = tampoDaPagina(); if (cfg.capa && raiz.classList.contains('sfc-b')) for (const k of ['madeira', 'tela', 'acabamento', 'metal', 'laca']) if (!e[k] && cfg.capa[k]) e[k] = cfg.capa[k]; /* T-299 (item 10): enquanto o cliente não escolhe, o 3D abre no acabamento da foto de capa (cfg.capa) */ if (t) { e.cartoes = e.cartoes.concat(t[0]); if (t[1]) e.todos[t[0]] = t[1]; } return e; };
 
   /* ---------- pop-up ---------- */
   let modal = null, antesOverflow = '', focoAntes = null;
@@ -1066,6 +1066,8 @@
   const tecla = e => { if (e.key === 'Escape') fecha(); };
   function abre() {
     if (modal) return;
+    // T-299 (formato B, só com a chave sfc-b): o botão da foto abre o personalizador único do anúncio (que já traz o 3D); sem personalizador na página, segue a janela antiga
+    if (document.documentElement.classList.contains('sfc-b')) { const pb = document.querySelector('.sfc-rc-w [data-rc="abre"], .sfc-rc-w [data-rc="alt"]:not([data-k])'); if (pb) { pb.click(); evento('sfc3d_abrir', { produto: location.pathname, via: 'personalizador' }); return; } }
     focoAntes = document.activeElement;
     modal = document.createElement('div'); modal.id = 'sfc3d-modal'; modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true'); modal.setAttribute('aria-label', 'Personalize em 3D');
     modal.innerHTML = '<div id="sfc3d-caixa"><div id="sfc3d-topo"><span>Personalize em 3D</span><button id="sfc3d-fechar" type="button" aria-label="Fechar">×</button></div>' +
@@ -1086,7 +1088,9 @@
   // Sem seletores próprios (ver=1): as escolhas vêm da página. Só é baixado depois que o pop-up abriu; ao fechar, sai e libera o WebGL.
   const raiz = document.documentElement;
   let pop = null, popT = 0, popUlt = '', popPrecos = {};
-  const popAberto = () => !modal && ['sfc-rc-on', 'sfc-rc-dk', 'sfc-rc-a'].every(c => raiz.classList.contains(c));
+  const fB = () => raiz.classList.contains('sfc-b');   // T-299: formato B ligado neste aparelho (o 3D entra também no celular, com realidade aumentada)
+  const popAberto = () => !modal && ['sfc-rc-on', 'sfc-rc-a'].every(c => raiz.classList.contains(c)) && (raiz.classList.contains('sfc-rc-dk') || fB());
+  let popCedo = false, popUrl = '';   // T-299: popCedo = o 3D começa a baixar quando o botão do personalizador aparece na tela; popUrl = endereço do 3D com as escolhas (código QR do resumo)
   function popManda() {
     if (!pop || !pop.pronto) return;
     const e = estadoDaPagina(popPrecos), s = JSON.stringify(e); if (s === popUlt) return;
@@ -1094,19 +1098,32 @@
   }
   function popSai() {
     clearTimeout(popT); popT = 0; if (!pop) return;
-    const p = pop; pop = null; popUlt = ''; clearInterval(p.iv); p.caixa.classList.remove('is-on');
+    const p = pop; pop = null; popUlt = ''; clearInterval(p.iv); p.caixa.classList.remove('is-on'); raiz.classList.remove('sfc3d-ra');
     setTimeout(() => p.caixa.remove(), 500);
   }
   function popEntra() {
-    popT = 0; if (pop || !popAberto()) return;
+    popT = 0; if (pop || !(popAberto() || popCedo)) return;
     const painel = document.querySelector('.sfc-rc-p'); if (!painel || !painel.querySelector('.sfc-rc-pi')) return;
     const caixa = document.createElement('div'); caixa.id = 'sfc3d-pop';
-    caixa.innerHTML = '<iframe title="Produto em 3D" tabindex="-1" src="' + BASE + cfg.pagina + '?embed=1&ver=1&' + cfg.params + '"></iframe><span aria-hidden="true">Arraste para girar</span>';
+    caixa.innerHTML = '<iframe title="Produto em 3D" tabindex="-1"' + (fB() ? ' allow="xr-spatial-tracking; fullscreen; accelerometer; gyroscope; magnetometer; camera; clipboard-write; web-share"' : '') + ' src="' + BASE + cfg.pagina + '?embed=1&ver=' + (fB() ? 2 : 1) + '&' + cfg.params + '"></iframe><span aria-hidden="true">Arraste para girar</span>';
     painel.appendChild(caixa); popPrecos = precosPorLinha();
-    pop = { caixa, frame: caixa.firstChild, pronto: false, iv: setInterval(() => { if (popAberto()) popManda(); else popSai(); }, 300) };
+    pop = { caixa, frame: caixa.firstChild, pronto: false, iv: setInterval(() => { if (popAberto()) popManda(); else if (!popCedo) popSai(); }, 300) };
   }
   // espera a animação de abertura do pop-up (1 s) antes de começar a baixar o 3D
-  function popOlha() { if (popAberto()) { if (!pop && !popT) popT = setTimeout(popEntra, 1100); } else if (pop || popT) popSai(); }
+  function popOlha() { if (popAberto()) { if (!pop && !popT) popT = setTimeout(popEntra, 1100); } else if ((pop || popT) && !popCedo) popSai(); }
+  // T-299: a página fica sabendo que o produto tem 3D (sfc3d-tem) e se a realidade aumentada pode abrir (sfc3d-ra); sfc3dRA() pede ao 3D do pop-up que abra a realidade aumentada; sfc3dDiz() manda recados de tela ao 3D; sfc3dURL() devolve o endereço do 3D com as escolhas
+  if (cfg.pagina === 'produto.html') raiz.classList.add('sfc3d-tem');
+  window.sfc3dDiz = m => { if (!pop || !pop.pronto || !m || typeof m.sfc3d !== 'string') return false; try { pop.frame.contentWindow.postMessage(m, ORIGEM); return true; } catch (x) { return false; } };
+  window.sfc3dRA = () => window.sfc3dDiz({ sfc3d: 'abrirRA' });
+  window.sfc3dURL = () => popUrl;
+  // T-299 (item 9): com o formato B ligado, o 3D começa a baixar quando o botão "Personalize esta peça" entra na tela (não 1,1 s depois de abrir). Respeita a economia de dados do aparelho e rede 2G.
+  if (cfg.pagina === 'produto.html' && 'IntersectionObserver' in window) {
+    let n = 0; const iv = setInterval(() => {
+      const b = document.querySelector('.sfc-rc-w'); if (++n > 60) clearInterval(iv); if (!fB() || !b || !document.querySelector('.sfc-rc-p .sfc-rc-pi')) return; clearInterval(iv);
+      const c = navigator.connection || {}; if (c.saveData || /(^|-)2g$/.test(c.effectiveType || '')) return;
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); popCedo = true; popEntra(); } }); io.observe(b);
+    }, 400);
+  }
   if (cfg.pagina === 'produto.html') { new MutationObserver(popOlha).observe(raiz, { attributes: true, attributeFilter: ['class'] }); popOlha(); }
 
   window.addEventListener('message', ev => {
@@ -1114,6 +1131,9 @@
     if (pop && ev.source === pop.frame.contentWindow) {
       if (ev.data.sfc3d === 'pronto') { pop.pronto = true; popUlt = ''; popManda(); }
       if (ev.data.sfc3d === 'visivel') pop.caixa.classList.add('is-on');
+      if (ev.data.sfc3d === 'ra') raiz.classList.toggle('sfc3d-ra', !!ev.data.pode);
+      if (ev.data.sfc3d === 'ra-nao') document.dispatchEvent(new CustomEvent('sfc3d-ra-nao'));
+      if (ev.data.sfc3d === 'url') popUrl = String(ev.data.url || '');
       if (ev.data.sfc3d === 'esc') document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
       if (ev.data.sfc3d === 'eco' && ev.data.falta && ev.data.falta.length) console.info('[sfc3d] escolha sem textura no 3D (fica a anterior): ' + ev.data.falta.join(' | '));
       return;
