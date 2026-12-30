@@ -932,6 +932,11 @@
     })),
   };
   const cfg = PRODUTOS[location.pathname.replace(/\/+$/, '')];
+  /* T-299 v5 (item 10): tabela para preencher EM LOTE o acabamento da foto de capa de cada anúncio. Enquanto o cliente não escolhe, o 3D abre nesse acabamento (ver estadoDaPagina).
+     Formato: '/caminho-do-anuncio': { acabamento: 'nome da amostra', madeira: '…', metal: '…', tela: '…', laca: '…' } — só as chaves que o 3D daquele produto segue, com o nome igual ao da cartela da página.
+     Vazia de propósito: só entra acabamento com fonte (foto conferida com o mostruário ou registro do cadastro); sem fonte, o anúncio fica de fora e o 3D abre no padrão, como hoje. */
+  const CAPAS = {};
+  try { const cp = CAPAS[location.pathname.replace(/\/+$/, '')]; if (cfg && cp && !cfg.capa) cfg.capa = cp; } catch (e) {}
   if (!cfg) return;
 
   const zz = ms => new Promise(r => setTimeout(r, ms));
@@ -1121,7 +1126,7 @@
     let n = 0; const iv = setInterval(() => {
       const b = document.querySelector('.sfc-rc-w'); if (++n > 60) clearInterval(iv); if (!fB() || !b || !document.querySelector('.sfc-rc-p .sfc-rc-pi')) return; clearInterval(iv);
       const c = navigator.connection || {}; if (c.saveData || /(^|-)2g$/.test(c.effectiveType || '')) return;
-      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); popCedo = true; popEntra(); } }); io.observe(b);
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); popCedo = true; popEntra(); } }, { rootMargin: '120% 0px 120% 0px' }); io.observe(b);   /* T-299 v5: começa pouco mais de uma tela antes de o botão aparecer (no celular o botão fica abaixo da dobra) */
     }, 400);
   }
   if (cfg.pagina === 'produto.html') { new MutationObserver(popOlha).observe(raiz, { attributes: true, attributeFilter: ['class'] }); popOlha(); }
@@ -1133,6 +1138,7 @@
       if (ev.data.sfc3d === 'visivel') pop.caixa.classList.add('is-on');
       if (ev.data.sfc3d === 'ra') raiz.classList.toggle('sfc3d-ra', !!ev.data.pode);
       if (ev.data.sfc3d === 'ra-nao') document.dispatchEvent(new CustomEvent('sfc3d-ra-nao'));
+      if (ev.data.sfc3d === 'ql-botao') document.dispatchEvent(new CustomEvent('sfc3d-ql-botao'));   /* T-299 v5 (item 11, em teste): o cliente tocou no botão da faixa do Quick Look */
       if (ev.data.sfc3d === 'url') popUrl = String(ev.data.url || '');
       if (ev.data.sfc3d === 'esc') document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
       if (ev.data.sfc3d === 'eco' && ev.data.falta && ev.data.falta.length) console.info('[sfc3d] escolha sem textura no 3D (fica a anterior): ' + ev.data.falta.join(' | '));

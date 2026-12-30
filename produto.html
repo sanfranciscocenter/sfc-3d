@@ -74,6 +74,9 @@
   body.ver2.sem-ra:not(.ra-centro) .ra { display:none !important; }
   body.ver2.ra-centro .ra { right:auto; left:50%; top:50%; transform:translate(-50%,-50%); padding:13px 20px; font-size:14px; background:var(--base); color:#fff; border:0; box-shadow:0 8px 24px rgba(27,31,23,.3); }
   @media (max-height:419px) { body.ver2 .vistas { display:none !important; } }
+  /* T-299 v5: na tela cheia do personalizador (aberta a partir do resumo), "Ver no meu ambiente" fica embaixo, no centro, acima da barra de vistas; os cantos de cima sao dos botoes de sair */
+  body.ver2.ra-baixo:not(.ra-centro) .ra { right:auto; left:50%; top:auto; bottom:64px; transform:translateX(-50%); padding:13px 22px; font-size:14px; background:var(--base); color:#fff; border:0; box-shadow:0 8px 24px rgba(27,31,23,.22); white-space:nowrap; }
+  @media (max-height:419px) { body.ver2.ra-baixo:not(.ra-centro) .ra { bottom:14px; } }
   body.ver .palco { position:static; border-radius:0; background:#fff; }
   body.ver model-viewer { height:100vh; min-height:0; }
   .lupa { position:fixed; inset:0; z-index:20; background:rgba(27,31,23,.72); display:grid; place-items:center; padding:16px; }
@@ -1282,14 +1285,15 @@ function ajustaGrupos() {   // só aparecem os grupos de opção que este produt
 
 if (EMBED) {
   document.body.classList.add('embed'); $('barra').hidden = false;
-  if (VER) { document.body.classList.add('ver'); if (VER2) { document.body.classList.add('ver2'); mv.setAttribute('loading', 'eager'); } else mv.removeAttribute('ar'); addEventListener('keydown', e => { if (e.key === 'Escape') parent.postMessage({ sfc3d: 'esc' }, '*'); }); }
+  if (VER) { document.body.classList.add('ver'); if (VER2) { document.body.classList.add('ver2', 'sem-ra');   /* T-299 v5 (Matheus, 30/12): "Ver no meu ambiente" só na tela "Confira sua peça"; o botão daqui começa escondido e a página manda mostrar (recado 'modo') */ mv.setAttribute('loading', 'eager'); } else mv.removeAttribute('ar'); addEventListener('keydown', e => { if (e.key === 'Escape') parent.postMessage({ sfc3d: 'esc' }, '*'); }); }
   const SITES = ['https://www.sanfranciscocenter.com.br', 'https://sanfranciscocenter.com.br'];
   const marcaTudo = () => {
     for (const [caixa, k] of [[boxM, estado.m], [boxE, estado.e], [boxT, estado.t], [boxX, estado.x], [boxZ, estado.z]])
       caixa.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === String(k) ? 'true' : 'false'));
   };
   window.addEventListener('message', ev => {
-    if (VER2 && SITES.includes(ev.origin) && ev.data && ev.data.sfc3d === 'modo') { document.body.classList.toggle('sem-ra', !!ev.data.resumo); return; }   // T-299: no resumo do celular o botão grande fica na página
+    if (VER2 && SITES.includes(ev.origin) && ev.data && ev.data.sfc3d === 'modo') { document.body.classList.toggle('sem-ra', !!ev.data.resumo); document.body.classList.toggle('ra-baixo', !!ev.data.baixo); return; }   // T-299: no resumo do celular o botão grande fica na página
+    if (VER2 && SITES.includes(ev.origin) && ev.data && ev.data.sfc3d === 'faixa') { faixaQL = fazFaixa(ev.data); return; }   /* T-299 v5 (item 11, em teste) */
     if (VER2 && SITES.includes(ev.origin) && ev.data && ev.data.sfc3d === 'raBotao') { document.body.classList.add('ra-centro'); setTimeout(() => document.body.classList.remove('ra-centro'), 9000); return; }   // o pedido da página não abriu: o botão daqui aparece no meio, para o toque ser direto
     if (VER2 && SITES.includes(ev.origin) && ev.data && ev.data.sfc3d === 'abrirRA') {   // T-299: botão "Ver no meu ambiente" do resumo da página; se não abrir em 3 s, a página aponta o botão daqui
       const nao = () => parent.postMessage({ sfc3d: 'ra-nao' }, '*');
@@ -1409,6 +1413,27 @@ function urlFora() {
   const q = new URLSearchParams(location.search); q.delete('embed'); q.delete('ver'); q.set('m', estado.m); q.set('e', estado.e); q.set('t', estado.t); q.set('x', estado.x); q.set('z', estado.z); if (ZX) { q.set('tp', estado.tp); q.set('ct', estado.ct); q.set('fm', estado.fm); q.set('bd', estado.bd); if (ZMN.length) q.set('mn', estado.mn); }
   return location.origin + location.pathname + '?' + q;
 }
+/* T-299 v5 (item 11, EM TESTE: só age quando a página manda os dados da faixa, e a página só manda com a chave sfcQL=1 no aparelho).
+   Faixa do Quick Look do iPhone (nome, escolhas, valor e um botão) dentro da realidade aumentada: os dados vão no trecho após # do endereço do arquivo, no instante do toque.
+   Sem dados, ou se algo falhar aqui, o endereço fica como está e a realidade aumentada abre como hoje. */
+let faixaQL = '';
+function fazFaixa(d) {
+  try {
+    const t = String(d.titulo || '').replace(/\s+/g, ' ').trim().slice(0, 60); if (!t) return '';
+    const q = new URLSearchParams(); q.set('callToAction', String(d.acao || 'Continuar a compra').slice(0, 30)); q.set('checkoutTitle', t);
+    if (d.sub) q.set('checkoutSubtitle', String(d.sub).replace(/\s+/g, ' ').trim().slice(0, 90)); if (d.preco) q.set('price', String(d.preco).slice(0, 20));
+    return q.toString().replace(/\+/g, '%20');
+  } catch (e) { return ''; }
+}
+function poeFaixa(a) {
+  try {
+    if (!faixaQL || !a || a.tagName !== 'A' || a.getAttribute('rel') !== 'ar') return;
+    const h = a.getAttribute('href') || ''; if (!h || h.indexOf('callToAction=') >= 0) return;
+    a.setAttribute('href', h + (h.indexOf('#') >= 0 ? '&' : '#') + faixaQL);
+  } catch (e) {}
+}
+try { document.addEventListener('click', ev => poeFaixa(ev.target), true); if (mv.shadowRoot) mv.shadowRoot.addEventListener('click', ev => poeFaixa(ev.target), true); } catch (e) {}
+try { mv.addEventListener('quick-look-button-tapped', () => { try { parent.postMessage({ sfc3d: 'ql-botao' }, '*'); } catch (e) {} }); } catch (e) {}
 function arAlternativo() {
   if (mv.canActivateAR || $('ra-alt')) return;
   const ua = navigator.userAgent, ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
@@ -1442,12 +1467,35 @@ function ajustaDetalhe() {
   b.dataset.o = `28deg 66deg ${(maior * 1.45).toFixed(2)}m`;
   if (P && P.pendente) { b.dataset.alvo = `${(d.x * 0.15).toFixed(2)}m ${(d.y * 0.16).toFixed(2)}m 0m`; b.dataset.o = `28deg 110deg ${(maior * 1.3).toFixed(2)}m`; }
 }
-let mdlMira = 0;   // peça de apoio (mdl)
+let mdlMira = 0;
+// T-299 v5 (ver=2): enquadra a peça no visor. A model-viewer enquadra pela esfera que envolve a peça, e num visor baixo e largo (celular) um sofá ficava com metade da largura. Aqui os 8 cantos da caixa da peça são medidos na tela (hotspots invisíveis) e o campo de visão é fechado até a caixa ocupar ALVO do visor. Só mexe no zoom (campo de visão); o cliente segue girando e aproximando.
+let enqT = 0, enqObsOn = false, enqPronto = false;
+const ENQ_ALVO = 0.9;
+async function enquadra2() {
+  if (!VER2 || !mv.loaded) return;
+  const d = mv.getDimensions(), c = mv.getBoundingBoxCenter(), W = mv.clientWidth, H = mv.clientHeight; if (!d || !c || W < 40 || H < 40 || typeof mv.queryHotspot !== 'function') return;
+  const pos = i => `${c.x + (i & 1 ? .5 : -.5) * d.x}m ${c.y + (i & 2 ? .5 : -.5) * d.y}m ${c.z + (i & 4 ? .5 : -.5) * d.z}m`;
+  if (!mv.querySelector('[slot="hotspot-enq0"]')) for (let i = 0; i < 8; i++) { const h = document.createElement('span'); h.slot = 'hotspot-enq' + i; h.dataset.position = pos(i); h.setAttribute('aria-hidden', 'true'); h.style.cssText = 'display:block;width:0;height:0;opacity:0;pointer-events:none'; mv.appendChild(h); } if (!enqPronto) { enqPronto = true; await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); }
+  for (let i = 0; i < 8; i++) mv.updateHotspot({ name: 'hotspot-enq' + i, position: pos(i) });
+  mv.setAttribute('min-field-of-view', '8deg');
+  for (let volta = 0; volta < 2; volta++) {
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    let mx = 0, my = 0, n = 0, xa = 1e9, xb = -1e9;
+    for (let i = 0; i < 8; i++) { const q = mv.queryHotspot('hotspot-enq' + i), p = q && q.canvasPosition; if (!p) continue; n++; mx = Math.max(mx, Math.abs(p.x - W / 2)); xa = Math.min(xa, p.x); xb = Math.max(xb, p.x); my = Math.max(my, Math.abs(p.y - H / 2)); }
+    if (n < 8 || xb - xa < 12) { if (volta) return; continue; }   /* cantos ainda não posicionados: tenta mais uma vez e, se seguir assim, não mexe no zoom */
+    const cheio = Math.max(2 * mx / W, 2 * my / H); if (!(cheio > 0.05)) return;
+    const f0 = mv.getFieldOfView(); if (!(f0 > 1)) return; if (Math.abs(cheio - ENQ_ALVO) < 0.03) return;
+    const f = Math.max(8, Math.min(60, 2 * Math.atan(Math.tan(f0 * Math.PI / 360) * cheio / ENQ_ALVO) * 180 / Math.PI));
+    mv.fieldOfView = f.toFixed(2) + 'deg'; mv.jumpCameraToGoal();
+  }
+}
+function enqObs() { if (enqObsOn || !VER2 || !('ResizeObserver' in window)) return; enqObsOn = true; let w0 = mv.clientWidth, h0 = mv.clientHeight; new ResizeObserver(() => { const w = mv.clientWidth, h = mv.clientHeight; if (Math.abs(w - w0) < 4 && Math.abs(h - h0) < 4) return; w0 = w; h0 = h; clearTimeout(enqT); enqT = setTimeout(() => { enquadra2().catch(() => {}); }, 160); }).observe(mv); }   // peça de apoio (mdl)
 mv.addEventListener('load', () => { statusEl.hidden = true; boxV.hidden = false; pronto = true; ajustaDetalhe(); if (P && P.marca === 'mdl') { const c = mv.getBoundingBoxCenter(), alvo = `${c.x}m ${c.y - mv.getDimensions().y * 0.07}m ${c.z}m`; boxV.querySelectorAll('button').forEach(b => { if (/1[13][80]%$/.test(b.dataset.o || '')) b.dataset.alvo = alvo; }); mv.cameraTarget = alvo; if (!mdlMira) { mdlMira = 1; mv.jumpCameraToGoal(); } } const feito = aplica(); setTimeout(arAlternativo, 800); if (VER2) { setTimeout(() => parent.postMessage({ sfc3d: 'ra', pode: !!(mv.canActivateAR || $('ra-alt')) }, '*'), 1400); let ultU = ''; setInterval(() => { try { const u = urlFora(); if (u !== ultU) { ultU = u; parent.postMessage({ sfc3d: 'url', url: u }, '*'); } } catch (e) {} }, 700); }
   // já com as texturas e com o modelo desenhado na tela (dois quadros depois de aparecer): só então a página troca a foto pelo 3D
   if (VER) feito.catch(() => {}).then(async () => {
     for (let i = 0; i < (VER2 ? 72000 : 200) && !mv.modelIsVisible; i++) await new Promise(r => setTimeout(r, 50));
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    if (VER2) { try { await enquadra2(); } catch (e) {} enqObs(); }   // T-299 v5: enquadra antes de a página trocar a foto pelo 3D
     if (pronto && mv.modelIsVisible) parent.postMessage({ sfc3d: 'visivel' }, '*');
   });
 });
