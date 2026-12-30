@@ -1072,7 +1072,8 @@
   function abre() {
     if (modal) return;
     // T-299 (formato B, só com a chave sfc-b): o botão da foto abre o personalizador único do anúncio (que já traz o 3D); sem personalizador na página, segue a janela antiga
-    if (document.documentElement.classList.contains('sfc-b')) { const pb = document.querySelector('.sfc-rc-w [data-rc="abre"], .sfc-rc-w [data-rc="alt"]:not([data-k])'); if (pb) { pb.click(); evento('sfc3d_abrir', { produto: location.pathname, via: 'personalizador' }); return; } }
+    // v5.1: só desvia quando o 3D deste produto entra no personalizador (sfc3d-tem, posto abaixo nos produtos de produto.html). Nas duas Cadeiras Pivot (pivot.html) o 3D não entra lá: o botão da foto abre a janela antiga do 3D, como antes do formato B
+    if (document.documentElement.classList.contains('sfc-b') && document.documentElement.classList.contains('sfc3d-tem')) { const pb = document.querySelector('.sfc-rc-w [data-rc="abre"], .sfc-rc-w [data-rc="alt"]:not([data-k])'); if (pb) { pb.click(); evento('sfc3d_abrir', { produto: location.pathname, via: 'personalizador' }); return; } }
     focoAntes = document.activeElement;
     modal = document.createElement('div'); modal.id = 'sfc3d-modal'; modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true'); modal.setAttribute('aria-label', 'Personalize em 3D');
     modal.innerHTML = '<div id="sfc3d-caixa"><div id="sfc3d-topo"><span>Personalize em 3D</span><button id="sfc3d-fechar" type="button" aria-label="Fechar">×</button></div>' +
