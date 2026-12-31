@@ -213,6 +213,25 @@ export const PRODUTOS = {
   'gst-poltrona-lorena': GST_S('Poltrona Lorena', 'poltrona-lorena', [86], ['86'], ['86 × 70 × 93 cm'], { telaAbre: /^Areia$/, tecAbre: 'Tecido B-107', partes: { PRETO: 'preto' } }),
   'gst-pufe-buriti': GST_S('Pufe Buriti', 'pufe-buriti', [100], ['100'], ['100 × 50 × 40 cm'], { telaAbre: /^Verde musgo$/, tecAbre: 'Tecido B-83 Fendi' }),
   'gst-sofa-lumen': GST_S('Sofá Lúmen', 'sofa-lumen-252', [252], ['3 lugares, 252 cm x 76 cm x 80 cm (L x A x P)'], ['3 lugares, 252 cm'], { telaAbre: /^Preto$/, tecAbre: 'Tecido B-107' }),   // só a medida que tem bloco
+  // etapa 3 (31/12/2026): blocos levados à medida do anúncio, até 10% por eixo (fator no próprio modelo; registro em outputs/t306-gs-3d/publicacao-3d.csv)
+  'gst-mesa-de-centro-elipse': GST_M('Mesa de Centro Elipse', 'mesa-de-centro-elipse', [140], ['140'], ['140 × 62 × 34 cm'], { laminas: GST_R, veioBase: 2, telaAbre: /^Rami$/ }),
+  'gst-mesa-de-centro-orbe': GST_M('Mesa de Centro Orbe', 'mesa-de-centro-orbe', [110], ['110'], ['Ø 110 × 34 cm'], { laminas: GST_R, grupoTela: 'fita', tituloTela: 'Cor da fita slim ', artigoTela: 'a cor da fita', telaAbre: /^Azul marinho$/, partes: { INOX: 'aco' }, corAco: '#C4C6C8' }),
+  'gst-carrinho-de-cha-sereno': GST_M('Carrinho de Chá Sereno', 'carrinho-de-cha-sereno', [63], ['63'], ['63 × 42 × 96 cm'], { laminas: ['cur'], tituloMadeira: 'Prateleiras', artigoMadeira: 'as prateleiras', telaAbre: /^Areia$/, partes: { PRETO: 'preto' } }),
+  'gst-aparador-amaris': GST_M('Aparador Amaris', 'aparador-amaris-200', [200], ['200 cm x 75 cm x 50 cm (L x A x P)'], ['200 × 50 × 75 cm'], { laminas: ['cur'], veioBase: 2, partes: { PALHA: undefined, PRETO: 'preto' } }),   // só o de 200 cm com tampo em cumaru
+  'gst-balanco-ritmo': GST_S('Balanço Ritmo', 'balanco-ritmo', [85], ['85'], ['85 × 80 × 85 cm'], { grupoTela: 'fita', tituloTela: 'Cor da fita slim ', artigoTela: 'a cor da fita', telaAbre: /^Rami$/, tecAbre: 'Tecido B-83 Fendi' }),
+  'gst-banqueta-guanabara': GST_S('Banqueta Guanabara', 'banqueta-guanabara', [54], ['54'], ['54 × 55 × 98 cm'], { telaAbre: /^Rami$/, tecAbre: 'Tecido B-75 Verde' }),
+  'gst-cadeira-benguela': GST_S('Cadeira Benguela', 'cadeira-benguela', [52], ['52'], ['52 × 62 × 88 cm'], { telaAbre: /^Ocre$/ }),
+  'gst-cadeira-camelia': GST_S('Cadeira Camélia', 'cadeira-camelia', [63], ['63'], ['63 × 65 × 84 cm'], { telaAbre: /^Areia$/, tecAbre: 'Tecido B-83 Fendi' }),
+  'gst-cadeira-guanabara': GST_S('Cadeira Guanabara', 'cadeira-guanabara', [58], ['58'], ['58 × 65 × 85 cm'], { telaAbre: /^Rami$/, tecAbre: 'Tecido B-75 Verde', partes: { PRETO: 'preto' } }),
+  'gst-cadeira-pacifico': GST_S('Cadeira Pacífico', 'cadeira-pacifico', [67], ['67'], ['67 × 64 × 93 cm'], { telaAbre: /^Azul marinho$/, tecAbre: 'Tecido B-99 Marinho' }),
+  'gst-chaise-buriti': GST_S('Chaise Buriti', 'chaise-buriti', [120], ['120'], ['120 × 114 × 80 cm'], { telaAbre: /^Verde musgo$/, tecAbre: 'Tecido B-83 Fendi' }),
+  'gst-chaise-celeste': GST_S('Chaise Celeste', 'chaise-celeste', [150], ['150'], ['150 × 200 × 90 cm'], { telaAbre: /^Cinza$/, tecAbre: 'Tecido B-100 Branco', partes: { PRETO: 'preto' } }),
+  'gst-poltrona-devaneio': GST_S('Poltrona Devaneio', 'poltrona-devaneio', [78], ['78'], ['78 × 73 × 78 cm'], { telaAbre: /^Preto$/, tecAbre: 'Tecido B-100 Branco' }),
+  'gst-poltrona-duetto': GST_S('Poltrona Duetto', 'poltrona-duetto', [68], ['68'], ['68 × 60 × 78 cm'], { telaAbre: /^Rami$/, tecAbre: 'Tecido B-107', partes: { PRETO: 'preto' } }),
+  'gst-poltrona-eloa': GST_S('Poltrona Eloá', 'poltrona-eloa', [62], ['62'], ['62 × 62 × 78 cm'], { grupoTela: 'trico', tituloTela: 'Cor do tricô náutico ', artigoTela: 'a cor do tricô', telaAbre: /^Ocre$/, tecAbre: 'Tecido B-94 Mostarda' }),
+  'gst-poltrona-guaruja': GST_S('Poltrona Guarujá', 'poltrona-guaruja', [100], ['100'], ['100 × 85 × 93 cm'], { telaAbre: /^Rami$/, tecAbre: 'Tecido B-107', semCartaoMad: true, partes: { MADEIRA: 'madeira', PRETO: 'preto' } }),   // só a base com aro em cumaru
+  'gst-poltrona-sereno': GST_S('Poltrona Sereno', 'poltrona-sereno', [85], ['85'], ['85 × 90 × 76 cm'], { telaAbre: /^Areia$/, tecAbre: 'Tecido B-100 Branco', partes: { PRETO: 'preto' } }),
+  'gst-sofa-guaruja': GST_S('Sofá Guarujá', 'sofa-guaruja', [250], ['250'], ['250 × 85 × 93 cm'], { laminas: ['cur'], telaAbre: /^Rami$/, tecAbre: 'Tecido B-107', semCartaoMad: true, partes: { MADEIRA: 'madeira', PRETO: 'preto' } }),   // só o tampo e detalhe em cumaru
 
   /*BRU-INI*/
   'bru-cadeira-alianca': BRU_P('Cadeira Aliança', 'cadeira-alianca', { semTecido: /^Couro natural/ }),
