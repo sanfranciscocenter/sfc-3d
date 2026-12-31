@@ -1261,7 +1261,7 @@ function montaInterface() {
   PALHAS.forEach(([nome, arq, mini], i) => {
     if (GRUPOS_TELA && (P.tramas || P.nomesTela) && (!i || grupoDaTela(i) !== grupoDaTela(i - 1))) { const r = document.createElement('div'); r.className = 'linha'; r.style.cssText = 'flex-basis:100%;margin:4px 0 0'; r.dataset.g = grupoDaTela(i); r.textContent = (P.tramas || P.nomesTela)[grupoDaTela(i)]; boxE.appendChild(r); }
     const b = document.createElement('button'); b.className = 'pilula'; b.type = 'button'; b.dataset.k = i; if (GRUPOS_TELA) b.dataset.g = grupoDaTela(i); b.setAttribute('aria-pressed', i === estado.e ? 'true' : 'false');
-    const bola = document.createElement('i'); bola.style.backgroundImage = P.vidroTela ? `url("${amo('Vidro ' + nome)}")` : EH_VND ? `url("${PASTA}/telas/${arq}")` : `url("${LOJA}${mini}?ims=fit-in/96x96")`; if (P.marca === 'gst') bola.style.backgroundImage = `url("${amo((q => q[2] === 'fita' ? 'Fita ' : 'Corda ')(PALHAS.find(q => q[0] === nome)) + nome)}")`; else if (EH_VND && !P.vidroTela) bola.style.backgroundSize = '200%';
+    const bola = document.createElement('i'); bola.style.backgroundImage = P.vidroTela ? `url("${amo('Vidro ' + nome)}")` : EH_VND ? `url("${PASTA}/telas/${arq}")` : `url("${LOJA}${mini}?ims=fit-in/96x96")`; if (P.marca === 'gst') bola.style.backgroundImage = `url("${amo((q => q[2] === 'fita' ? 'Fita ' : q[2] === 'trico' ? 'Tricô ' : 'Corda ')(PALHAS.find(q => q[0] === nome)) + nome)}")`; else if (EH_VND && !P.vidroTela) bola.style.backgroundSize = '200%';
     b.append(bola, nome.replace(/ PN\d+$/, ''));
     b.addEventListener('click', () => { marca(boxE, b); estado.e = i; aplica(); });
     boxE.appendChild(b);
