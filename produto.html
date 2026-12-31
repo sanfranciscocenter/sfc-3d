@@ -871,7 +871,15 @@ async function prepararModelo(largura) {
 const carregaImg = url => new Promise((ok, erro) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = erro; i.src = url; });
 // forca: relevo do grão fino. volume (opcional) = [raio em px, força]: relevo extra na escala dos nós do tecido
 // (as "bolinhas" do bouclé), tirado da foto suavizada, para a luz desenhar cada nó em 3D.
-async function relevoDe(url, forca, W, H, volume) {
+// v5.2 (30/12/2026, fluidez): o relevo de cada foto é calculado uma vez só. Antes era refeito a cada escolha de qualquer coisa
+// (a conta começava antes de se saber que a textura já estava guardada), ocupava o aparelho por um instante e deixava uma imagem nova na memória a cada vez.
+const relevos = new Map();
+function relevoDe(url, forca, W, H, volume) {
+  const k = [url, forca, W, H, volume ? String(volume) : ''].join('|');
+  if (!relevos.has(k)) { const r = relevoCalc(url, forca, W, H, volume); r.catch(() => relevos.delete(k)); relevos.set(k, r); }
+  return relevos.get(k);
+}
+async function relevoCalc(url, forca, W, H, volume) {
   const img = await carregaImg(url);
   const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', { willReadFrequently: true });
   x.drawImage(img, 0, 0, W, H);
