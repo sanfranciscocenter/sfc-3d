@@ -619,9 +619,9 @@
       ].map(([url, p, sel, c]) => ['/' + url, { pagina: 'produto.html', params: 'p=msl-' + p, derivacao: 208, esc: [208], sel, ...c }]);
     })()),
     // MSL-FIM
-    // GS Tramas (T-306, 31/12/2026). Painel de etapas: Tamanho (2), Tampo ou linha do tecido (208). volta = o 3D também devolve corda e alumínio à página. so = [id, cartões com bloco 3D]: nos outros tamanhos a página fica sem 3D. capa = cores da foto de capa (vistas na foto)
+    // GS Tramas (T-306, 31/12/2026). Painel de etapas: Tamanho (2), Tampo ou linha do tecido (208). volta = o 3D também devolve corda e alumínio à página. so = [id, cartões com bloco 3D, outro id, cartões...]: nos outros tamanhos a página fica sem 3D. capa = cores da foto de capa (vistas na foto)
     ...Object.fromEntries((() => {
-      const CO = 'Escolha a cor da corda náutica (GST):', FI = 'Escolha a cor da fita slim (GST):', AL = 'Escolha a cor do alumínio (GST):', TE = 'Escolha o tecido (GST):';
+      const CO = 'Escolha a cor da corda náutica (GST):', FI = 'Escolha a cor da fita slim (GST):', AL = 'Escolha a cor do alumínio (GST):', TR = 'Escolha a cor do tricô náutico (GST):', TE = 'Escolha o tecido (GST):';
       return [
         ['mesa-de-jantar-sereno-gs', 'mesa-de-jantar-sereno', [208], { tela: CO, metal: AL }, { tela: 'Areia', metal: 'Fendi' }],
         ['mesa-de-jantar-copan', 'mesa-de-jantar-copan', [2], { tela: CO, metal: AL }, { tela: 'Preto', metal: 'Preto' }, { so: [2, ['120 cm de diâmetro x 72 cm de altura']] }],
@@ -637,6 +637,12 @@
         ['poltrona-lorena', 'poltrona-lorena', [208], { tela: CO, metal: AL, acabamento: TE }, { tela: 'Areia', metal: 'Nude' }],
         ['pufe-buriti', 'pufe-buriti', [208], { tela: CO, metal: AL, acabamento: TE }, { tela: 'Verde musgo', metal: 'Verde musgo' }],
         ['sofa-lumen', 'sofa-lumen', [2, 208], { tela: CO, metal: AL, acabamento: TE }, { tela: 'Preto', metal: 'Preto' }, { so: [2, ['3 lugares, 252 cm x 76 cm x 80 cm (L x A x P)']] }],
+        ['mesa-de-centro-elipse', 'mesa-de-centro-elipse', [208], { tela: CO, metal: AL }, { tela: 'Rami', metal: 'Fendi' }],
+        ['mesa-de-centro-orbe', 'mesa-de-centro-orbe', [208], { tela: FI, metal: AL }, { tela: 'Azul marinho', metal: 'Azul marinho' }],
+        ['carrinho-de-cha-sereno', 'carrinho-de-cha-sereno', [], { tela: CO, metal: AL }, { tela: 'Areia', metal: 'Fendi' }],
+        ['aparador-amaris', 'aparador-amaris', [2, 208], { metal: AL }, { metal: 'Fendi' }, { so: [2, ['200 cm x 75 cm x 50 cm (L x A x P)'], 208, ['Cumaru']] }],
+        ['balanco-ritmo', 'balanco-ritmo', [208], { tela: FI, acabamento: TE }, { tela: 'Rami' }],
+        ['banqueta-guanabara', 'banqueta-guanabara', [208], { tela: CO, metal: AL, acabamento: TE }, { tela: 'Rami', metal: 'Preto' }],
       ].map(([url, p, esc, sel, capa, c]) => ['/' + url, { pagina: 'produto.html', params: 'p=gst-' + p, derivacao: sel.acabamento ? 208 : undefined, esc, sel, capa, volta: true, ...c }]);
     })()),
     // GST-FIM
@@ -1146,7 +1152,7 @@
   window.sfc3dURL = () => soFora ? '' : popUrl;
   // T-306: produto que só tem bloco 3D em alguns tamanhos (cfg.so): com outro tamanho marcado, a página fica sem 3D (foto no lugar; sem botão, código QR nem realidade aumentada); volta quando o cliente marca um tamanho com bloco
   if (cfg.so) setInterval(() => {
-    const m = escMarcado(cfg.so[0]), f = !!m && !cfg.so[1].includes(m), b = document.getElementById('sfc3d-btn'); if (f !== soFora) { soFora = f; raiz.classList.toggle('sfc3d-tem', !f); }
+    const f = cfg.so.some((v, i) => { const m = i % 2 ? '' : escMarcado(v); return !!m && !cfg.so[i + 1].includes(m); }), b = document.getElementById('sfc3d-btn'); if (f !== soFora) { soFora = f; raiz.classList.toggle('sfc3d-tem', !f); }
     if (b) { if (f) b.style.setProperty('display', 'none', 'important'); else b.style.removeProperty('display'); }
     if (pop) { pop.caixa.classList.toggle('is-on', !f && !!pop.vis); raiz.classList.toggle('sfc3d-ra', !f && !!pop.ra); }
   }, 300);
