@@ -643,6 +643,12 @@
         ['aparador-amaris', 'aparador-amaris', [2, 208], { metal: AL }, { metal: 'Fendi' }, { so: [2, ['200 cm x 75 cm x 50 cm (L x A x P)'], 208, ['Cumaru']] }],
         ['balanco-ritmo', 'balanco-ritmo', [208], { tela: FI, acabamento: TE }, { tela: 'Rami' }],
         ['banqueta-guanabara', 'banqueta-guanabara', [208], { tela: CO, metal: AL, acabamento: TE }, { tela: 'Rami', metal: 'Preto' }],
+        ['cadeira-benguela', 'cadeira-benguela', [], { tela: CO, metal: AL }, { tela: 'Ocre', metal: 'Terracota' }],
+        ['cadeira-camelia-gs', 'cadeira-camelia', [208], { tela: CO, metal: AL, acabamento: TE }, { tela: 'Areia', metal: 'Preto' }],
+        ['cadeira-guanabara', 'cadeira-guanabara', [208], { tela: CO, metal: AL, acabamento: TE }, { tela: 'Rami', metal: 'Preto' }],
+        ['cadeira-pacifico', 'cadeira-pacifico', [208], { tela: CO, metal: AL, acabamento: TE }, { tela: 'Azul marinho', metal: 'Preto' }],
+        ['chaise-buriti', 'chaise-buriti', [208], { tela: CO, metal: AL, acabamento: TE }, { tela: 'Verde musgo', metal: 'Verde musgo' }],
+        ['chaise-celeste', 'chaise-celeste', [208], { tela: CO, metal: AL, acabamento: TE }, { tela: 'Cinza', metal: 'Cinza' }],
       ].map(([url, p, esc, sel, capa, c]) => ['/' + url, { pagina: 'produto.html', params: 'p=gst-' + p, derivacao: sel.acabamento ? 208 : undefined, esc, sel, capa, volta: true, ...c }]);
     })()),
     // GST-FIM
