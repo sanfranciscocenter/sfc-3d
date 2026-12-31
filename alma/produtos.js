@@ -200,6 +200,19 @@ const GST_M = (nome, arq, tamanhos, cartoes, rotulos, o = {}) => ({ nome, sobre:
 const GST_R = ['cur', 'sgb', 'bba', 'trv'], GST_S = (nome, arq, tamanhos, cartoes, rotulos, o = {}) => GST_M(nome, arq, tamanhos, cartoes, rotulos, { laminas: ['cum'], semLinha: undefined, luzTecido: true, ...o, partes: { MADEIRA: undefined, TECIDO: 'tecido', ...(o.partes || {}) } });
 export const PRODUTOS = {
   'gst-mesa-de-jantar-sereno': GST_M('Mesa de Jantar Sereno', 'mesa-de-jantar-sereno', [140], ['140 cm de diâmetro x 75 cm de altura'], ['Ø 140 × 75 cm'], { escala: [1, 1.0176, 1], madAbre: 'trv', telaAbre: /^Areia$/ }),   // bloco Mesa de jantar Brisa Serenata: Ø 140 x 73,7 cm (altura levada a 75)
+  'gst-mesa-de-jantar-copan': GST_M('Mesa de Jantar Copan', 'mesa-de-jantar-copan', [120], ['120 cm de diâmetro x 72 cm de altura'], ['Ø 120 × 72 cm'], { laminas: ['cum'], telaAbre: /^Preto$/ }),   // só a medida que tem bloco
+  'gst-mesa-de-centro-helena': GST_M('Mesa de Centro Helena', 'mesa-de-centro-helena', [120], ['120'], ['Ø 120 × 35 cm'], { laminas: GST_R, partes: { INOX: 'aco', PRETO: 'preto' }, corAco: '#C4C6C8' }),
+  'gst-mesa-de-centro-guaruja': GST_M('Mesa de Centro Guarujá', 'mesa-de-centro-guaruja', [118], ['118'], ['118 × 90 × 35 cm'], { laminas: GST_R, telaAbre: /^Areia$/ }),
+  'gst-mesa-lateral-iris': GST_M('Mesa Lateral Íris', 'mesa-lateral-iris', [46], ['46'], ['Ø 46 × 55 cm'], { laminas: ['cur'] }),
+  'gst-mesa-lateral-orbe': GST_M('Mesa Lateral Orbe', 'mesa-lateral-orbe', [60], ['60'], ['Ø 60 × 60 cm'], { laminas: GST_R, grupoTela: 'fita', tituloTela: 'Cor da fita slim ', artigoTela: 'a cor da fita', telaAbre: /^Azul marinho$/ }),
+  'gst-mesa-lateral-zenith': GST_M('Mesa Lateral Zenith', 'mesa-lateral-zenith', [56], ['56'], ['Ø 56 × 54 cm'], { laminas: ['cur'], telaAbre: /^Cinza$/, partes: { INOX: 'aco', PRETO: 'preto' }, corAco: '#C4C6C8' }),
+  'gst-aparador-sereno': GST_M('Aparador Sereno', 'aparador-sereno', [185], ['185'], ['185 × 50 × 80 cm'], { madAbre: 'trv', telaAbre: /^Ocre$/ }),
+  'gst-banco-sereno': GST_M('Banco Sereno', 'banco-sereno', [164], ['164'], ['164 × 50 × 46 cm'], { laminas: ['cur'], tituloMadeira: 'Assento', artigoMadeira: 'o assento', telaAbre: /^Areia$/ }),
+  'gst-cadeira-sossego': GST_S('Cadeira Sossego', 'cadeira-sossego', [48], ['48'], ['48 × 60 × 85 cm'], { telaAbre: /^Areia$/, partes: { PRETO: 'preto' } }),
+  'gst-banqueta-sereno': GST_S('Banqueta Sereno', 'banqueta-sereno', [50], ['Média, 50 cm x 85 cm x 53 cm (L x A x P)'], ['Média, 85 cm de altura'], { telaAbre: /^Areia$/, tecAbre: 'Tecido B-70', partes: { PRETO: 'preto' } }),   // só a altura que tem bloco
+  'gst-poltrona-lorena': GST_S('Poltrona Lorena', 'poltrona-lorena', [86], ['86'], ['86 × 70 × 93 cm'], { telaAbre: /^Areia$/, tecAbre: 'Tecido B-107', partes: { PRETO: 'preto' } }),
+  'gst-pufe-buriti': GST_S('Pufe Buriti', 'pufe-buriti', [100], ['100'], ['100 × 50 × 40 cm'], { telaAbre: /^Verde musgo$/, tecAbre: 'Tecido B-83 Fendi' }),
+  'gst-sofa-lumen': GST_S('Sofá Lúmen', 'sofa-lumen-252', [252], ['3 lugares, 252 cm x 76 cm x 80 cm (L x A x P)'], ['3 lugares, 252 cm'], { telaAbre: /^Preto$/, tecAbre: 'Tecido B-107' }),   // só a medida que tem bloco
 
   /*BRU-INI*/
   'bru-cadeira-alianca': BRU_P('Cadeira Aliança', 'cadeira-alianca', { semTecido: /^Couro natural/ }),
