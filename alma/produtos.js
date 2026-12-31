@@ -193,7 +193,14 @@ const MSL_PES = selMad => [{ linha: '223:Madeira', sel: selMad, lista: 'madeira'
 const MSL_J = (nome, arqs, cartoes, rotulos, modelos, o = {}) => { const t = MSL_T(nome, arqs, cartoes, rotulos, { tituloMadeira: 'Tampo', artigoMadeira: 'o tampo', modeloCartao: true, semPar: modelos.some(m => m.linha === '223:Laca fosca') ? [['metz', '223:Laca fosca']] : undefined, pesMad: { eu: 0.257, ev: 0.444, relevo: 0.7 }, modelos, ...o }); if (t.tamanhos) t.tamanhoBloco = t.tamanhos[0]; return t; };
 // complemento: Tamanho (2) e Acabamento (208: madeira natural, laca fosca ou metalizado), um acabamento para a peça toda
 const MSL_C = (nome, arqs, cartoes, rotulos, o = {}) => { const t = MSL_T(nome, arqs, cartoes, rotulos, { tituloMadeira: 'Acabamento', artigoMadeira: 'o acabamento', ...o }); if (t.tamanhos) t.tamanhoBloco = t.tamanhos[0]; return t; };
+// GS Tramas (T-306): MADEIRA = tampo (cartão 208), PALHA = corda náutica (cor), ACO = alumínio pintado (cor)
+const GST_M = (nome, arq, tamanhos, cartoes, rotulos, o = {}) => ({ nome, sobre: 'GS Tramas', marca: 'gst', glb: 'gst/modelos/' + arq + '.glb', tamanhos, tamanhoNomes: cartoes.map(c => '2:' + c), tamanhoRotulos: rotulos, tamanhoBloco: tamanhos[0], laminas: ['cum', 'sgb', 'bba', 'trv'], semLinha: true, pintado: true,
+  tituloMadeira: 'Tampo', artigoMadeira: 'o tampo', tituloMetal: 'Cor do alumínio', artigoMetal: 'a cor do alumínio', ...o, partes: { MADEIRA: 'madeira', PALHA: 'palha', ACO: 'metal', ...(o.partes || {}) } });
+// assentos: PALHA = corda náutica ou fita, ACO = alumínio, TECIDO = almofadas (linha no cartão 208). INOX e PRETO: peças de cor fixa (champanheira, sapatas)
+const GST_R = ['cur', 'sgb', 'bba', 'trv'], GST_S = (nome, arq, tamanhos, cartoes, rotulos, o = {}) => GST_M(nome, arq, tamanhos, cartoes, rotulos, { laminas: ['cum'], semLinha: undefined, luzTecido: true, ...o, partes: { MADEIRA: undefined, TECIDO: 'tecido', ...(o.partes || {}) } });
 export const PRODUTOS = {
+  'gst-mesa-de-jantar-sereno': GST_M('Mesa de Jantar Sereno', 'mesa-de-jantar-sereno', [140], ['140 cm de diâmetro x 75 cm de altura'], ['Ø 140 × 75 cm'], { escala: [1, 1.0176, 1], madAbre: 'trv', telaAbre: /^Areia$/ }),   // bloco Mesa de jantar Brisa Serenata: Ø 140 x 73,7 cm (altura levada a 75)
+
   /*BRU-INI*/
   'bru-cadeira-alianca': BRU_P('Cadeira Aliança', 'cadeira-alianca', { semTecido: /^Couro natural/ }),
   'bru-cadeira-bombe': BRU_P('Cadeira Bombê', 'cadeira-bombe', { semTecido: /^Couro natural/ }),
