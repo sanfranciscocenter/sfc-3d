@@ -619,6 +619,14 @@
       ].map(([url, p, sel, c]) => ['/' + url, { pagina: 'produto.html', params: 'p=msl-' + p, derivacao: 208, esc: [208], sel, ...c }]);
     })()),
     // MSL-FIM
+    // GS Tramas (T-306, 31/12/2026). Painel de etapas: Tamanho (2), Tampo ou linha do tecido (208). volta = o 3D também devolve corda e alumínio à página. so = [id, cartões com bloco 3D]: nos outros tamanhos a página fica sem 3D. capa = cores da foto de capa (vistas na foto)
+    ...Object.fromEntries((() => {
+      const CO = 'Escolha a cor da corda náutica (GST):', FI = 'Escolha a cor da fita slim (GST):', AL = 'Escolha a cor do alumínio (GST):', TE = 'Escolha o tecido (GST):';
+      return [
+        ['mesa-de-jantar-sereno-gs', 'mesa-de-jantar-sereno', [208], { tela: CO, metal: AL }, { tela: 'Areia', metal: 'Fendi' }],
+      ].map(([url, p, esc, sel, capa, c]) => ['/' + url, { pagina: 'produto.html', params: 'p=gst-' + p, derivacao: sel.acabamento ? 208 : undefined, esc, sel, capa, volta: true, ...c }]);
+    })()),
+    // GST-FIM
     // T271-INI Litoral e Ancezki (T-271, 22/12/2026). semPreco: outra escolha da página (modelo, rodízios) muda o preço
     ...Object.fromEntries((() => {
       const T = 'Escolha o tecido (ANC):', LA = 'Escolha a lâmina (ANC):', MA = 'Escolha a madeira (ANC):', ME = 'Escolha a cor do metal (ANC):', LT = 'Escolha o tecido (LG):', LM = 'Escolha a madeira (LG):';
@@ -1096,6 +1104,7 @@
   let pop = null, popT = 0, popUlt = '', popPrecos = {};
   const fB = () => raiz.classList.contains('sfc-b');   // T-299: formato B ligado neste aparelho (o 3D entra também no celular, com realidade aumentada)
   const popAberto = () => !modal && ['sfc-rc-on', 'sfc-rc-a'].every(c => raiz.classList.contains(c)) && (raiz.classList.contains('sfc-rc-dk') || fB());
+  let soFora = false;   // T-306: tamanho marcado sem bloco 3D
   let popCedo = false, popUrl = '';   // T-299: popCedo = o 3D começa a baixar quando o botão do personalizador aparece na tela; popUrl = endereço do 3D com as escolhas (código QR do resumo)
   function popManda() {
     if (!pop || !pop.pronto) return;
@@ -1121,7 +1130,13 @@
   if (cfg.pagina === 'produto.html') raiz.classList.add('sfc3d-tem');
   window.sfc3dDiz = m => { if (!pop || !pop.pronto || !m || typeof m.sfc3d !== 'string') return false; try { pop.frame.contentWindow.postMessage(m, ORIGEM); return true; } catch (x) { return false; } };
   window.sfc3dRA = () => window.sfc3dDiz({ sfc3d: 'abrirRA' });
-  window.sfc3dURL = () => popUrl;
+  window.sfc3dURL = () => soFora ? '' : popUrl;
+  // T-306: produto que só tem bloco 3D em alguns tamanhos (cfg.so): com outro tamanho marcado, a página fica sem 3D (foto no lugar; sem botão, código QR nem realidade aumentada); volta quando o cliente marca um tamanho com bloco
+  if (cfg.so) setInterval(() => {
+    const m = escMarcado(cfg.so[0]), f = !!m && !cfg.so[1].includes(m), b = document.getElementById('sfc3d-btn'); if (f !== soFora) { soFora = f; raiz.classList.toggle('sfc3d-tem', !f); }
+    if (b) { if (f) b.style.setProperty('display', 'none', 'important'); else b.style.removeProperty('display'); }
+    if (pop) { pop.caixa.classList.toggle('is-on', !f && !!pop.vis); raiz.classList.toggle('sfc3d-ra', !f && !!pop.ra); }
+  }, 300);
   // T-299 (item 9): com o formato B ligado, o 3D começa a baixar quando o botão "Personalize esta peça" entra na tela (não 1,1 s depois de abrir). Respeita a economia de dados do aparelho e rede 2G.
   if (cfg.pagina === 'produto.html' && 'IntersectionObserver' in window) {
     let n = 0; const iv = setInterval(() => {
@@ -1136,8 +1151,8 @@
     if (ev.origin !== ORIGEM || !ev.data) return;
     if (pop && ev.source === pop.frame.contentWindow) {
       if (ev.data.sfc3d === 'pronto') { pop.pronto = true; popUlt = ''; popManda(); }
-      if (ev.data.sfc3d === 'visivel') pop.caixa.classList.add('is-on');
-      if (ev.data.sfc3d === 'ra') raiz.classList.toggle('sfc3d-ra', !!ev.data.pode);
+      if (ev.data.sfc3d === 'visivel') { pop.vis = true; if (!soFora) pop.caixa.classList.add('is-on'); }
+      if (ev.data.sfc3d === 'ra') { pop.ra = !!ev.data.pode; raiz.classList.toggle('sfc3d-ra', pop.ra && !soFora); }
       if (ev.data.sfc3d === 'ra-nao') document.dispatchEvent(new CustomEvent('sfc3d-ra-nao'));
       if (ev.data.sfc3d === 'ql-botao') document.dispatchEvent(new CustomEvent('sfc3d-ql-botao'));   /* T-299 v5 (item 11, em teste): o cliente tocou no botão da faixa do Quick Look */
       if (ev.data.sfc3d === 'url') popUrl = String(ev.data.url || '');
@@ -1232,7 +1247,7 @@
     const toca = async (k, nome) => { if (escMarcado(k) === nome) return true; const b = btns(k).find(x => x.dataset.i === nome); if (!b || b.disabled || b.classList.contains('is-off') || b.getAttribute('aria-disabled') === 'true') return false; b.click(); for (let i = 0; i < 25 && escMarcado(k) !== nome; i++) await zz(200); await zz(400); return escMarcado(k) === nome; };
     let okP = false;
     for (let volta = 0; volta < 2 && !okP; volta++) { okP = true; for (const [k, n] of alvo) okP = (await toca(k, n)) && okP; }
-    const pares = okP ? [[cfg.sel.acabamento, d.acabamento], [d.selMadeira || cfg.sel.madeira, d.madeira], ...Object.entries(d.fixa || {})].filter(([n, v]) => n && v) : [];   // cartão que a página não aceitou: não grava cor de uma opção que não ficou marcada
+    const pares = okP ? [[cfg.sel.acabamento, d.acabamento], [d.selMadeira || cfg.sel.madeira, d.madeira], ...(cfg.volta ? [[cfg.sel.tela, d.tela], [cfg.sel.metal, d.metal]] : []) /* T-306: corda e alumínio da GS Tramas */, ...Object.entries(d.fixa || {})].filter(([n, v]) => n && v) : [];   // cartão que a página não aceitou: não grava cor de uma opção que não ficou marcada
     const poe = async (n, v) => sel(n)?.value === v || grava(n, v);   // o painel acompanha a personalização sozinho; tocar na amostra abriria a janela de cores
     let ok = 0;
     for (let tentativa = 0; tentativa < 3 && ok < pares.length; tentativa++) { ok = 0; for (const [n, v] of pares) if (await poe(n, v)) ok++; if (ok < pares.length) await zz(600); }
