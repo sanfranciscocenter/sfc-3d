@@ -649,6 +649,12 @@
         ['cadeira-pacifico', 'cadeira-pacifico', [208], { tela: CO, metal: AL, acabamento: TE }, { tela: 'Azul marinho', metal: 'Preto' }],
         ['chaise-buriti', 'chaise-buriti', [208], { tela: CO, metal: AL, acabamento: TE }, { tela: 'Verde musgo', metal: 'Verde musgo' }],
         ['chaise-celeste', 'chaise-celeste', [208], { tela: CO, metal: AL, acabamento: TE }, { tela: 'Cinza', metal: 'Cinza' }],
+        ['poltrona-devaneio', 'poltrona-devaneio', [208], { tela: CO, metal: AL, acabamento: TE }, { tela: 'Preto', metal: 'Preto' }],
+        ['poltrona-duetto', 'poltrona-duetto', [208], { tela: CO, metal: AL, acabamento: TE }, { tela: 'Rami', metal: 'Fendi' }],
+        ['poltrona-eloa', 'poltrona-eloa', [208], { tela: TR, metal: AL, acabamento: TE }, { tela: 'Ocre', metal: 'Marrom' }],
+        ['poltrona-guaruja', 'poltrona-guaruja', [8, 208], { tela: CO, metal: AL, acabamento: TE }, { tela: 'Rami', metal: 'Fendi' }, { so: [8, ['Base com aro em cumaru']] }],
+        ['poltrona-sereno', 'poltrona-sereno', [208], { tela: CO, metal: AL, acabamento: TE }, { tela: 'Areia', metal: 'Fendi' }],
+        ['sofa-guaruja', 'sofa-guaruja', [8, 208], { tela: CO, metal: AL, acabamento: TE }, { tela: 'Rami', metal: 'Fendi' }, { so: [8, ['Tampo e detalhe em cumaru']] }],
       ].map(([url, p, esc, sel, capa, c]) => ['/' + url, { pagina: 'produto.html', params: 'p=gst-' + p, derivacao: sel.acabamento ? 208 : undefined, esc, sel, capa, volta: true, ...c }]);
     })()),
     // GST-FIM
