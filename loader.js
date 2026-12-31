@@ -624,6 +624,19 @@
       const CO = 'Escolha a cor da corda náutica (GST):', FI = 'Escolha a cor da fita slim (GST):', AL = 'Escolha a cor do alumínio (GST):', TE = 'Escolha o tecido (GST):';
       return [
         ['mesa-de-jantar-sereno-gs', 'mesa-de-jantar-sereno', [208], { tela: CO, metal: AL }, { tela: 'Areia', metal: 'Fendi' }],
+        ['mesa-de-jantar-copan', 'mesa-de-jantar-copan', [2], { tela: CO, metal: AL }, { tela: 'Preto', metal: 'Preto' }, { so: [2, ['120 cm de diâmetro x 72 cm de altura']] }],
+        ['mesa-de-centro-helena', 'mesa-de-centro-helena', [208], { metal: AL }, { metal: 'Preto' }],
+        ['mesa-de-centro-guaruja', 'mesa-de-centro-guaruja', [208], { tela: CO, metal: AL }, { tela: 'Areia', metal: 'Fendi' }],
+        ['mesa-lateral-iris', 'mesa-lateral-iris', [], { metal: AL }, { metal: 'Verde musgo' }],
+        ['mesa-lateral-orbe', 'mesa-lateral-orbe', [208], { tela: FI, metal: AL }, { tela: 'Azul marinho', metal: 'Azul marinho' }],
+        ['mesa-lateral-zenith', 'mesa-lateral-zenith', [], { tela: CO, metal: AL }, { tela: 'Cinza', metal: 'Cinza' }],
+        ['aparador-sereno', 'aparador-sereno', [208], { tela: CO, metal: AL }, { tela: 'Ocre', metal: 'Fendi' }],
+        ['banco-sereno', 'banco-sereno', [], { tela: CO, metal: AL }, { tela: 'Areia', metal: 'Fendi' }],
+        ['banqueta-sereno', 'banqueta-sereno', [2, 208], { tela: CO, metal: AL, acabamento: TE }, { tela: 'Areia', metal: 'Fendi' }, { so: [2, ['Média, 50 cm x 85 cm x 53 cm (L x A x P)']] }],
+        ['cadeira-sossego', 'cadeira-sossego', [], { tela: CO, metal: AL }, { tela: 'Areia', metal: 'Fendi' }],
+        ['poltrona-lorena', 'poltrona-lorena', [208], { tela: CO, metal: AL, acabamento: TE }, { tela: 'Areia', metal: 'Nude' }],
+        ['pufe-buriti', 'pufe-buriti', [208], { tela: CO, metal: AL, acabamento: TE }, { tela: 'Verde musgo', metal: 'Verde musgo' }],
+        ['sofa-lumen', 'sofa-lumen', [2, 208], { tela: CO, metal: AL, acabamento: TE }, { tela: 'Preto', metal: 'Preto' }, { so: [2, ['3 lugares, 252 cm x 76 cm x 80 cm (L x A x P)']] }],
       ].map(([url, p, esc, sel, capa, c]) => ['/' + url, { pagina: 'produto.html', params: 'p=gst-' + p, derivacao: sel.acabamento ? 208 : undefined, esc, sel, capa, volta: true, ...c }]);
     })()),
     // GST-FIM
